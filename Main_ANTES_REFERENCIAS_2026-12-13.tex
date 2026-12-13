@@ -1,0 +1,1233 @@
+\documentclass[11pt, a4paper, fleqn]{article}
+
+% =========================================================================
+% CODIFICACAO, IDIOMA E FONTES
+% =========================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil, english]{babel}
+\usepackage{lmodern}
+
+% =========================================================================
+% MARGENS E LAYOUT
+% =========================================================================
+\usepackage[
+  top=1.5cm,
+  bottom=1.8cm,
+  left=1.5cm,
+  right=1.5cm,
+  headheight=14pt
+]{geometry}
+
+% =========================================================================
+% AJUSTE DE TITULO E RESUMO NA PAGINA 1
+% =========================================================================
+\usepackage{titling}
+\setlength{\droptitle}{-1.8cm}
+
+\makeatletter
+\renewenvironment{abstract}{%
+  \small
+  \begin{center}%
+    {\bfseries \abstractname\vspace{-.4em}\vspace{\z@}}%
+  \end{center}%
+  \quotation
+}{%
+  \endquotation
+}
+\makeatother
+
+% =========================================================================
+% PACOTES DE MATEMATICA, UNIDADES, TABELAS E GRAFICOS
+% =========================================================================
+\usepackage{amsmath, amssymb}
+\setlength{\mathindent}{0pt}
+\usepackage{siunitx}
+\DeclareSIUnit{\meter}{m}
+\DeclareSIUnit{\liter}{L}
+\DeclareSIUnit{\bar}{bar}
+\DeclareSIUnit{\celsius}{\degreeCelsius}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Y}[1]{>{\hsize=#1\hsize\raggedright\arraybackslash}X}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small, labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{pdflscape}
+
+% Valores numéricos gerados a partir das planilhas (figuras/scripts/gerar_resultados.py)
+\input{tabelas/valores}
+\input{tabelas/valores_analises}
+
+% =========================================================================
+% CAIXAS PARA PREVISAO DE FIGURAS E TABELAS
+% =========================================================================
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{previsaofig}[2][]{
+  colback=blue!4!white,
+  colframe=blue!65!black,
+  fonttitle=\bfseries\small,
+  title={Previsão de Figura --- #2},
+  boxrule=0.8pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=5pt, bottom=5pt,
+  #1
+}
+
+\newtcolorbox{previsaotab}[2][]{
+  colback=teal!4!white,
+  colframe=teal!60!black,
+  fonttitle=\bfseries\small,
+  title={Previsão de Tabela --- #2},
+  boxrule=0.8pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=5pt, bottom=5pt,
+  #1
+}
+
+% Caminho das figuras e marcadores de pendencias
+\graphicspath{{figuras/}}
+\newcommand{\todo}[1]{{\color{red!70!black}\ifx\relax#1\relax[a definir]\else[#1]\fi}}
+\newcommand{\placeholderfig}[2][0.2\textheight]{%
+  \fcolorbox{blue!65!black}{blue!4!white}{\parbox[c][#1][c]{0.94\linewidth}{\centering\small\textit{Figura prevista:} #2}}}
+
+% =========================================================================
+% REFERENCIAS BIBLIOGRAFICAS E HIPERLINKS
+% =========================================================================
+\usepackage[numbers, sort&compress]{natbib}
+\usepackage[colorlinks=true, linkcolor=blue!70!black, citecolor=blue!70!black, urlcolor=blue!70!black]{hyperref}
+
+% =========================================================================
+% METADADOS DO ARTIGO
+% =========================================================================
+\title{\textbf{Destilação por Membrana com Lacuna de Ar em Escala Piloto (TRL~6) Acionada por Calor Residual de Turbina: Desempenho de Módulos Espirais de \texorpdfstring{13 e 26~m$^2$}{13 e 26 m2} com Salmouras Hipersalinas e Água de Produção Real}}
+
+\author{
+  Ramon de Paoli Mendes\textsuperscript{*}, Abdul Orlando Cárdenas, Antonio Victor de Souza Correa, \\
+  Carlos Reuther, Carolina Palma Naveira-Cotta \\[6pt]
+  \small Laboratory of Nano and Microfluids and Microsystems (LabMEMS), Mechanical Engineering Department, \\
+  \small PEM/COPPE, Federal University of Rio de Janeiro (UFRJ), Rio de Janeiro, Brazil \\
+  \small \textsuperscript{*}Autor correspondente: \texttt{ramondepaoli@ufrj.br}
+}
+
+\date{\small Versão de Estruturação --- \today}
+
+% =========================================================================
+% INICIO DO DOCUMENTO
+% =========================================================================
+\begin{document}
+
+\selectlanguage{brazil}
+
+% -------------------------------------------------------------------------
+% PAGINA 1: TITULO E RESUMO / ABSTRACT
+% -------------------------------------------------------------------------
+\maketitle
+
+\begin{abstract}
+Este trabalho avalia experimentalmente como a área específica de membrana (razão entre área de transferência e vazão de alimentação, $A_m/\dot{V}_f$) governa a resposta termodinâmica, energética e hidráulica de módulos comerciais de destilação por membrana com lacuna de ar (AGMD) em configuração espiral, operando em escala piloto (TRL~6) sem vácuo e acionados por calor residual de turbina a \SI{80}{\celsius}. Foram conduzidos 30 ensaios em regime estacionário comparando os módulos Aquastill PLICA13 (\SI{12.96}{\square\meter}, \SI{1500}{\liter\per\hour}, $A_m/\dot{V}_f = \SI{8.64}{\square\meter\per(\cubic\meter\per\hour)}$) e PLICA26 (\SI{25.92}{\square\meter}, \SI{2000}{\liter\per\hour}, $A_m/\dot{V}_f = \SI{12.96}{\square\meter\per(\cubic\meter\per\hour)}$) ao longo de cinco níveis de salinidade entre \SI{35}{\gram\per\liter} e \SI{235}{\gram\per\liter}. Os resultados evidenciam três fenômenos principais: (i) compromisso entre recuperação interna de calor e produtividade a \SI{35}{\gram\per\liter}, no qual o PLICA26 alcança \textit{Gained Output Ratio} (GOR) \SI{30}{\percent} superior ($2{,}46$ contra $1{,}89$), enquanto o PLICA13 apresenta fluxo de permeado \SI{40}{\percent} maior (\SI{3.61}{\liter\per\square\meter\per\hour} contra \SI{2.59}{\liter\per\square\meter\per\hour}); (ii) inversão do fluxo em alta salinidade, devido à queda relativa mais acentuada do PLICA13 (\SI{-81}{\percent}) frente ao PLICA26 (\SI{-68}{\percent}), fazendo o PLICA26 superar o PLICA13 a \SI{235}{\gram\per\liter} (\SI{0.82}{\liter\per\square\meter\per\hour} contra \SI{0.69}{\liter\per\square\meter\per\hour}); e (iii) manutenção do aporte térmico residual entre \SI{15.0}{\kilo\watt} e \SI{18.7}{\kilo\watt}, elevando o consumo térmico específico (STEC) em $3{,}6\times$ no PLICA26 (\SI{242}{\kilo\watt\hour\per\cubic\meter} para \SI{875}{\kilo\watt\hour\per\cubic\meter}) e $6{,}3\times$ no PLICA13 (\SI{315}{\kilo\watt\hour\per\cubic\meter} para \SI{1976}{\kilo\watt\hour\per\cubic\meter}). A rejeição de sais permaneceu acima de \SI{99.1}{\percent} em todos os ensaios, mesmo operando acima das vazões e salinidades nominais de catálogo (\SI{150}{\gram\per\liter}), delimitando janelas operacionais para dessalinização e concentração de salmouras com calor residual.
+
+\vspace{6pt}
+\noindent\textbf{Palavras-chave:} Destilação por membrana com lacuna de ar (AGMD); Calor residual de turbina; Área específica de membrana; Salmoura hipersalina; Módulos espirais comerciais; Eficiência energética (GOR e STEC).
+\end{abstract}
+
+% -------------------------------------------------------------------------
+% SUMARIO
+% -------------------------------------------------------------------------
+\newpage
+\tableofcontents
+
+% -------------------------------------------------------------------------
+% NOMENCLATURA
+% -------------------------------------------------------------------------
+\newpage
+\section*{Nomenclatura}
+\addcontentsline{toc}{section}{Nomenclatura}
+
+{\small
+\renewcommand{\arraystretch}{0.9}
+\begin{tabularx}{\textwidth}{@{} l X l @{}}
+\toprule
+\textbf{Símbolo} & \textbf{Descrição} & \textbf{Unidade} \\
+\midrule
+$A_m$ & Área efetiva de membrana do módulo & \si{\square\meter} \\
+$A_m/\dot{V}_f$ & Área específica de membrana por vazão de alimentação & \si{\square\meter\per(\cubic\meter\per\hour)} \\
+$A_{env}$ & Área de membrana por envelope (\SI{2.16}{\square\meter}) & \si{\square\meter} \\
+$A_{req}$ & Área de membrana necessária para concentrar a água de produção & \si{\square\meter} \\
+$c_p(S)$ & Calor específico da solução salina em função da salinidade & \si{\kilo\joule\per\kilo\gram\per\kelvin} \\
+$CV_{int}$, $CV_{rep}$ & Coeficientes de variação do fluxo dentro do ensaio e entre réplicas & -- \\
+$f_{PW}$ & Fator de correção para água de produção & -- \\
+$h$, $k$ & Coeficientes de transferência de calor e de massa no canal & \si{\watt\per\square\meter\per\kelvin}, \si{\meter\per\second} \\
+$J^*$ & Fluxo normalizado pelo valor previsto pela ANCOVA & -- \\
+$N_{env}$ & Número de envelopes de membrana do módulo & -- \\
+$S^*$ & Salinidade crítica de inversão do fluxo entre os módulos & \si{\gram\per\liter} \\
+$\dot{V}_{env}$ & Vazão de alimentação por envelope & \si{\liter\per\hour} \\
+$\mathrm{GOR}$ & \textit{Gained Output Ratio} (razão de ganho térmico corrigida) & -- \\
+$J$ & Fluxo médio de permeado & \si{\liter\per\square\meter\per\hour} \\
+$\dot{m}_d$ & Vazão mássica de destilado produzido & \si{\kilo\gram\per\second} \\
+$\dot{m}_f$ & Vazão mássica da corrente de alimentação & \si{\kilo\gram\per\second} \\
+$p_v(S,T)$ & Pressão parcial de vapor da salmoura & \si{\pascal} \\
+$\dot{Q}_{in}$ & Taxa de calor residual entregue ao processo no aquecedor & \si{\kilo\watt} \\
+$\dot{Q}_{req}$ & Calor residual necessário para concentrar a água de produção & \si{\kilo\watt} \\
+$S$ & Salinidade da alimentação (Sólidos Dissolvidos Totais -- TDS) & \si{\gram\per\liter} \\
+$S_0$, $S_f$ & Salinidade inicial e final na concentração da água de produção & \si{\gram\per\liter} \\
+$SR$ & Rejeição aparente de sais & \si{\percent} \\
+$\mathrm{STEC}$ & Consumo Térmico Específico (\textit{Specific Thermal Energy Consumption}) & \si{\kilo\watt\hour\per\cubic\meter} \\
+$T_{1.2}$ & Temperatura de entrada da alimentação fria no condensador (TIC-1.2) & \si{\celsius} \\
+$T_{1.3}$ & Temperatura de saída do condensador / entrada do aquecedor (TI-1.3) & \si{\celsius} \\
+$T_{1.4}$ & Temperatura de entrada da alimentação quente no evaporador (TIC-1.4) & \si{\celsius} \\
+$T_{1.5}$ & Temperatura de saída da salmoura no evaporador (TI-1.5) & \si{\celsius} \\
+$t$ & Tempo de coleta de permeado no tanque volumétrico & \si{\hour} \\
+$V_d$ & Volume calibrado do tanque de coleta de destilado (\SI{3.60}{\liter}) & \si{\liter} \\
+$\dot{V}_d$ & Vazão volumétrica de produção de destilado & \si{\cubic\meter\per\hour} \\
+$\dot{V}_f$ & Vazão volumétrica de alimentação do módulo & \si{\liter\per\hour} ou \si{\cubic\meter\per\hour} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Letras Gregas}} \\
+\midrule
+$\beta$ & Inclinação temporal da condutividade do destilado & \si{\micro\siemens\per\centi\meter\per\hour} \\
+$\delta_T$, $\delta_c$ & Espessuras das camadas limite térmica e de concentração & \si{\micro\meter} \\
+$\varepsilon(S)$ & Fração da perda de fluxo não explicada pela atividade da água & -- \\
+$\eta_{rec}$ & Fração do calor recuperado na WHRU entregue ao módulo & -- \\
+$\Delta h_v(S,T)$ & Entalpia específica de vaporização corrigida pela salinidade & \si{\kilo\joule\per\kilo\gram} \\
+$\Delta P$ & Perda de carga hidráulica no circuito do módulo & \si{\milli\bar} \\
+$\Delta T_{\mathrm{ef}}$ & Força motriz térmica efetiva descontada a elevação do ponto de ebulição & \si{\kelvin} \\
+$\Delta T_{\mathrm{eb}}$ & Elevação do ponto de ebulição (\textit{Boiling Point Elevation} -- BPE) & \si{\kelvin} \\
+$\kappa_d, \kappa_f$ & Condutividade elétrica do destilado e da alimentação & \si{\micro\siemens\per\centi\meter} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Siglas e Abreviações}} \\
+\midrule
+AGMD & Destilação por Membrana com Lacuna de Ar (\textit{Air Gap Membrane Distillation}) & \\
+ANCOVA & Análise de Covariância & \\
+ANOVA & Análise de Variância & \\
+CIP & Limpeza no Local (\textit{Cleaning-in-Place}) & \\
+CLP & Controlador Lógico Programável & \\
+FRR & Razão de recuperação de fluxo após limpeza (\textit{Flux Recovery Ratio}) & \\
+FAT & Teste de Aceitação em Fábrica (\textit{Factory Acceptance Test}) & \\
+GUM & Guia para a Expressão da Incerteza de Medição & \\
+IHM & Interface Homem-Máquina & \\
+LQ & Limite de Quantificação & \\
+P\&ID & Diagrama de Tubulação e Instrumentação (\textit{Piping and Instrumentation Diagram}) & \\
+PP & Polipropileno & \\
+PTFE & Politetrafluoroetileno & \\
+TRL & Nível de Maturidade Tecnológica (\textit{Technology Readiness Level}) & \\
+V-AGMD & AGMD Assistida por Vácuo (\textit{Vacuum-Assisted AGMD}) & \\
+WHRU & Unidade de Recuperação de Calor dos Gases de Exaustão (\textit{Waste-Heat Recovery Unit}) & \\
+\bottomrule
+\end{tabularx}
+}
+\newpage
+
+% =========================================================================
+% 1. INTRODUCAO
+% =========================================================================
+\section{Introdução}
+\label{sec:introducao}
+
+Água de produção é a água que chega à superfície junto com o petróleo e o gás natural. Ela reúne a água de formação presente no reservatório e a água injetada para manter a pressão. É o maior efluente da indústria de óleo e gás em volume: estima-se que sejam gerados cerca de três barris de água por barril de óleo, cerca de 250 milhões de barris por dia no mundo, e essa razão cresce à medida que os campos amadurecem \citep{veil2004, fakhrulrazi2009}. A composição varia muito entre reservatórios e ao longo da vida do campo. Inclui óleo disperso, compostos orgânicos dissolvidos (BTEX, fenóis e ácidos orgânicos de cadeia curta), amônia, metais, sólidos suspensos, resíduos de produtos químicos de processo e uma carga salina que vai de poucos gramas por litro a valores hipersalinos acima de \SI{200}{\gram\per\liter} \citep{fakhrulrazi2009, igunnu2014, shaffer2013}.
+
+Em plataformas marítimas, a água de produção é tratada para descarte no mar ou reinjetada no reservatório. No Brasil, o descarte contínuo é regulado pela Resolução CONAMA n\textsuperscript{o}~393/2007, que limita o teor de óleos e graxas \citep{conama2007}. Os dois destinos impõem custos crescentes em campos maduros: o volume a tratar aumenta, o espaço e o peso disponíveis nas unidades são limitados e a pressão ambiental pela redução do descarte é cada vez maior. Nesse cenário ganham interesse as estratégias de redução de volume e de descarte mínimo ou zero de líquidos, que exigem remover a água da salmoura e não só o óleo \citep{tong2016, panagopoulos2019}.
+
+As tecnologias convencionais de tratamento de água de produção foram concebidas sobretudo para remover óleo e sólidos. Hidrociclones, flotação, filtração, adsorção, processos químicos e biológicos e membranas de micro e ultrafiltração atendem bem a esse objetivo, mas não removem os sais dissolvidos \citep{fakhrulrazi2009, igunnu2014}. Para dessalinizar é preciso um processo de separação de sais. A osmose inversa é o processo mais eficiente para água do mar, porém a pressão osmótica restringe sua aplicação a alimentações de até cerca de \SIrange{70}{80}{\gram\per\liter}, e o desempenho é prejudicado por incrustação inorgânica e pelo depósito de orgânicos e óleo residual na membrana \citep{shaffer2013, thiel2015}. Para águas de produção mais salinas, ou para concentrar a salmoura gerada pela própria osmose inversa, os processos térmicos são a alternativa usual.
+
+Os processos térmicos, como a destilação por múltiplo estágio flash (MSF), a destilação por múltiplo efeito (MED) e a compressão mecânica de vapor (MVC), seguida ou não de cristalizadores, são pouco sensíveis à salinidade da alimentação e produzem destilado de alta pureza \citep{eldessouky2002}. Em contrapartida, consomem muita energia, exigem materiais resistentes à corrosão e equipamentos de grande porte, o que dificulta seu uso em plataformas \citep{shaffer2013, thiel2015, tong2016}. A demanda térmica, porém, deixa de ser crítica quando há calor disponível sem custo de oportunidade. As unidades offshore geram eletricidade e acionam compressores com turbinas a gás, que rejeitam parcela expressiva da energia do combustível como calor de exaustão e de resfriamento, hoje pouco aproveitado \citep{nguyen2013, pierobon2013}. Usar esse calor residual para tratar a água de produção converte uma perda energética em capacidade de tratamento. Para isso é preciso um processo térmico compacto, capaz de operar com calor de baixa temperatura e tolerante a alimentações complexas e muito salinas.
+
+A destilação por membrana (MD) reúne essas características. Nela, uma membrana microporosa hidrofóbica separa a alimentação quente de um lado frio, e o vapor de água atravessa os poros impulsionado pela diferença de pressão parcial de vapor, enquanto os íons e os compostos não voláteis ficam retidos \citep{lawson1997, alkhudhiri2012}. O processo opera em pressão próxima da atmosférica e em temperaturas de \SIrange{60}{85}{\celsius}, compatíveis com calor residual de baixa entalpia. A força motriz é pouco afetada pela pressão osmótica, de modo que o processo tolera salinidades próximas da saturação. Os módulos podem ser construídos em materiais poliméricos, imunes à corrosão \citep{alkhudhiri2012, drioli2015}. Entre as configurações, a destilação por membrana com lacuna de ar (AGMD) em módulos espirais permite recuperar internamente o calor latente de condensação para pré-aquecer a alimentação. Isso eleva a razão de ganho de saída (GOR) acima da unidade e reduz o calor externo necessário \citep{winter2011}. Estudos com água de produção e com salmouras de águas associadas mostram que a MD obtém destilado de alta qualidade a partir dessas correntes \citep{macedonio2014, duong2015}. Também revelam os desafios próprios dessa matriz: molhamento dos poros por surfactantes e óleo, incrustação inorgânica e orgânica e passagem de compostos voláteis, como amônia e BTEX, para o destilado \citep{tijing2015, rezaei2018}.
+
+Apesar desse potencial, a MD ainda tem pouca maturidade em escala industrial. A maior parte da literatura relata ensaios de bancada com membranas planas de área da ordem de centímetros quadrados, em ensaios curtos com soluções sintéticas de NaCl. Essas condições correspondem a níveis baixos de maturidade tecnológica (TRL) e não reproduzem a polarização de temperatura e de concentração, a recuperação interna de calor nem a hidráulica de um módulo comercial \citep{thomas2017, mankins1995}. Os estudos em escala piloto com módulos de vários metros quadrados são poucos. Eles se concentram em dessalinização de água do mar com energia solar ou calor residual de outras fontes \citep{schwantes2013, dow2016}, em configurações assistidas por vácuo na lacuna (V-AGMD) \citep{andresmanas2020, requena2023, malaguti2024} ou na validação de modelos \citep{bindels2026}. Raramente ultrapassam a salinidade nominal de catálogo, em geral \SI{150}{\gram\per\liter}. Faltam, em particular, três tipos de dado. O primeiro (L1) são medições acima de \SI{150}{\gram\per\liter} em módulos de \SIrange{13}{26}{\square\meter} com réplicas e incerteza declarada. O segundo (L2) é a avaliação de como o aumento da área do módulo altera a eficiência térmica, a estabilidade e a qualidade do destilado, e não apenas o fluxo. O terceiro (L3) é a comparação, na mesma planta, entre salmoura sintética e água de produção real. Sem esses dados não é possível dimensionar com segurança uma unidade de MD alimentada por calor de turbina (D1), nem estimar quanto destilado cada megawatt de calor residual produz em uma plataforma (D2). São necessários, portanto, estudos em alto TRL que acoplem módulos comerciais de MD a uma fonte real de calor residual e os operem com água de produção.
+
+% =========================================================================
+% 2. METODOLOGIA
+% =========================================================================
+\section{Metodologia}
+
+Este capítulo descreve o trabalho experimental realizado, Figura ~\ref{fig:fluxograma}, para avaliar a destilação por membrana com intervalo de ar em escala piloto (TRL~6), acionada pelo calor residual de uma microturbina. Foram testados dois módulos comerciais com áreas diferentes, PLICA13 e PLICA26, em duas campanhas de ensaio: a primeira com salmoura sintética de 35 a \SI{235}{\gram\per\liter}, com três réplicas de cada curva por módulo, e a segunda com água de produção real da Bacia de Campos. Todos os ensaios foram conduzidos em batelada, com o destilado retornando continuamente ao tanque de alimentação para manter constante a salinidade.
+
+Os subtópicos seguem a sequência do trabalho. A Seção~\ref{sec:planta} descreve a planta piloto: a microturbina e a recuperação de calor dos gases de exaustão, o circuito de água quente que entrega esse calor ao skid, o skid AGMD, a construção dos módulos e a instrumentação, com suas incertezas. A Seção~\ref{sec:matriz} apresenta a matriz experimental e o procedimento operacional das duas campanhas, além da caracterização química da alimentação e do destilado. A Seção~\ref{sec:regime} define o critério usado para selecionar as janelas de regime estacionário a partir dos registros do supervisório. A Seção~\ref{sec:indicadores} define os indicadores de desempenho (fluxo, carga térmica, GOR, STEC e rejeição de sais) e as propriedades termofísicas da salmoura usadas em seu cálculo. A Seção~\ref{sec:estat} descreve a avaliação de incertezas, apresenta as hipóteses de trabalho e os testes estatísticos usados para verificá-las. A Seção~\ref{sec:analises} descreve nove análises complementares que, sem novos ensaios, convertem as medições em parâmetros de projeto e operação. Por fim, a Seção~\ref{sec:lacunas} indica como esse conjunto de dados responde às lacunas da literatura e às questões de dimensionamento levantadas na Introdução.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/fluxograma_metodologia.pdf}
+  \caption{Fluxograma da metodologia experimental: infraestrutura da planta piloto, campanhas de ensaio com salmoura sintética e com água de produção real, aquisição de dados, processamento e blocos de resultados.}
+  \label{fig:fluxograma}
+\end{figure}
+
+\subsection{Aparato Experimental}
+\label{sec:planta}
+
+A campanha experimental foi realizada em uma planta piloto em TRL~6 que acopla uma microturbina a gás a uma unidade de dessalinização AGMD Aquastill (modelo AQ25BR01) \citep{AquastillManual}. A instalação é organizada em três blocos: (i) a fonte de calor, formada pela microturbina a gás, por seu suprimento de combustível e por uma unidade de recuperação de calor dos gases de exaustão (WHRU, \textit{waste-heat recovery unit}); (ii) um circuito intermediário de água quente, que transporta o calor recuperado, rejeita o excedente em uma torre de resfriamento e entrega à unidade de dessalinização a carga térmica requerida; e (iii) o skid AGMD, que abriga um módulo espiral por vez (PLICA13 ou PLICA26), seus circuitos de alimentação, de destilado e de limpeza (CIP) e a instrumentação usada no cálculo dos indicadores de desempenho da Seção~\ref{sec:indicadores}. O arranjo geral da planta é mostrado na Figura~\ref{fig:plant3d}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{planta3d_anotada}
+  \caption{Arranjo tridimensional da planta piloto em TRL~6: (1) tanque de combustível com bacia de contenção; (2) microturbina a gás; (3) unidade de recuperação de calor dos gases de exaustão (WHRU); (4) chaminé; (5) trocador de calor a placas do circuito de rejeição de calor; (6) bomba de circulação de água quente; (7) tanques de armazenamento e reservatório; (8) contêiner com a sala de controle; (9) unidade de dessalinização AGMD.}
+  \label{fig:plant3d}
+\end{figure}
+
+A microturbina a gás (Bladon MTG12; item 2 da Figura~\ref{fig:plant3d}) é alimentada por um tanque de combustível com bacia de contenção (item 1). Os gases de exaustão atravessam a WHRU (item 3; ACTE), um trocador de calor gás--água, antes de deixarem a instalação pela chaminé (item 4). A temperatura e a pressão do lado dos gases são medidas a montante (TI-09, PI-03) e a jusante (TI-10, PI-04) da WHRU (Figura~\ref{fig:pid_integration}). 
+
+A MTG12 é um grupo gerador de microturbina com mancais a ar, resfriado a ar, com potência nominal de \SI{12}{\kilo\watt} (\SI{12}{\kilo\volt\ampere}, \SI{230}{\volt} monofásico, 50 ou \SI{60}{\hertz}) em regime contínuo e rotação de \num{65000} a \num{135000}~rpm. A plena carga, a vazão de gases de exaustão é de \SI{0.15}{\kilo\gram\per\second} e o consumo nominal de diesel é de \SI{5.6}{\liter\per\hour} (2,2, 3,2 e \SI{4.3}{\liter\per\hour} a 25, 50 e \SI{75}{\percent} da carga); a máquina opera também com biodiesel, querosene e parafina \citep{bladon_ds}. A potência disponível diminui com a temperatura ambiente: ao nível do mar, cai para \SI{10.4}{\kilo\watt} a \SI{30}{\celsius} e \SI{9.9}{\kilo\watt} a \SI{35}{\celsius} \citep{bladon_guia}. A WHRU é um recuperador ACTE GAP 30-3-2, trocador gás--líquido de placas enroladas em espiral com espaçamento de \SI{2}{\milli\meter}, montado em duto DN300 ($\varnothing\,\SI{323.9}{\milli\meter} \times \SI{840}{\milli\meter}$, \SI{50}{\kilo\gram}, superfície projetada de \SI{5.87}{\square\meter}), especificado para gases entre 200 e \SI{700}{\celsius}, vazões de \num{250} a \SI{2500}{\cubic\meter\per\hour} (condições normais) e potência recuperada de 50 a \SI{300}{\kilo\watt} \citep{acte_gap}. A vazão de exaustão da MTG12, cerca de \SI{420}{\cubic\meter\per\hour} em condições normais, fica na parte inferior dessa faixa. Como ordem de grandeza, o consumo a plena carga (\SI{5.6}{\liter\per\hour} a \SI{0.850}{\kilo\gram\per\liter}), com poder calorífico inferior típico do diesel de cerca de \SI{42.8}{\mega\joule\per\kilo\gram}, corresponde a cerca de \SI{57}{\kilo\watt} de combustível; descontados os \SI{12}{\kilo\watt} elétricos, cerca de \SI{45}{\kilo\watt} deixam a turbina como calor, sobretudo nos gases de exaustão. Nos ensaios, os gases entraram na WHRU entre \valTnoveMin{} e \SI{\valTnoveMax}{\celsius} (TI-09) e saíram entre \valTdezMin{} e \SI{\valTdezMax}{\celsius} (TI-10). Com a vazão de exaustão nominal, esse resfriamento corresponde a \valQexhMin{} a \SI{\valQexhMax}{\kilo\watt} cedidos pelos gases, dos quais a água do circuito recuperou \valQwhruMin{} a \SI{\valQwhruMax}{\kilo\watt} (efetividade aparente da WHRU de \valEfetMin{} a \valEfetMax; análise A5). \todo{Informar o combustível usado nos ensaios.}
+
+A potência elétrica gerada pela turbina é dissipada em um banco de resistências. Um seletor no painel elétrico a direciona para o banco R1, um aquecedor em linha instalado no circuito de água quente a jusante da WHRU, ou para o banco R2, resfriado a ar. Com R2 selecionado, o circuito de água quente recebe apenas o calor recuperado da exaustão; com R1 selecionado, a potência elétrica também é convertida em calor no circuito. Os registros do circuito de água quente mostram que a água ganhou cerca de \SI{2}{\kelvin} entre TI-02 e TI-03 em \valQrumN{} dos 30 ensaios, o que corresponde a \valQrumMin{} a \SI{\valQrumMax}{\kilo\watt} entregues por R1; apenas no segundo ensaio do PLICA26 a \SI{35}{\gram\per\liter} essa parcela foi desprezível (\SI{\valQrumZero}{\kilo\watt}). Nos ensaios, portanto, o circuito recebeu o calor recuperado da exaustão somado a parte da potência elétrica da turbina convertida em calor em R1 (Tabela~\ref{tab:calor}). \todo{Confirmar no registro de operação qual banco foi selecionado em cada ensaio.}
+
+O circuito de água quente (linhas pretas na Figura~\ref{fig:pid_integration}) é fechado, protegido por um vaso de expansão e por uma válvula de segurança, e acionado pela bomba P1. A água deixa a WHRU, passa pela válvula de alívio PSV-01 e pelo vaso de expansão, atravessa R1 (TI-02 na entrada e TI-03 na saída) e chega ao coletor de suprimento (ponto B). Desse ponto, a válvula manual VM-06 e a válvula de três vias V3V-02 enviam o escoamento (FI-03) ao trocador de calor residual da unidade de dessalinização (TI-HE, identificado como HX-3.1 na Figura~\ref{fig:pid_trl6}). A válvula de retenção VR-02 permite contornar o trocador, e a VM-05, toda a unidade de dessalinização. A água que retorna da unidade (TI-04) é recolhida no coletor de retorno junto com a vazão de desvio (FI-02, TI-05). No ponto A, a válvula de três vias V3V-01 divide o retorno entre um trocador de calor a placas, resfriado por um circuito de torre de resfriamento (bomba P2; FI-04, TI-07, TI-08, PI-02), e um desvio com a válvula de retenção VR-01. Esse arranjo rejeita o calor não utilizado pela unidade de dessalinização e fixa a temperatura na entrada da WHRU (TI-06, TI-01; PI-01 e FI-01 na descarga de P1). Um reservatório conectado pelas válvulas VM-01 e VM-02 é usado para encher o circuito e repor perdas.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{PID_turbina_dessalinizacao}
+  \caption{Diagrama de tubulação e instrumentação (P\&ID) da integração entre a microturbina a gás e a unidade de dessalinização: linha de gases de exaustão (vermelho), circuito de água quente que recupera calor na WHRU (preto), circuito de água de resfriamento para rejeição de calor (azul) e conexão elétrica aos bancos de resistências R1 e R2 (tracejado). TI-HE é o trocador de calor residual do skid de dessalinização (HX-3.1 na Figura~\ref{fig:pid_trl6}).}
+  \label{fig:pid_integration}
+\end{figure}
+
+A interface entre os dois sistemas é, portanto, um único trocador de calor líquido--líquido. A água do circuito quente nunca entra em contato com a alimentação salina, o que protege o lado da turbina contra incrustação e corrosão pela salmoura, e a unidade de dessalinização enxerga a turbina como uma fonte de água quente a temperatura controlada. Como o calor entregue ao skid é medido de forma independente nos dois lados do HX-3.1 (FI-03 e TI-03/TI-04 no lado de aquecimento; FIC-1.1 e TI-1.3/TIC-1.4 no lado da alimentação), os dois valores permitem verificar a carga térmica $\dot{Q}_{in}$ usada na Equação~\eqref{eq:qin}. Os sensores do circuito de água quente foram registrados a cada \SI{1}{\second} pelo supervisório da turbina, independente do CLP do skid. Como os relógios dos dois sistemas não estavam sincronizados, cada ensaio foi associado ao registro da turbina pela correlação das flutuações rápidas de $T_{1.2}$ e $T_{1.4}$ com os canais TI-B e TI-02 (Apêndice~\ref{app:pareamento}).
+
+Os equipamentos principais e auxiliares da fonte de calor e do circuito de integração estão listados na Tabela~\ref{tab:aux_equipment}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Equipamentos auxiliares da fonte de calor residual e do circuito de integração. Quando há mais de um fabricante, trata-se dos fornecedores candidatos do item.}
+  \label{tab:aux_equipment}
+  \small
+  \begin{tabularx}{\textwidth}{@{}cY{1.15}lY{0.85}@{}}
+    \toprule
+    Qtd. & Equipamento & Aquisição & Fabricante \\
+    \midrule
+    4 & Microturbina a gás (Bladon MTG12) & Importado & Bladon \citep{web_bladon, bladon_ds} \\
+    4 & WHRU com automação (ACTE GAP 30-3-2) & Importado & ACTE \citep{web_acte, acte_gap} \\
+    4 & Unidade de dessalinização (AGMD) & Importado & Aquastill \citep{AquastillManual} \\
+    2 & Bombas com inversor de frequência & Nacional & Schneider / Grundfos \citep{web_grundfos} / Dancor \citep{web_dancor} \\
+    4 & Bombas & Nacional & SBLUE \\
+    2 & Inversores de frequência & Nacional & WEG \citep{web_weg} \\
+    1 & Trocador de calor a placas & Nacional & Tranter \citep{web_tranter} / Alfa Laval \citep{web_alfalaval} / APX \\
+    1 & Torre de resfriamento & Nacional & Alpina / Torritelli / Megacal \\
+    1 & Válvula de alívio (1~pol, \SI{10}{\bar}) & Nacional & Phelps \\
+    1 & Reservatório & Nacional & FIBRAV \citep{web_fibrav} / MG Fibras / JE Fiber \\
+    1 & Vaso de expansão & Nacional & Howa / Emmet / Komeco \citep{web_komeco} \\
+    1 & Válvulas de três vias e automação & Nacional & Inmar / Irritron \\
+    2 & Bancos de resistências / painéis elétricos & Nacional & Integrador local \\
+    1 & Painel de instrumentação & Nacional & Integrador local \\
+    4 & Console de aquisição de dados (CLP) & Nacional & Siemens \citep{web_siemens} \\
+    14 & Sensores de temperatura (Pt100) & Nacional & Omega \citep{web_omega} / Rucken / Emerson \citep{web_emerson} \\
+    6 & Transmissores de vazão tipo turbina & Nacional & Rucken / Wika \citep{web_wika} / Krohne \citep{web_krohne} \\
+    4 & Sensores de pressão absoluta (até \SI{10}{\bar}) & Nacional & Rucken / Wika \citep{web_wika} \\
+    4 & Compressores de ar (\SI{200}{\liter}) & Nacional & Fornecedores locais \\
+    1 & Tanque de combustível & Nacional & WebPlasticos / FormingPlast / Stemac \citep{web_stemac} \\
+    3 & Tanques de PP & Nacional & Vechi e Schultz \\
+    -- & Tubulação, conexões e isolamento & Nacional & Fornecedores locais \\
+    -- & Tubos e conexões de PVC & Nacional & Obramax \citep{web_obramax} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+O skid de dessalinização (Figura~\ref{fig:pid_trl6}) é montado sobre um único palete e opera em batelada com recirculação. O tanque de alimentação e salmoura T-1.1 abastece a bomba de circulação P-1.1, cuja rotação é ajustada por um inversor de frequência para manter a vazão medida pelo FIC-1.1 no valor de referência (\SI{2000}{\liter\per\hour} para o PLICA26 e \SI{1500}{\liter\per\hour} para o PLICA13). A alimentação fria passa primeiro pelo sensor indutivo de condutividade QIC-1.1 e pelo resfriador CX-1.1, no qual a válvula de três vias V-5.1, comandada pelo TIC-1.2, pode desviar água de resfriamento para reduzir a temperatura de entrada. Em seguida, entra nos canais do condensador do módulo (TIC-1.2, PI-1.2), recupera o calor latente liberado pelo vapor que condensa e sai pré-aquecida (TI-1.3). No trocador de calor residual HX-3.1, é aquecida até a temperatura de entrada quente, controlada pelo TIC-1.4 por meio da válvula de três vias V-6.1, que modula a vazão de água de aquecimento vinda do circuito da turbina (\SI{80}{\celsius} em todos os ensaios). A salmoura quente percorre então os canais do evaporador (PI-1.4), deixa o módulo em TI-1.5 e retorna ao T-1.1 pela V-11, ou ao tanque de CIP T-2.1 pela V-10 durante a limpeza. Em todos os ensaios o destilado, depois de medido no T-4.1, foi devolvido continuamente ao T-1.1. Com esse retorno total, o volume e a concentração da alimentação permanecem constantes durante o ensaio, o que mantém a condutividade lida no QIC-1.1 estável e permite associar cada ensaio a uma única salinidade.
+
+A água de alimentação nova é admitida no T-1.1 por filtros de cartucho em duplex (F-A1/A2 e F-B1/B2, uma linha em operação e outra em reserva), pelo hidrômetro totalizador FQ-7.1 e pela válvula solenoide V-7.1, acionada pela chave de nível LS-1.2. A salmoura é descartada pela bomba P-9.1, e o circuito de CIP (tanque T-2.1, válvulas V-7.2 e V-13) é usado entre campanhas.
+
+O destilado deixa a base do módulo, passa pelo sensor de condutividade QI-4.1 e pelo sensor de temperatura TI-4.1 e é coletado no tanque de medição T-4.1 (\SI{3.60}{\liter}). As chaves de nível LS-4.1 e LS-4.2 disparam cada esvaziamento do tanque pela bomba P-4.1, e o CLP calcula a vazão de destilado a partir do volume fixo e do intervalo entre esvaziamentos consecutivos. A pressão na lacuna de ar é lida no PI-4.1. O tanque está ligado a uma linha de vácuo e respiro com as válvulas solenoides V-4.1 a V-4.3 e a um ejetor a jato de água EJ-5.1 no retorno da água de resfriamento, o que permite operar o módulo no modo assistido por vácuo (V-AGMD). Essa opção não foi usada neste trabalho: a lacuna foi mantida em pressão próxima da atmosférica (PI-4.1 entre \SI{-8}{\milli\bar} e \SI{-0.4}{\milli\bar}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{PID_TRL6}
+  \caption{Diagrama de tubulação e instrumentação (P\&ID) do skid AGMD Aquastill em TRL~6, redesenhado a partir do P\&ID do fabricante \citep{AquastillManual}. Azul: alimentação fria; vermelho: alimentação quente após o HX-3.1; laranja: água de aquecimento do circuito da turbina; azul-claro: água de resfriamento; verde: destilado; tracejado: linhas de vácuo e respiro e sinais de controle. O módulo M-1 é o PLICA13 ou o PLICA26.}
+  \label{fig:pid_trl6}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsubsection{Princípio de Funcionamento e Construção dos Módulos AGMD}
+\label{sec:modulos}
+
+Os dois módulos são unidades AGMD espirais com recuperação interna de calor em contracorrente. Cada envelope de membrana é enrolado junto com um envelope de condensador em torno de um núcleo central, de modo que cada volta contém, do lado quente para o frio, um canal do evaporador (salmoura), uma membrana microporosa hidrofóbica, uma lacuna de ar, uma folha de condensação e um canal do condensador (alimentação). A salmoura quente entra no canal do evaporador em TIC-1.4 e resfria ao longo do canal à medida que fornece o calor latente de evaporação. A alimentação fria escoa em sentido oposto no canal do condensador, entre TIC-1.2 e TI-1.3, e é pré-aquecida pelo calor de condensação que atravessa a folha. A água evapora na superfície quente da membrana, o vapor se difunde pelos poros e pela lacuna de ar, mantida aberta por um espaçador, e condensa sobre a folha. O condensado escoa por gravidade ao longo da lacuna até a saída de destilado, sem se misturar a nenhuma das correntes líquidas. A interface líquido--vapor permanece na boca dos poros porque a pressão hidrostática nos canais fica abaixo da pressão de entrada de líquido da membrana; por esse motivo, o fabricante limita a pressão nos canais a \SI{600}{\milli\bar}.
+
+A força motriz é a diferença de pressão de vapor entre a superfície quente da membrana e a superfície de condensação. Ela depende da diferença local de temperatura através do envelope, reduzida pela polarização de temperatura, pela resistência da lacuna de ar e, em salmouras concentradas, pela elevação do ponto de ebulição (Seção~\ref{sec:res_bpe}). A recuperação interna de calor reduz a demanda externa de calor à diferença $T_{1.4}-T_{1.3}$, o que explica por que canais mais longos ou vazões menores por unidade de área (maior $A_m/\dot{V}_f$) elevam o GOR à custa do fluxo.
+
+Os dois módulos usam a mesma membrana, os mesmos espaçadores e o mesmo comprimento de envelope, e diferem apenas no número de envelopes e, portanto, na área de membrana (Tabela~\ref{tab:modules}). O PLICA26 tem o dobro de envelopes do PLICA13 (12 contra 6), cada um com área ativa de \SI{2.16}{\square\meter}. Como o PLICA26 operou com vazão apenas \SI{33}{\percent} maior, sua área específica por vazão é \SI{50}{\percent} maior.
+
+A Figura~\ref{fig:module_construcao} mostra a sequência construtiva dos módulos, reconstituída a partir das folhas de dados do fabricante e das patentes que descrevem o princípio de fabricação \citep{patWO2010011138, patWO2013144004}. O elemento básico é o envelope membrana--condensador (Figura~\ref{fig:module_construcao}a): uma membrana de PTFE e uma folha de condensação PET/Al/PET, separadas pelo espaçador da lacuna de ar e seladas nas bordas longas, formam o envelope de destilado. Os espaçadores dos canais de salmoura e da lacuna (Figura~\ref{fig:module_construcao}b) definem a espessura e a porosidade dos canais listadas na Tabela~\ref{tab:modules}. Os envelopes são dobrados em zigue-zague (Figura~\ref{fig:module_construcao}c), de modo que os canais quentes (espaço 30) ficam entre duas membranas e os canais frios (espaço 31) entre duas folhas de condensação. Cada espaçador de salmoura é fixado em um suporte tubular ranhurado (Figura~\ref{fig:module_construcao}d), que depois funciona como entrada ou saída do canal. O pacote é montado em uma bancada de enrolamento com discos indexados (Figura~\ref{fig:module_construcao}e,f), um canal por ciclo, e enrolado em espiral de Arquimedes em torno de um tubo central (Figura~\ref{fig:module_construcao}g). As faces são seladas com resina (Figura~\ref{fig:module_construcao}h), a face inferior recebe ranhuras que abrem as saídas de destilado (Figura~\ref{fig:module_construcao}i), e os coletores (Figura~\ref{fig:module_construcao}j) distribuem a alimentação fria pela face superior e a salmoura quente pela face inferior, em contracorrente. O conjunto é encapsulado em um corpo monolítico de resina (Figura~\ref{fig:module_construcao}k). O PLICA13 e o PLICA26 seguem a mesma sequência e diferem apenas no número de camadas, 12 ou 24 (Figura~\ref{fig:module_construcao}l).
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.92\textheight,keepaspectratio]{module}
+  \caption{Sequência construtiva dos módulos AGMD espirais PLICA13 e PLICA26: (a) envelope membrana--condensador; (b) espaçadores dos canais de salmoura e da lacuna de ar; (c) unidade de repetição em zigue-zague, com canais quentes (30) e frios (31); (d) fixação do espaçador no suporte tubular; (e) bancada de enrolamento; (f) ciclo de empilhamento; (g) enrolamento em espiral de Arquimedes; (h) selagem das faces com resina; (i) ranhuras de saída do permeado na face inferior; (j) coletores e caminhos de escoamento; (k) carcaça de resina (módulo final); (l) comparação entre os dois módulos. Valores marcados com asterisco foram derivados das folhas de dados ou propostos a partir das patentes \citep{patWO2010011138, patWO2013144004} e não são especificados pelo fabricante. A lacuna de ar é indicada como sob vácuo no projeto original; neste trabalho foi operada em pressão próxima da atmosférica (Seção~\ref{sec:planta}). Espessuras e raios fora de escala.}
+  \label{fig:module_construcao}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Características dos módulos AGMD (folhas de dados dos módulos PK.788 e PK.801 \citep{AquastillManual}) e condições operacionais deste trabalho.}
+  \label{tab:modules}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Lcc@{}}
+    \toprule
+    Parâmetro & PLICA13 & PLICA26 \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Geometria}} \\
+    Área de membrana [\si{\square\meter}] & 12,96 & 25,92 \\
+    Envelopes de membrana / de condensador [--] & 6 / 6 & 12 / 12 \\
+    Comprimento do envelope [\si{\meter}] & 2,7 & 2,7 \\
+    Diâmetro $\times$ altura [\si{\milli\meter}] & 600 $\times$ 520 & 610 $\times$ 520 \\
+    Massa seca [\si{\kilo\gram}] & 45 & 60 \\
+    \multicolumn{3}{@{}l}{\textit{Membrana}} \\
+    Material & \multicolumn{2}{c}{PTFE sobre suporte de PP} \\
+    Espessura [\si{\milli\meter}] & \multicolumn{2}{c}{0,13--0,23} \\
+    Tamanho de poro de referência [\si{\micro\meter}] & \multicolumn{2}{c}{0,45} \\
+    Pressão de entrada de líquido / ponto de bolha em IPA [\si{\bar}] & \multicolumn{2}{c}{2,5 / 1,03} \\
+    \multicolumn{3}{@{}l}{\textit{Canais}} \\
+    Espaçador do canal de salmoura (PP): espessura [\si{\milli\meter}] / porosidade [\si{\percent}] & \multicolumn{2}{c}{2,03 / 77,9} \\
+    Espaçador da lacuna de ar: espessura [\si{\milli\meter}] / porosidade [\si{\percent}] & \multicolumn{2}{c}{0,8 / 90,6} \\
+    Folha de condensação (PET/Al/PET) [\si{\micro\meter}] & \multicolumn{2}{c}{12/38/12} \\
+    Coeficiente de troca térmica da folha [\si{\watt\per\square\meter\per\kelvin}] & \multicolumn{2}{c}{7900} \\
+    \multicolumn{3}{@{}l}{\textit{Limites de catálogo}} \\
+    Vazão de circulação [\si{\liter\per\hour}] & 200--1200 & 600--1500 \\
+    Temperatura [\si{\celsius}] & \multicolumn{2}{c}{5--83} \\
+    Pressão máxima nos canais [\si{\milli\bar}] & \multicolumn{2}{c}{600} \\
+    TDS máximo da alimentação [\si{\gram\per\liter}] & \multicolumn{2}{c}{150} \\
+    Capacidade de destilado [\si{\liter\per\hour}] & 2--60 & 2--130 \\
+    \multicolumn{3}{@{}l}{\textit{Teste de aceitação em fábrica (FAT)}} \\
+    $T_{quente}$--$T_{fria}$ [\si{\celsius}] / vazão [\si{\liter\per\hour}] & 80--25 / 750--900 & 80--22 / 900 \\
+    Condutividade da alimentação / do destilado [\si{\micro\siemens\per\centi\meter}] & 10\,000 / 2,4 & 7500 / 2,1 \\
+    Retenção de sais [\si{\percent}] / pressão na lacuna [\si{\milli\bar}] & 99,98 / $-150$ & 99,97 / $-285$ \\
+    \multicolumn{3}{@{}l}{\textit{Este trabalho}} \\
+    Vazão de alimentação [\si{\liter\per\hour}] & 1500 & 2000 \\
+    Área específica por vazão $A_m/\dot{V}_f$ [\si{\square\meter\per(\cubic\meter\per\hour)}] & 8,64 & 12,96 \\
+    Salinidade da alimentação [\si{\gram\per\liter}] & \multicolumn{2}{c}{35--235} \\
+    Temperatura de entrada quente $T_{1.4}$ [\si{\celsius}] & \multicolumn{2}{c}{80} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+O trocador HX-3.1 é um trocador a placas gaxetado (Sondex S4A-IG16, com 34 placas de titânio de \SI{0.5}{\milli\meter}, \SI{1.34}{\square\meter} de área efetiva e gaxetas de EPDM), projetado para \SI{29}{\kilo\watt} com \SI{2}{\cubic\meter\per\hour} em cada lado \citep{AquastillManual}. As placas de titânio e as conexões de polipropileno no lado da salmoura o tornam adequado a alimentações hipersalinas.
+
+As vazões e as salinidades deste trabalho excedem os limites de catálogo dos dois módulos (Tabela~\ref{tab:modules}). As vazões foram escolhidas como os maiores valores compatíveis com o limite de \SI{600}{\milli\bar} de pressão nos canais (Seção~\ref{sec:matriz}), e salinidades de até \SI{235}{\gram\per\liter} foram usadas para explorar a concentração de salmoura.
+
+Todos os sensores do skid são lidos pelo CLP e registrados pela IHM. A Tabela~\ref{tab:instruments} lista os instrumentos usados no cálculo dos indicadores de desempenho, com a exatidão declarada pelo fabricante. As incertezas-padrão do tipo B foram obtidas supondo distribuição retangular dentro dos limites declarados, $u_B = a/\sqrt{3}$, em que $a$ é a semiamplitude do intervalo de exatidão \citep{GUM2008}. Esses valores entram na propagação descrita na Seção~\ref{sec:estat} e no Apêndice~\ref{app:suplementar}. Os sensores do circuito da turbina estão listados na Tabela~\ref{tab:instruments_loop}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Instrumentação do skid AGMD e incertezas-padrão do tipo B ($u_B=a/\sqrt{3}$; valores avaliados em pontos de operação típicos deste trabalho).}
+  \label{tab:instruments}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}Y{0.907}Y{1.047}Y{1.326}Y{0.837}Y{0.976}Y{0.907}@{}}
+    \toprule
+    Tag & Variável & Instrumento (princípio) & Faixa & Exatidão $\pm a$ & $u_B$ \\
+    \midrule
+    FIC-1.1 & Vazão de alimentação & Bürkert 8041 (eletromagnético) & \todo{} & \SI{3.5}{\percent} da leitura\textsuperscript{a} & \SI{2.0}{\percent} (\SI{40}{\liter\per\hour} a \SI{2000}{\liter\per\hour}) \\
+    TIC-1.2, TI-1.3, TIC-1.4, TI-1.5 & Temperaturas da alimentação e da salmoura & Günther 74-WTH, Pt100 classe B (EN 60751) & \todo{}\textsuperscript{b} & $(0{,}30+0{,}005|T|)$\,K & \SI{0.27}{\kelvin} a \SI{35}{\celsius}; \SI{0.40}{\kelvin} a \SI{80}{\celsius} \\
+    TI-4.1 & Temperatura do destilado & Günther 74-WTH, Pt100 classe B & \todo{}\textsuperscript{b} & $(0{,}30+0{,}005|T|)$\,K & \SI{0.29}{\kelvin} a \SI{40}{\celsius} \\
+    QIC-1.1 & Condutividade da alimentação & Bürkert 8228 (indutivo) & até \SI{200}{\milli\siemens\per\centi\meter}\textsuperscript{c} & \SI{2}{\percent} da leitura + \SI{5}{\micro\siemens\per\centi\meter} & \SI{1.2}{\percent} \\
+    QI-4.1 & Condutividade do destilado & Bürkert 8222 neutrino (condutivo) & \SI{0.05}{\micro\siemens\per\centi\meter} a \SI{10}{\milli\siemens\per\centi\meter} & \SI{3}{\percent} da leitura & \SI{1.7}{\percent} \\
+    PI-1.2, PI-1.4 & Pressão na entrada do condensador / do evaporador & Festo SPTW-B2R-G14 (piezorresistivo) & $-1$ a $+1$\,bar & \SI{1}{\percent} FE\textsuperscript{d} & \SI{11.5}{\milli\bar} \\
+    PI-4.1 & Pressão na lacuna de ar & Festo VAM-63-V1/0 (manômetro Bourdon, classe 2,5)\textsuperscript{e} & $-1$ a 0\,bar & \SI{25}{\milli\bar} & \SI{14.4}{\milli\bar} \\
+    T-4.1, LS-4.1/4.2 & Volume de destilado por esvaziamento & Tanque de medição de \SI{3.60}{\liter} + chaves de boia & -- & \todo{} & \todo{} \\
+    Relógio do CLP & Tempo entre esvaziamentos & Temporizador do CLP & -- & \todo{} & \todo{} \\
+    FQ-7.1 & Volume de reposição & Hidrômetro multijato DHM1400 & -- & não usado nos indicadores & -- \\
+    \bottomrule
+  \end{tabularx}
+
+  \smallskip
+  \parbox{\linewidth}{\footnotesize
+  \textsuperscript{a}Com o fator K padrão; $\pm$\SI{0.5}{\percent} após calibração in situ por \textit{teach-in} (repetibilidade de \SI{0.25}{\percent}).
+  \textsuperscript{b}\todo{Faixas de medição configuradas no CLP.}
+  \textsuperscript{c}Limite superior da saída configurada: o sinal saturou em \SI{200}{\milli\siemens\per\centi\meter} nos ensaios de 185 e \SI{235}{\gram\per\liter}, de modo que a condutividade da alimentação e, portanto, a rejeição $SR$ da Equação~\eqref{eq:sr} não puderam ser medidas com o QIC-1.1 nesses ensaios. \todo{Informar como $\kappa_f$ foi obtida nesses ensaios.}
+  \textsuperscript{d}Fundo de escala (FE) tomado como a faixa de \SI{2}{\bar} (conservador); repetibilidade de \SI{0.1}{\percent} FE e linearidade de \SI{0.5}{\percent} FE.
+  \textsuperscript{e}\todo{Confirmar se o PI-4.1 é o vacuômetro Festo e se foi registrado.}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Instrumentação do circuito de calor residual da turbina (Figura~\ref{fig:pid_integration}).}
+  \label{tab:instruments_loop}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Y{0.739}Y{1.652}Y{0.870}Y{0.739}@{}}
+    \toprule
+    Tag & Localização & Instrumento & Exatidão \\
+    \midrule
+    TI-09, PI-03 & Gases de exaustão, entrada da WHRU & Pt100 (TI); \todo{} (PI) & $\pm\SI{0.1}{\celsius}$ (TI); \todo{} (PI) \\
+    TI-10, PI-04 & Gases de exaustão, saída da WHRU (para a chaminé) & Pt100 (TI); \todo{} (PI) & $\pm\SI{0.1}{\celsius}$ (TI); \todo{} (PI) \\
+    FI-01, PI-01 & Água quente, descarga de P1 / entrada da WHRU & Medidor de vazão (FI); \todo{} (PI) & \SI{3}{\percent} do fundo de escala (FI); \todo{} (PI) \\
+    TI-01, TI-06 & Água quente, sucção de P1 (temperatura de entrada da WHRU) & Pt100 & $\pm\SI{0.1}{\celsius}$ \\
+    TI-02, TI-03 & Água quente, a montante e a jusante do banco R1 & Pt100 & $\pm\SI{0.1}{\celsius}$ \\
+    FI-03 & Água de aquecimento para a unidade de dessalinização & Medidor de vazão & \SI{3}{\percent} do fundo de escala \\
+    TI-04 & Água de aquecimento na saída do HX-3.1 (TI-HE) & Pt100 & $\pm\SI{0.1}{\celsius}$ \\
+    TI-A, TI-B & Circuito de dessalinização, lado quente na entrada e na saída do módulo\textsuperscript{a} & Pt100 & $\pm\SI{0.1}{\celsius}$ \\
+    FI-02, TI-05 & Coletor de retorno, a montante da V3V-01 (ponto A) & Medidor de vazão (FI); Pt100 (TI) & \SI{3}{\percent} do fundo de escala (FI); $\pm\SI{0.1}{\celsius}$ (TI) \\
+    FI-04, TI-07, PI-02 & Água de resfriamento para o trocador a placas & Medidor de vazão (FI); Pt100 (TI); \todo{} (PI) & \SI{3}{\percent} do fundo de escala (FI); $\pm\SI{0.1}{\celsius}$ (TI); \todo{} (PI) \\
+    TI-08 & Água de resfriamento retornando à torre & Pt100 & $\pm\SI{0.1}{\celsius}$ \\
+    \bottomrule
+  \end{tabularx}
+
+  \smallskip
+  \parbox{\linewidth}{\footnotesize \textsuperscript{a}Nos registros, o canal TI-B acompanha a temperatura de entrada fria do condensador, TIC-1.2 ($r = 0{,}99$, diferença média de \SI{1}{\kelvin}), e TI-A fica próximo da temperatura ambiente (25 a \SI{29}{\celsius}). \todo{Confirmar a localização de TI-A e TI-B.}}
+\end{table}
+
+Com as incertezas da Tabela~\ref{tab:instruments}, a contribuição do tipo B para a carga térmica é dominada pela elevação de temperatura no HX-3.1. Para $T_{1.4}-T_{1.3}\approx\SI{7.4}{\kelvin}$ (PLICA26, \SI{35}{\gram\per\liter}), os dois Pt100 contribuem com $\sqrt{0{,}40^2+0{,}38^2}/7{,}4\approx\SI{7.5}{\percent}$ para $u(\dot{Q}_{in})$, contra \SI{2.0}{\percent} do FIC-1.1. Uma calibração in situ pareada do TI-1.3 e do TIC-1.4 reduziria esse termo. \todo{Acrescentar a incerteza do tanque de \SI{3.60}{\liter} para fechar o orçamento de $J$.}
+
+\subsection{Matriz Experimental e Procedimento Operacional}
+\label{sec:matriz}
+
+O programa experimental foi dividido em duas campanhas. A primeira, com salmoura sintética, mapeia o desempenho dos dois módulos ao longo da salinidade e isola o efeito da área específica de membrana $A_m/\dot{V}_f$ sobre a produção de destilado, o GOR e a rejeição de sais. A segunda, com água de produção real, verifica se a matriz complexa desse efluente desloca o desempenho em relação ao previsto pela curva obtida apenas com sal. A Tabela~\ref{tab:matriz} resume as duas campanhas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Matriz experimental das duas campanhas de ensaio.}
+  \label{tab:matriz}
+  \small
+  \begin{tabularx}{\textwidth}{@{}LLL@{}}
+    \toprule
+    & Campanha 1: salmoura sintética & Campanha 2: água de produção \\
+    \midrule
+    Módulo ($\dot{V}_f$; $A_m/\dot{V}_f$) & PLICA13 (\SI{1500}{\liter\per\hour}; \SI{8.64}{\square\meter\per(\cubic\meter\per\hour)}) e PLICA26 (\SI{2000}{\liter\per\hour}; \SI{12.96}{\square\meter\per(\cubic\meter\per\hour)}) & PLICA26 (\SI{2000}{\liter\per\hour}; \SI{12.96}{\square\meter\per(\cubic\meter\per\hour)}) \\
+    Alimentação & Solução de NaCl P.A.-A.C.S. (Synth) em água filtrada & Água de produção da Bacia de Campos, ponto de reinjeção/descarte \\
+    Salinidade [\si{\gram\per\liter}] & 35, 85, 135, 185 e 235 & Salinidade da amostra (\todo{valor medido}); condutividade $\approx \SI{42}{\milli\siemens\per\centi\meter}$ \\
+    $T_{1.4}$ (TIC-1.4) [\si{\celsius}] & 80 & 80 \\
+    $T_{1.2}$ (TIC-1.2) [\si{\celsius}] & 30--40 (média $\approx 35$), livre & 30--40, livre \\
+    Réplicas & 3 curvas completas por módulo & 3 ensaios \\
+    Total de ensaios & $2 \times 5 \times 3 = 30$ & 3 \\
+    Respostas & $J$, GOR, STEC, $SR$, $\kappa_d$, PI-1.2, PI-1.4 & As mesmas, mais caracterização química da alimentação e do permeado (Tabela~\ref{tab:quimica}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsubsection{Campanha 1: Salmoura Sintética}
+\label{sec:campanha_sintetica}
+
+Todos os ensaios das duas campanhas foram conduzidos em batelada com recirculação total: a salmoura retorna ao tanque de alimentação T-1.1 e o permeado produzido é reposto continuamente nesse mesmo tanque (Seção~\ref{sec:planta}). Assim, a água retirada pela destilação volta à alimentação, a condutividade e a salinidade ficam constantes ao longo de cada ensaio, e cada ponto da matriz corresponde a uma condição de salinidade fixa, e não a uma concentração progressiva da salmoura.
+
+A primeira campanha seguiu um planejamento fatorial completo $2 \times 5$ com três réplicas, totalizando 30 ensaios. O primeiro fator é o módulo, em dois níveis: PLICA13 a $\dot{V}_f = \SI{1500}{\liter\per\hour}$ e PLICA26 a $\dot{V}_f = \SI{2000}{\liter\per\hour}$. O segundo fator é a salinidade da alimentação, em cinco níveis: 35, 85, 135, 185 e \SI{235}{\gram\per\liter}. As soluções foram preparadas com cloreto de sódio P.A.-A.C.S. (CAS 7647-14-5; Labsynth, Diadema, Brasil), fornecido em embalagens de \SI{25}{\kilo\gram}, em água de processo filtrada pelos mesmos filtros de cartucho nas duas séries de ensaios. Como uma solução nova foi preparada para cada ensaio, as 30 rodadas consumiram cerca de \SI{1}{\tonne} de sal.
+
+As vazões de alimentação não foram arbitradas. Para cada módulo, a vazão foi elevada progressivamente até o maior valor que manteve a pressão nos canais (PI-1.2 e PI-1.4) abaixo do limite de \SI{600}{\milli\bar} especificado pelo fabricante para preservar a integridade da membrana (Seção~\ref{sec:modulos}). Esse critério resultou em \SI{2000}{\liter\per\hour} para o PLICA26 e \SI{1500}{\liter\per\hour} para o PLICA13, valores acima das faixas de catálogo (Tabela~\ref{tab:modules}). Operar na vazão máxima segura maximiza a transferência de calor convectiva nos canais e reduz a polarização de temperatura e de concentração. Como área e vazão mudam juntas entre os módulos, os dois níveis do fator módulo são caracterizados pela área específica $A_m/\dot{V}_f$: \SI{8.64}{\square\meter\per(\cubic\meter\per\hour)} no PLICA13 e \SI{12.96}{\square\meter\per(\cubic\meter\per\hour)} no PLICA26, ou seja, \SI{50}{\percent} a mais de área por unidade de vazão no módulo maior. A comparação entre os módulos avalia, portanto, o efeito combinado de área e vazão resumido por $A_m/\dot{V}_f$, e não o efeito isolado da área.
+
+O limite superior de \SI{235}{\gram\per\liter} não é o limite de catálogo (\SI{150}{\gram\per\liter}). Ele foi estabelecido em trabalho anterior, no qual a membrana dos módulos foi ensaiada em experimentos de curta duração até essa salinidade sem perda de rejeição \citep{jwpe2026}. \todo{Confirmar a frase com o resultado exato do artigo citado.} O intervalo de \SI{50}{\gram\per\liter} entre níveis cobre desde a salinidade da água do mar até a faixa de concentração de salmoura próxima da saturação.
+
+A temperatura de entrada no evaporador foi controlada em $T_{1.4} = \SI{80}{\celsius}$ (TIC-1.4) em todos os ensaios. A temperatura de entrada no condensador, $T_{1.2}$ (TIC-1.2), não foi controlada: dependeu da capacidade de rejeição da torre de resfriamento e, portanto, das condições ambientes, e variou entre \SI{30}{\celsius} e \SI{40}{\celsius}, com média de cerca de \SI{35}{\celsius}. Como $T_{1.2}$ afeta a diferença de temperatura entre os canais e a recuperação interna de calor, ela foi registrada continuamente e tratada como covariável na análise estatística (ANCOVA, Seção~\ref{sec:estat}).
+
+Cada réplica corresponde à curva completa de salinidade, de \SIrange{35}{235}{\gram\per\liter}, executada de novo no mesmo módulo. Repetir a curva inteira três vezes, em vez de repetir cada ponto em sequência, faz a dispersão entre réplicas incluir a variabilidade de preparação da solução, de partida da planta e das condições ambientes. Essa dispersão fornece a incerteza do tipo A (Seção~\ref{sec:estat}) e permite verificar a reprodutibilidade do módulo depois de exposto às salinidades mais altas. A ordem cronológica dos ensaios foi registrada e é usada no diagnóstico de molhamento e incrustação (Tabela~\ref{tab:ensaios} e Apêndice~\ref{app:suplementar}).
+
+Uma solução nova foi preparada para cada ensaio, na salinidade do nível correspondente; não houve concentração progressiva da mesma solução entre níveis. O PLICA26 foi ensaiado primeiro (fevereiro a julho de 2026) e o PLICA13 depois (outubro e novembro de 2026); no PLICA13, cada réplica percorreu a curva em ordem crescente de salinidade, de 35 a \SI{235}{\gram\per\liter} (Tabela~\ref{tab:ensaios}). Ao final de cada ensaio, o módulo foi lavado com água filtrada até que a condutividade da água que deixava o módulo ficasse abaixo de \SI{5}{\milli\siemens\per\centi\meter}. Cada ensaio durou cerca de \SI{3}{\hour} em regime permanente (média de 3,1 e \SI{3.0}{\hour} na janela estacionária do PLICA13 e do PLICA26); a duração variou com restrições operacionais, como a quantidade de combustível disponível para a turbina no dia.
+
+% ---------------------------------------------------------------------
+\subsubsection{Campanha 2: Água de Produção Real}
+\label{sec:campanha_ap}
+
+Concluída a campanha com salmoura sintética, somente o módulo PLICA26 foi operado com água de produção real de um campo da Bacia de Campos. A água foi retirada do circuito de uma unidade flutuante de produção (FPSO) no ponto em que seria enviada para descarte no mar ou para reinjeção no poço, isto é, depois de toda a cadeia de tratamento a bordo (separador trifásico, hidrociclones e filtros), e corresponde à corrente que uma unidade de MD instalada a bordo receberia. Foram coletados \SI{200}{\liter}, acondicionados em galões de \SI{20}{\liter}. Foram realizados três ensaios nas mesmas condições operacionais da Campanha~1 ($\dot{V}_f = \SI{2000}{\liter\per\hour}$, $T_{1.4} = \SI{80}{\celsius}$ e $T_{1.2}$ livre, com as mesmas temperaturas dos lados quente e frio dos ensaios com salmoura sintética; retorno contínuo do permeado ao T-1.1, que mantém constante a salinidade da água de produção), o que permite estimar a média, o desvio-padrão e a incerteza do tipo A dos indicadores.
+
+O objetivo da campanha é separar o efeito da salinidade do efeito da matriz. Para isso, $J$, GOR e $SR$ medidos com água de produção são comparados com os valores previstos pela curva da Campanha~1 interpolada na salinidade medida da amostra. Um desvio maior que o intervalo de confiança da curva é atribuído aos componentes da água de produção ausentes na salmoura sintética: óleo residual e orgânicos dissolvidos, que podem reduzir a hidrofobicidade da membrana e provocar molhamento dos poros; íons formadores de incrustação, como bário; e compostos voláteis, como amônia, BTEX e fenóis, que podem atravessar a membrana com o vapor e chegar ao permeado.
+
+A composição da água de produção e do destilado foi determinada por análise química, descrita na Seção~\ref{sec:quimica}.
+
+% ---------------------------------------------------------------------
+\subsubsection{Caracterização Química da Água de Produção e do Destilado}
+\label{sec:quimica}
+
+A caracterização química tem três objetivos: (i) descrever a matriz da água de produção que alimenta o módulo, isto é, os componentes ausentes na salmoura sintética que podem alterar o desempenho; (ii) medir quais desses componentes atravessam a membrana e chegam ao destilado; e (iii) comparar a qualidade do destilado com os limites de descarte e de reuso, para definir se ele pode ser usado diretamente ou se requer pós-tratamento.
+
+\paragraph{Pontos e momentos de amostragem.} Foram coletadas três amostras de \SI{1}{\liter} da água de produção antes do início da operação e três amostras de \SI{1}{\liter} do destilado (água de produção tratada), na saída do tanque de medição T-4.1, logo após o início da destilação em regime estacionário (Seção~\ref{sec:regime}).
+
+\paragraph{Coleta, preservação e transporte.} Os frascos e conservantes seguem a natureza de cada grupo de parâmetros: frascos de vidro âmbar sem espaço livre para BTEX e fenóis, de modo a evitar a perda de voláteis; vidro âmbar para HPA, hidrocarbonetos totais de petróleo e óleos e graxas; frascos plásticos acidificados com ácido nítrico para metais e radioisótopos; e frascos acidificados com ácido sulfúrico para nitrogênio amoniacal e carbono orgânico. O pH e a temperatura são medidos no momento da coleta. As amostras são mantidas refrigeradas a cerca de \SI{4}{\celsius} até a análise, dentro dos prazos de validade de cada método.
+
+\paragraph{Parâmetros e métodos analíticos.} As análises foram realizadas pelo laboratório da SGS do Brasil \citep{web_sgs}. Os parâmetros determinados, agrupados por classe, estão na Tabela~\ref{tab:quimica}, com os métodos de referência usuais para cada grupo. O conjunto cobre os mecanismos que podem diferenciar a água de produção da salmoura sintética: óleos e graxas, COT e hidrocarbonetos (molhamento e incrustação orgânica); bário, ferro e manganês (incrustação inorgânica); nitrogênio amoniacal, BTEX, fenóis e HPA leves como o naftaleno (passagem de voláteis para o destilado); metais tóxicos e radioisótopos (qualidade do destilado e do concentrado). O carbono inorgânico do destilado, necessário à análise A7 (Seção~\ref{sec:a7}), é obtido pela diferença entre carbono total e COT no mesmo analisador.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Parâmetros da caracterização química da água de produção (alimentação) e do destilado, com métodos de referência usuais (a confirmar com o laudo do laboratório).}
+  \label{tab:quimica}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Y{0.60}Y{1.55}lY{0.85}@{}}
+    \toprule
+    Grupo & Parâmetros & Unidade & Método de referência \\
+    \midrule
+    Físico-químicos & pH (a \SI{25}{\celsius}) & -- & Potenciometria (SM 4500-H$^+$) \\
+    & Temperatura & \si{\celsius} & Medição na coleta \\
+    & Salinidade & \si{\percent} & Condutimetria (SM 2520) \\
+    & Nitrogênio amoniacal & \si{\milli\gram\per\liter} & SM 4500-NH$_3$ \\
+    & Óleos e graxas & \si{\milli\gram\per\liter} & Gravimetria (SM 5520) \\
+    & Carbono orgânico total (COT); carbono inorgânico & \si{\milli\gram\per\liter} & Combustão/IV (SM 5310) \\
+    \midrule
+    Metais & As, Ba, Cd, Cr, Cu, Fe, Mn, Ni, Pb, V, Zn & \si{\milli\gram\per\liter} & ICP-OES ou ICP-MS (EPA 6010/6020) \\
+    & Hg & \si{\milli\gram\per\liter} & Vapor frio (EPA 7470) \\
+    \midrule
+    BTEX & Benzeno, tolueno, etilbenzeno, xilenos totais (m,p-xilenos e o-xileno), somatório de BTEX & \si{\micro\gram\per\liter} & \textit{Purge and trap} GC-MS (EPA 8260) \\
+    Fenóis & Somatório de fenóis & \si{\micro\gram\per\liter} & GC-MS (EPA 8270) \\
+    \midrule
+    Hidrocarbonetos policíclicos aromáticos (HPA) & Acenafteno, acenaftileno, antraceno, benzo(a)antraceno, benzo(a)pireno, benzo(b)fluoranteno, benzo(k)fluoranteno, benzo(g,h,i)perileno, criseno, dibenzo(a,h)antraceno, fenantreno, fluoreno, fluoranteno, indeno(1,2,3-cd)pireno, naftaleno, pireno; somatório de HPA & \si{\micro\gram\per\liter} & GC-MS (EPA 8270) \\
+    \midrule
+    Hidrocarbonetos totais de petróleo & TPH total (C8--C40); mistura complexa não resolvida (MCNR); hidrocarbonetos resolvidos de petróleo (HRP) & \si{\micro\gram\per\liter} & GC-FID (EPA 8015) \\
+    \midrule
+    Radioisótopos & $^{226}$Ra, $^{228}$Ra & \si{\becquerel\per\liter} & Espectrometria gama ou método radioquímico \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Controle de qualidade.} Cada lote inclui um branco de campo (água ultrapura submetida ao mesmo manuseio) e uma amostra em duplicata, para verificar contaminação durante a coleta e a repetibilidade analítica. Resultados abaixo do limite de quantificação (LQ) são reportados como ``$<$LQ'' e não são substituídos por valores arbitrários nos cálculos. Como a salinidade elevada da alimentação exige diluição para algumas técnicas, os LQ da alimentação e do destilado podem ser diferentes, e ambos são reportados.
+
+\paragraph{Tratamento dos resultados.} Para cada composto quantificado na alimentação e no destilado, calcula-se a rejeição
+\begin{equation}
+  R_i = 100 \left( 1 - \frac{C_{p,i}}{C_{f,i}} \right)
+  \label{eq:rejeicao_quimica}
+\end{equation}
+em que $C_{f,i}$ e $C_{p,i}$ são as concentrações do composto $i$ na alimentação e no destilado. Quando a concentração no destilado fica abaixo do LQ, $R_i$ é reportada como limite inferior, calculado com $C_{p,i} = \mathrm{LQ}$. Para compostos não voláteis (sais, metais e HPA pesados) espera-se rejeição próxima de \SI{100}{\percent}, e valores menores indicam molhamento parcial da membrana. Para compostos voláteis (amônia, BTEX, fenóis, naftaleno e hidrocarbonetos leves), a presença no destilado indica transporte pela fase vapor, que a membrana hidrofóbica não impede. A qualidade do destilado é comparada com os limites da Resolução CONAMA n\textsuperscript{o}~393/2007 para descarte offshore \citep{conama2007} e com critérios de reuso industrial, como água de reposição de caldeiras e de sistemas de resfriamento. Os resultados são apresentados na Seção~\ref{sec:res_campanha2}.
+
+\subsection{Critério de Regime Estacionário}
+\label{sec:regime}
+
+Para assegurar comparabilidade rigorosa entre os dois módulos, aplicou-se um filtro automatizado e idêntico de detecção de regime estacionário às séries temporais do PLICA13 e do PLICA26. Uma janela temporal de ensaio foi considerada válida somente quando satisfez simultaneamente três condições: (i) vazão de alimentação $\dot{V}_f$ dentro de $\pm\SI{5}{\percent}$ do valor nominal (\SI{1500}{\liter\per\hour} ou \SI{2000}{\liter\per\hour}); (ii) temperatura de entrada no evaporador $\text{TIC-1.4} \ge \SI{75}{\celsius}$; e (iii) produção contínua e positiva de permeado ($J > 0$) com ciclos completos de enchimento e drenagem do tanque volumétrico.
+
+\subsection{Indicadores de Desempenho e Propriedades Termofísicas}
+\label{sec:indicadores}
+
+O fluxo médio de permeado ($J$) foi determinado pelo tempo necessário ($t$) para preencher o volume calibrado do tanque de destilado ($V_d = \SI{3.60}{\liter}$):
+\begin{equation}
+  J = \frac{V_d}{A_m \, t}
+  \label{eq:fluxo}
+\end{equation}
+
+A potência térmica fornecida pelo trocador de calor residual ao circuito de alimentação ($\dot{Q}_{in}$) foi calculada pelo balanço sensível no aquecedor:
+\begin{equation}
+  \dot{Q}_{in} = \dot{m}_f \, c_p(S) \, (T_{1.4} - T_{1.3})
+  \label{eq:qin}
+\end{equation}
+
+A eficiência térmica interna foi avaliada pelo \textit{Gained Output Ratio} corrigido pela entalpia de vaporização da salmoura ($\mathrm{GOR}$) e pelo Consumo Térmico Específico ($\mathrm{STEC}$):
+\begin{equation}
+  \mathrm{GOR} = \frac{\dot{m}_d \, \Delta h_v(S, T_{\mathrm{ref}})}{\dot{Q}_{in}}, \qquad \mathrm{STEC} = \frac{\dot{Q}_{in}}{\dot{V}_d}
+  \label{eq:gor_stec}
+\end{equation}
+onde $T_{\mathrm{ref}}$ corresponde à temperatura média do canal do evaporador. A rejeição aparente de sais ($SR$) foi obtida a partir das condutividades elétricas do destilado ($\kappa_d$) e da alimentação ($\kappa_f$):
+\begin{equation}
+  SR = 100 \left( 1 - \frac{\kappa_d}{\kappa_f} \right)
+  \label{eq:sr}
+\end{equation}
+
+Complementarmente, calcularam-se: (a) o fechamento do balanço global de energia entre os lados frio e quente (situado entre $0{,}99$ e $1{,}01$ em todos os ensaios); (b) a produtividade específica por unidade de calor residual ($\dot{V}_d / \dot{Q}_{in}$, em \si{\liter\per\hour\per\kilo\watt}); (c) a recuperação térmica interna no condensador ($T_{1.3} - T_{1.2}$); e (d) a força motriz térmica efetiva ($\Delta T_{\mathrm{ef}}$), definida pela diferença média de temperatura entre os canais descontada a elevação do ponto de ebulição ($\Delta T_{\mathrm{eb}}$). As propriedades termofísicas da salmoura ($c_p$, densidade, viscosidade, pressão de vapor e $\Delta T_{\mathrm{eb}}$) foram obtidas pelas correlações de \citet{sharqawy2010} até \SI{120}{\gram\per\kilogram} e estendidas pelo modelo de interação iônica de Pitzer para soluções aquosas concentradas acima desse limite.
+
+\subsection{Análise de Incertezas e Tratamento Estatístico}
+\label{sec:estat}
+
+A incerteza combinada de cada indicador foi avaliada conforme o Guia para a Expressão da Incerteza de Medição (GUM) \citep{GUM2008}. Para cada condição (módulo $\times$ salinidade), a incerteza do Tipo~A é a incerteza-padrão da média das $n = 3$ réplicas, $u_A = s/\sqrt{n}$. A incerteza do Tipo~B, $u_B$, resulta da propagação de primeira ordem das incertezas dos sensores em cada ensaio, $u_B(Y) = \sqrt{\sum_i (\partial Y/\partial X_i)^2 u^2(X_i)}$, e é tomada como a média das três réplicas. Nas temperaturas $T_{1.3}$ e $T_{1.4}$, $u(X_i)$ combina o desvio-padrão dos registros da janela estacionária com a incerteza do sensor, $\sqrt{s_T^2 + 0{,}1^2}$. A incerteza expandida é $U_{95} = t_{0,95;2}\sqrt{u_A^2 + u_B^2}$, com $t_{0,95;2} = 4{,}303$. O orçamento de incertezas está na Tabela~\ref{tab:orcamento}: as temperaturas $T_{1.4}$ e $T_{1.3}$ respondem por \SIrange{96}{99}{\percent} da variância de $u_B$ do GOR, de $\dot{Q}_{in}$ e do STEC, porque a elevação de temperatura no aquecedor é de apenas \SIrange{7}{9}{\kelvin}.
+
+Os ensaios foram planejados para testar seis hipóteses falseáveis. As três primeiras formam um núcleo científico. H1 (troca GOR $\times$ fluxo) propõe que o módulo com maior área específica por vazão (PLICA26, \SI{12.96}{\square\meter\per(\cubic\meter\per\hour)}) tenha GOR maior e fluxo menor que o PLICA13 (\SI{8.64}{\square\meter\per(\cubic\meter\per\hour)}), pelo maior pré-aquecimento interno no condensador. H2 (consumo da força motriz pela salinidade) propõe que a queda relativa do fluxo, $J(S)/J(35)$, seja bem maior que a prevista apenas pela redução da pressão de vapor, $p_v(S)/p_v(35)$, porque a elevação do ponto de ebulição consome parte expressiva da pequena diferença de temperatura entre os canais. H3 (interação módulo $\times$ salinidade) propõe que a sensibilidade do fluxo e do GOR à salinidade dependa do módulo, com perda relativa maior no PLICA13 e inversão do fluxo entre 185 e \SI{235}{\gram\per\liter}. As outras três formam um núcleo de engenharia aplicada. H4 (qualidade do destilado fora de catálogo) propõe que a rejeição de sais permaneça acima de \SI{99}{\percent} em toda a faixa. H5 (rendimento do calor residual) propõe que, com potência térmica praticamente constante (\SIrange{15}{19}{\kilo\watt}), o STEC cresça fortemente com a salinidade e defina um limiar entre dessalinização e concentração de salmoura. H6 (janela hidráulica segura) propõe que a salmoura mais viscosa e densa eleve as pressões de entrada (PI-1.2 e PI-1.4) em cerca de \SI{80}{\milli\bar} entre 35 e \SI{235}{\gram\per\liter}, aproximando os módulos do limite de \SI{600}{\milli\bar}.
+
+Para testar formalmente as hipóteses H1 a H6, aplicou-se Análise de Variância (ANOVA) de dois fatores (módulo e salinidade, incluindo o termo de interação) sobre $J$, $\mathrm{GOR}$, $\mathrm{STEC}$ e $SR$, seguida pelo teste de comparações múltiplas de Tukey ($\alpha = 0{,}05$). A normalidade dos resíduos e a homogeneidade de variâncias foram verificadas pelos testes de Shapiro-Wilk e Levene, respectivamente. Devido ao tamanho amostral ($n=3$ por célula), reportam-se o tamanho de efeito ($\eta_p^2$) e os intervalos de confiança de \SI{95}{\percent} em conjunto com os valores-$p$. Adicionalmente, empregou-se Análise de Covariância (ANCOVA) incluindo $T_{1.2}$ como covariável para comparar as inclinações das curvas de sensibilidade à salinidade entre os módulos.
+
+\subsection{Análises Complementares}
+\label{sec:analises}
+
+Os dados das duas campanhas permitem nove análises adicionais, sem novos ensaios. Elas aprofundam as hipóteses H1--H5 e traduzem os resultados em parâmetros de dimensionamento e operação (contribuições i a v da Seção~\ref{sec:introducao}). A Tabela~\ref{tab:analises} resume cada uma; as subseções seguintes descrevem o procedimento.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Análises complementares: pergunta, dados usados e vínculo com as hipóteses e contribuições.}
+  \label{tab:analises}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Y{0.870}Y{1.435}Y{1.217}Y{0.478}@{}}
+    \toprule
+    Análise & Pergunta & Dados usados & Vínculo \\
+    \midrule
+    A1 Salinidade crítica & Em que salinidade o fluxo do PLICA26 supera o do PLICA13? & $J(S)$ das 30 réplicas & H3; (i), (ii) \\
+    A2 Vazão por envelope & O ganho de GOR vem da área ou da menor vazão por canal? & $J$, GOR, $T_{1.2}$--$T_{1.5}$, geometria & H1; (ii), (v) \\
+    A3 Atividade da água & Quanto da queda de fluxo excede a prevista pela pressão de vapor? & $J(S)$, $p_v(S,T)$ & H2, H3 \\
+    A4 Polarização & Qual o peso da polarização na perda de fluxo a 185 e \SI{235}{\gram\per\liter}? & Vazão, temperaturas, $J$, propriedades & H2; (i) \\
+    A5 Calor residual & Quanto destilado por unidade de calor da turbina? & $\dot{Q}_{in}$, $\dot{V}_d$, circuito da WHRU & H5; (v) \\
+    A6 Condutividade do destilado & A tendência de $\kappa_d$ antecipa o molhamento? & Séries de $\kappa_d$, $SR$ & H4; (iv) \\
+    A7 Voláteis na água real & A condutividade do destilado vem de sal ou de NH$_3$/CO$_2$? & $\kappa_d$, pH, N amoniacal, carbono inorgânico & (iii) \\
+    A8 Fator de matriz & Quanto a água de produção reduz o desempenho frente à salmoura sintética? & $J$, GOR e $SR$ das duas campanhas & (iii), (v) \\
+    A9 Tendência e CIP & Qual a taxa de declínio e a recuperação após limpeza? & Cronologia das réplicas, CIP & (iv) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{A1 -- Salinidade crítica de inversão}
+\label{sec:a1}
+
+Para cada módulo, ajusta-se uma curva $J(S)$ aos 15 ensaios (forma linear, quadrática ou exponencial, escolhida pelo critério de informação de Akaike), com $T_{1.2}$ como covariável. A salinidade crítica $S^*$ é a raiz de
+\begin{equation}
+  J_{26}(S^*) - J_{13}(S^*) = 0,
+  \label{eq:scrit}
+\end{equation}
+procurada entre 185 e \SI{235}{\gram\per\liter}. O intervalo de confiança de $S^*$ é obtido por \textit{bootstrap} sobre as réplicas. Como há apenas dois valores de $A_m/\dot{V}_f$, a dependência de $S^*$ com a área específica é extrapolada com o modelo de módulo da análise A2, calibrado nos dois pontos medidos.
+
+\subsubsection{A2 -- Efeito da área e da vazão por envelope}
+\label{sec:a2}
+
+Os dois módulos têm envelopes idênticos (\SI{2.16}{\square\meter}, \SI{2.7}{\meter}) ligados em paralelo, de modo que a área específica equivale ao inverso da vazão por envelope:
+\begin{equation}
+  \frac{A_m}{\dot{V}_f} = \frac{A_{env}}{\dot{V}_{env}}, \qquad \dot{V}_{env} = \frac{\dot{V}_f}{N_{env}},
+  \label{eq:venv}
+\end{equation}
+com $\dot{V}_{env} = \SI{250}{\liter\per\hour}$ no PLICA13 e \SI{167}{\liter\per\hour} no PLICA26. A diferença entre os módulos é, portanto, de vazão e velocidade por canal, e não de comprimento de canal. Para separar o efeito do tempo de residência (canal mais longo, mesma velocidade, como em módulos em série) do efeito da velocidade (mesmo canal, menor vazão, como em módulos em paralelo), calibra-se um modelo unidimensional de trocador em contracorrente com transferência de massa através da membrana, ajustando o coeficiente global de permeabilidade aos dados de $J$ e GOR dos dois módulos a \SI{35}{\gram\per\liter}. O modelo calibrado é então usado para comparar arranjos em série e em paralelo com a mesma área total. Essa separação depende do modelo, pois os dois pontos experimentais não variam comprimento e velocidade de forma independente.
+
+\subsubsection{A3 -- Queda de fluxo pela atividade da água}
+\label{sec:a3}
+
+A queda observada é comparada com a prevista apenas pela redução da pressão de vapor da salmoura, avaliada na temperatura média do canal do evaporador:
+\begin{equation}
+  \varepsilon(S) = \frac{p_v(S,\bar{T}_h)}{p_v(35,\bar{T}_h)} - \frac{J(S)}{J(35)},
+  \label{eq:excesso}
+\end{equation}
+em que $\varepsilon$ é a fração da perda de fluxo não explicada pela atividade da água. Esse excesso é decomposto, com a análise A4, em parcela devida à elevação do ponto de ebulição sobre a força motriz efetiva e parcela devida à polarização. A comparação de $\varepsilon(S)$ entre os módulos testa H3.
+
+\subsubsection{A4 -- Polarização de temperatura e de concentração}
+\label{sec:a4}
+
+A velocidade média no canal quente é calculada a partir de $\dot{V}_{env}$, da largura efetiva do envelope (\SI{0.40}{\meter}), da espessura do espaçador (\SI{2.03}{\milli\meter}) e da sua porosidade (\SI{77.9}{\percent}). Com o número de Reynolds baseado no diâmetro hidráulico do canal com espaçador, os coeficientes de transferência de calor ($h$) e de massa ($k$) são estimados pela correlação de \citet{schock1987} para canais com espaçador. As espessuras das camadas limite térmica e de concentração são $\delta_T = \lambda/h$ e $\delta_c = D/k$. A temperatura na superfície da membrana e o fator de polarização de concentração são
+\begin{equation}
+  T_m = T_b - \frac{J\rho\,\Delta h_v}{h}, \qquad \frac{S_m}{S_b} = \exp\!\left(\frac{J}{k}\right),
+  \label{eq:polarizacao}
+\end{equation}
+o que permite calcular a pressão de vapor na interface e a fração da perda de fluxo a 185 e \SI{235}{\gram\per\liter} atribuível à polarização. Como vazão e módulo variam juntos, o efeito da vazão é isolado por meio dessas correlações, e não por comparação direta.
+
+\subsubsection{A5 -- Rendimento do calor residual}
+\label{sec:a5}
+
+Além do STEC (Equação~\ref{eq:gor_stec}), calcula-se a produção específica por unidade de calor entregue, $\dot{V}_d/\dot{Q}_{in}$, expressa em \si{\cubic\meter} de destilado por dia e por megawatt térmico, que é a grandeza necessária para dimensionar uma unidade acoplada a uma turbina offshore. A fração do calor recuperado na WHRU que efetivamente chega ao módulo,
+\begin{equation}
+  \eta_{rec} = \frac{\dot{Q}_{in}}{\dot{Q}_{WHRU}}, \qquad \dot{Q}_{WHRU} = \dot{m}_w\,c_{p,w}\,(T_{\text{saída}} - T_{\text{entrada}})_{WHRU},
+  \label{eq:etarec}
+\end{equation}
+é obtida com os sensores do circuito de água quente (Tabela~\ref{tab:instruments_loop}) e fecha o balanço entre o calor disponível na exaustão e o calor usado na dessalinização.
+
+\subsubsection{A6 -- Condutividade do destilado como diagnóstico de molhamento}
+\label{sec:a6}
+
+Em cada janela estacionária, ajusta-se uma reta à série temporal de $\kappa_d$ (QI-4.1); a inclinação $\beta = \mathrm{d}\kappa_d/\mathrm{d}t$ e seu intervalo de confiança indicam se a passagem de sal cresce durante o ensaio. $\beta$ e o nível médio de $\kappa_d$ são correlacionados (Spearman) com $SR$, com a salinidade e com a pressão no canal quente, separadamente para cada módulo. A partir dessa relação propõe-se um critério de alarme em tempo real para a integridade da membrana: inclinação positiva significativa ($p<0{,}05$) combinada com $\kappa_d$ acima da linha de base do módulo somada a três desvios-padrão.
+
+\subsubsection{A7 -- Contribuição de voláteis ao destilado da água de produção}
+\label{sec:a7}
+
+Na água de produção, a condutividade do destilado pode vir de gases dissolvidos que atravessam a membrana, como NH$_3$ e CO$_2$, e não de passagem de sal. A condutividade medida é decomposta em
+\begin{equation}
+  \kappa_d \approx \kappa_{\mathrm{NH_4^+}} + \kappa_{\mathrm{HCO_3^-}} + \kappa_{\mathrm{sal}},
+  \label{eq:kappa_decomp}
+\end{equation}
+em que as duas primeiras parcelas são calculadas a partir do pH, do nitrogênio amoniacal e do carbono inorgânico do permeado, com a especiação ácido--base a \SI{25}{\celsius} e as condutividades iônicas molares, e $\kappa_{\mathrm{sal}}$ é o resíduo atribuído à passagem de sal. A rejeição real de sal é recalculada com $\kappa_{\mathrm{sal}}$ no lugar de $\kappa_d$ na Equação~\eqref{eq:sr}. A decomposição indica se o destilado serve para reuso diretamente ou após um polimento simples para remoção de amônia. O carbono inorgânico do permeado foi determinado pelo analisador de COT, como a diferença entre carbono total e COT.
+
+\subsubsection{A8 -- Fator de correção para água de produção}
+\label{sec:a8}
+
+Define-se o fator de matriz como a razão entre o desempenho com água de produção e o desempenho previsto pela curva sintética na mesma salinidade equivalente:
+\begin{equation}
+  f_{PW} = \frac{J_{PW}}{\hat{J}_{sint}(S_{eq})},
+  \label{eq:fpw}
+\end{equation}
+e de forma análoga para o GOR. A salinidade equivalente $S_{eq}$ é obtida pela condutividade da amostra (\SI{42}{\milli\siemens\per\centi\meter}) convertida com a curva condutividade--salinidade das soluções sintéticas. Como $S_{eq}$ fica abaixo do menor nível ensaiado (\SI{35}{\gram\per\liter}), $\hat{J}_{sint}(S_{eq})$ requer uma extrapolação curta da curva; por isso também se reporta a razão em relação a $J(35)$, que é uma estimativa conservadora do efeito da matriz. A incerteza de $f_{PW}$ é propagada das incertezas de $J_{PW}$ e da curva ajustada. O fator é proposto como fator de projeto para dimensionar a área de membrana com água de produção real a partir de curvas obtidas com sal.
+
+\subsubsection{A9 -- Tendência temporal e limpeza}
+\label{sec:a9}
+
+Para retirar o efeito da salinidade e da temperatura fria, cada ensaio é expresso como fluxo normalizado $J^* = J/\hat{J}(S,T_{1.2})$, em que $\hat{J}$ é o valor previsto pelo modelo da ANCOVA. A série de $J^*$ contra as horas acumuladas de operação de cada módulo, incluindo as três réplicas e os ensaios com água de produção, fornece a taxa de declínio por regressão linear. A recuperação após a limpeza é $\mathrm{FRR} = J^*_{\text{após CIP}}/J^*_{\text{inicial}}$. Com a taxa de declínio estima-se o intervalo de limpeza, definido como o tempo até $J^*$ cair \SI{10}{\percent}, e, com a fração não recuperada a cada CIP, uma ordem de grandeza da vida útil da membrana. Essa extrapolação é indicativa, pois o tempo acumulado de operação é curto.
+
+\subsection{Tratamento das Lacunas da Literatura e das Questões de Dimensionamento}
+\label{sec:lacunas}
+
+A Introdução identificou três lacunas de dados (L1 a L3) e duas questões de projeto que delas dependem (D1 e D2). A Tabela~\ref{tab:lacunas} mostra como cada uma é tratada pelo desenho experimental e pelas análises desta seção, e onde a resposta é apresentada nos Resultados.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lacunas da literatura e questões de dimensionamento: tratamento metodológico, indicadores e localização da resposta.}
+  \label{tab:lacunas}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Y{0.85}Y{1.25}Y{1.10}Y{0.80}@{}}
+    \toprule
+    Lacuna ou questão & Tratamento na metodologia & Indicadores & Resposta \\
+    \midrule
+    L1 -- Dados acima de \SI{150}{\gram\per\liter} em módulos de \SIrange{13}{26}{\square\meter}, com réplicas e incerteza & Níveis de 185 e \SI{235}{\gram\per\liter} na Campanha~1 (Seção~\ref{sec:campanha_sintetica}); três réplicas por condição; incerteza GUM (Seção~\ref{sec:estat}) & $J$, GOR, STEC e $SR$ com incerteza expandida & Seção~\ref{sec:res_l1} \\
+    L2 -- Efeito do aumento de área sobre eficiência térmica, estabilidade e qualidade do destilado & Comparação PLICA13 $\times$ PLICA26 (H1, H3, H4, H5); análises A2, A6 e A9; indicadores de estabilidade definidos abaixo & GOR, STEC, $CV_{rep}$, $CV_{int}$, $\beta$, $J^*$, $SR$, $\kappa_d$ & Seção~\ref{sec:res_l2} \\
+    L3 -- Salmoura sintética $\times$ água de produção na mesma planta & Campanha~2 nas mesmas condições (Seção~\ref{sec:campanha_ap}); caracterização química (Seção~\ref{sec:quimica}); análises A7 e A8 & $f_{PW}$, $R_i$, decomposição de $\kappa_d$ & Seção~\ref{sec:res_l3} \\
+    D1 -- Área de membrana para concentrar a água de produção até uma salinidade alvo & Integração da curva $J(S)$ corrigida por $f_{PW}$ (Equação~\ref{eq:area}) & $A_{req}$ por \si{\cubic\meter\per\hour} de água de produção & Seção~\ref{sec:res_dim} \\
+    D2 -- Destilado produzido por megawatt de calor residual & STEC e análise A5 (Equação~\ref{eq:etarec}); integração de STEC$(S)$ (Equação~\ref{eq:calor}) & \si{\cubic\meter} de destilado por dia e por MW térmico & Seção~\ref{sec:res_dim} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Indicadores de estabilidade (L2).} A estabilidade de cada módulo é avaliada em três escalas de tempo: (i) dentro de cada ensaio, pelo coeficiente de variação do fluxo na janela estacionária, $CV_{int} = s_J/\bar{J}$, e pela inclinação $\beta$ da condutividade do destilado (análise A6); (ii) entre réplicas, pelo coeficiente de variação das três réplicas de cada condição, $CV_{rep}$; e (iii) ao longo da campanha, pela tendência do fluxo normalizado $J^*$ com as horas de operação (análise A9). Um módulo é considerado estável em uma condição quando $CV_{int}$ e $CV_{rep}$ ficam dentro da incerteza expandida do fluxo e $\beta$ não é significativamente positivo. \todo{Confirmar os limiares de estabilidade adotados.}
+
+\paragraph{Área de membrana para concentração (D1).} Para uma vazão de água de produção $\dot{V}_0$ com salinidade $S_0$ concentrada até $S_f$ em escoamento contínuo, o balanço de sal ($\dot{V} S = \dot{V}_0 S_0$) dá a vazão de destilado retirada a cada incremento de salinidade, e a área necessária é obtida integrando o fluxo medido:
+\begin{equation}
+  A_{req} = \int_{S_0}^{S_f} \frac{\dot{V}_0\,S_0}{S^2\,f_{PW}\,J(S)}\,\mathrm{d}S
+  \label{eq:area}
+\end{equation}
+em que $J(S)$ é a curva ajustada da Campanha~1 para cada módulo (análise A1) e $f_{PW}$ é o fator de matriz (análise A8). O cálculo é feito para os dois valores de $A_m/\dot{V}_f$ ensaiados, o que mostra qual módulo exige menos área em cada faixa de salinidade.
+
+\paragraph{Calor residual necessário (D2).} De forma análoga, o calor necessário para a mesma concentração é
+\begin{equation}
+  \dot{Q}_{req} = \int_{S_0}^{S_f} \frac{\dot{V}_0\,S_0}{S^2}\,\mathrm{STEC}(S)\,\mathrm{d}S
+  \label{eq:calor}
+\end{equation}
+e a produção de destilado por megawatt de calor é $1/\mathrm{STEC}$, expressa em \si{\cubic\meter} por dia por MW. Combinada com $\eta_{rec}$ (análise A5), essa grandeza indica quanto calor de exaustão da turbina deve ser recuperado para tratar uma vazão de água de produção dada.
+
+% =========================================================================
+% 3. RESULTADOS E DISCUSSAO
+% =========================================================================
+\section{Resultados e Discussão}
+\label{sec:resultados}
+
+Os resultados seguem a ordem da Metodologia: condições operacionais e regime estacionário (Seções~\ref{sec:matriz} e~\ref{sec:regime}), teste das hipóteses H1 a H6 com a salmoura sintética (Campanha~1), ensaios com água de produção (Campanha~2), análises complementares A1 a A9 (Seção~\ref{sec:analises}), resposta às lacunas da literatura e às questões de dimensionamento (Seção~\ref{sec:lacunas}) e posicionamento frente à literatura.
+
+% -------------------------------------------------------------------------
+\subsection{Condições Operacionais e Regime Estacionário}
+\label{sec:res_condicoes}
+
+A Tabela~\ref{tab:condicoes} resume as condições operacionais médias das três réplicas de cada condição. A Figura~\ref{fig:serie} mostra um ensaio típico e a janela aprovada pelo critério de regime estacionário.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Condições operacionais por módulo e salinidade: média das três réplicas e, entre parênteses, o desvio-padrão entre réplicas. Médias sobre a janela estacionária de cada ensaio.}
+  \label{tab:condicoes}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{\input{tabelas/tab_condicoes}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_serie_temporal}
+  \caption{Série temporal de um ensaio típico (PLICA13, \SI{35}{\gram\per\liter}, terceira réplica): (a) temperaturas de entrada e saída do condensador e do evaporador; (b) vazão de alimentação, com a faixa de $\pm\SI{5}{\percent}$ do valor nominal (linhas pontilhadas); (c) fluxo de permeado calculado pelo CLP. A faixa cinza é a janela aprovada pelo critério de regime estacionário (Seção~\ref{sec:regime}); o trecho final, com queda de $T_{1.4}$ e oscilação da vazão, corresponde ao desligamento e foi excluído.}
+  \label{fig:serie}
+\end{figure}
+
+% -------------------------------------------------------------------------
+\subsection{Campanha 1: Salmoura Sintética (H1 a H6)}
+\label{sec:res_campanha1}
+
+\subsubsection{H1 -- Troca entre GOR e Fluxo}
+\label{sec:res_h1}
+
+Na salinidade de referência da água do mar (\SI{35}{\gram\per\liter}), o módulo PLICA26 ($A_m/\dot{V}_f = \SI{12.96}{\square\meter\per(\cubic\meter\per\hour)}$) atingiu $\mathrm{GOR} = 2{,}46$ e $J = \SI{2.59}{\liter\per\square\meter\per\hour}$, ao passo que o PLICA13 ($A_m/\dot{V}_f = \SI{8.64}{\square\meter\per(\cubic\meter\per\hour)}$) apresentou $\mathrm{GOR} = 1{,}89$ e $J = \SI{3.61}{\liter\per\square\meter\per\hour}$. Esse comportamento confirma a hipótese \textbf{H1}: a maior área específica do PLICA26 promove um pré-aquecimento interno mais intenso no condensador ($\Delta T_{\mathrm{cond}} = \SI{37.6}{\kelvin}$ contra \SI{32.9}{\kelvin} no PLICA13 a \SI{35}{\gram\per\liter}), exigindo menor salto térmico no aquecedor externo (\SI{7.4}{\kelvin} contra \SI{9.0}{\kelvin}) e elevando o GOR em \SI{30}{\percent}, ao custo de reduzir o diferencial local de temperatura entre evaporador e condensador, o que diminui o fluxo específico em \SI{28}{\percent} (ou, inversamente, confere ao PLICA13 fluxo \SI{40}{\percent} superior).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{fig_fluxo_salinidade}
+  \caption{Fluxo de permeado em função da salinidade. Símbolos cheios: média das três réplicas com barras de incerteza expandida ($U_{95}$, Seção~\ref{sec:estat}); símbolos vazados: réplicas individuais (deslocadas na horizontal para legibilidade). Os percentuais indicam a queda entre 35 e \SI{235}{\gram\per\liter}. A linha tracejada marca a salinidade de inversão $S^*$ e a faixa cinza, seu intervalo de confiança de \SI{95}{\percent} por \textit{bootstrap} (análise A1).}
+  \label{fig:fluxo}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{fig_gor_salinidade}
+  \caption{GOR corrigido pelo calor latente da salmoura em função da salinidade. Símbolos como na Figura~\ref{fig:fluxo}.}
+  \label{fig:gor}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{fig_mapa_gor_fluxo}
+  \caption{Mapa de desempenho GOR $\times$ fluxo. Símbolos cheios: média por condição com $U_{95}$ nos dois eixos, ligados em ordem de salinidade (rótulos em \si{\gram\per\liter}); símbolos vazados: os 30 ensaios individuais.}
+  \label{fig:mapa}
+\end{figure}
+
+\subsubsection{H2 -- Consumo da Força Motriz pela Elevação do Ponto de Ebulição}
+\label{sec:res_bpe}
+
+A redução da atividade termodinâmica da água entre \SI{35}{\gram\per\liter} e \SI{235}{\gram\per\liter} provoca uma queda de aproximadamente \SI{15}{\percent} na pressão de vapor saturante isotérmica ($p_v(235)/p_v(35) \approx 0{,}85$). Entretanto, o fluxo experimental caiu entre \SI{68}{\percent} e \SI{81}{\percent} no mesmo intervalo. Essa discrepância confirma o mecanismo proposto em \textbf{H2}: em módulos AGMD com elevada recuperação interna de calor, a diferença de temperatura disponível entre a superfície de evaporação e o filme de condensado é naturalmente estreita (da ordem de poucos kelvin). Quando a salinidade atinge \SI{235}{\gram\per\liter}, a elevação do ponto de ebulição ($\Delta T_{\mathrm{eb}}$) subtrai vários kelvin diretamente dessa diferença térmica, comprimindo drasticamente a força motriz efetiva ($\Delta T_{\mathrm{ef}}$) e o gradiente real de pressão parcial de vapor através da membrana e da lacuna de ar. A decomposição quantitativa desse excesso é apresentada nas análises A3 e A4 (Seções~\ref{sec:res_a3} e~\ref{sec:res_a4}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_atividade_forca_motriz}
+  \caption{(a) Fluxo normalizado $J(S)/J(35)$ (média $\pm U_{95}$, combinando as incertezas de $J(S)$ e de $J(35)$) frente à razão isotérmica de pressões de vapor $p_v(S)/p_v(35) = a_w(S)/a_w(35)$, calculada pelo modelo de Pitzer para NaCl a \SI{70}{\celsius}. (b) Fluxo dos 30 ensaios contra a força motriz efetiva $\Delta T_{\mathrm{ef}} = \tfrac{1}{2}[(T_{1.4}-T_{1.3}) + (T_{1.5}-T_{1.2})] - \Delta T_{\mathrm{eb}}$, com $\Delta T_{\mathrm{eb}}$ obtida da atividade da água pela equação de Clausius--Clapeyron na temperatura média do canal quente; retas de mínimos quadrados por módulo.}
+  \label{fig:atividade}
+\end{figure}
+
+\subsubsection{H3 -- Interação Módulo $\times$ Salinidade e Inversão do Fluxo}
+\label{sec:res_h3}
+
+Com o avanço da salinidade até \SI{235}{\gram\per\liter}, contudo, o fluxo do PLICA13 sofreu retração acumulada de \SI{81}{\percent} (caindo para \SI{0.69}{\liter\per\square\meter\per\hour}), enquanto o PLICA26 recuou \SI{68}{\percent} (atingindo \SI{0.82}{\liter\per\square\meter\per\hour}). Entre \SI{185}{\gram\per\liter} e \SI{235}{\gram\per\liter}, ocorre a inversão das curvas de fluxo (F3), corroborando a interação módulo $\times$ salinidade prevista em \textbf{H3}. A menor área por vazão do PLICA13 torna-o mais vulnerável ao esgotamento da força motriz efetiva na região terminal do canal em condições hipersalinas, além de apresentar maior dispersão experimental a \SI{235}{\gram\per\liter} (coeficiente de variação de \SI{33}{\percent}), aspecto discutido à luz da ordem cronológica dos ensaios e potenciais efeitos incipientes de polarização/molhamento parcial. A salinidade exata de inversão é determinada na análise A1 (Seção~\ref{sec:res_a1}). Na ANCOVA com $T_{1.2}$ como covariável, o termo módulo~$\times$~salinidade, que compara as inclinações de $J(S)$, é significativo ($F = \valAncovaF$, $p \valAncovaP$, $\eta_p^2 = \valAncovaEta$), enquanto $T_{1.2}$ não tem efeito significativo ($p = \valAncovaTp$); a ANOVA de dois fatores confirma a interação (Tabela~\ref{tab:sintese}).
+
+\subsubsection{H4 -- Qualidade do Destilado Fora de Catálogo}
+\label{sec:res_h4}
+
+A rejeição de sais permaneceu superior a \SI{99.1}{\percent} em todos os 30 ensaios, variando de \SI{99.97}{\percent} a \SI{99.89}{\percent} no PLICA26 e de \SI{99.85}{\percent} a \SI{99.17}{\percent} no PLICA13 (confirmando \textbf{H4}). A ausência de vácuo na lacuna de ar preserva uma barreira gasosa estável que reduz o diferencial de pressão transmembrana e previne a intrusão salina mesmo a \SI{235}{\gram\per\liter} (acima do limite de \SI{150}{\gram\per\liter} especificado pelo fabricante). A evolução da condutividade do destilado durante cada ensaio é tratada na análise A6 (Seção~\ref{sec:res_a6}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_rejeicao_condutividade}
+  \caption{(a) Rejeição de sais e (b) condutividade do destilado (escala logarítmica) em função da salinidade, com o limiar de \SI{99}{\percent} e o limite de salinidade de catálogo (\SI{150}{\gram\per\liter}). Símbolos como na Figura~\ref{fig:fluxo}; em (b), barras inferiores que ultrapassam o eixo indicam $U_{95}$ maior que a média.}
+  \label{fig:rejeicao}
+\end{figure}
+
+\subsubsection{H5 -- Rendimento do Calor Residual e STEC}
+\label{sec:res_h5}
+
+Ao longo de toda a campanha, o aporte térmico entregue pelo trocador da turbina manteve-se praticamente invariante (\SIrange{16.3}{18.7}{\kilo\watt} no PLICA26 e \SIrange{15.0}{16.2}{\kilo\watt} no PLICA13), evidenciando que o sistema opera limitado pela disponibilidade térmica do trocador e não pela área de membrana instalável. Como a produção horária declina de \SI{67}{\liter\per\hour} para \SI{21}{\liter\per\hour} no PLICA26 e de \SI{47}{\liter\per\hour} para \SI{9}{\liter\per\hour} no PLICA13, o STEC eleva-se de \SI{242}{\kilo\watt\hour\per\cubic\meter} para \SI{875}{\kilo\watt\hour\per\cubic\meter} no PLICA26 e de \SI{315}{\kilo\watt\hour\per\cubic\meter} para \SI{1976}{\kilo\watt\hour\per\cubic\meter} no PLICA13.
+
+Sob a ótica de engenharia de processos movidos a calor residual gratuito ou de baixo custo de oportunidade (hipótese \textbf{H5}), valores de STEC abaixo de \SI{400}{\kilo\watt\hour\per\cubic\meter} (obtidos até \SI{85}{\gram\per\liter} no PLICA13 e até \SI{135}{\gram\per\liter} no PLICA26) posicionam a tecnologia de forma competitiva frente a sistemas V-AGMD e DCMD da literatura \citep{malaguti2024, dow2016}. Acima de \SI{135}{\gram\per\liter}, embora o custo térmico por metro cúbico produzido torne-se proibitivo para dessalinização convencional, a operação permanece tecnicamente viável para concentração de salmouras e redução de volume de rejeitos utilizando calor residual excedente. A conversão desses valores em produção por megawatt de calor de turbina é feita na análise A5 (Seção~\ref{sec:res_a5}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_stec_produtividade}
+  \caption{(a) Consumo térmico específico e (b) produção de destilado por unidade de calor entregue, $\dot{V}_d/\dot{Q}_{in}$, em função da salinidade, com as zonas de dessalinização ($\le \SI{85}{\gram\per\liter}$) e de concentração de salmoura (\SIrange{135}{235}{\gram\per\liter}). Símbolos como na Figura~\ref{fig:fluxo}.}
+  \label{fig:stec}
+\end{figure}
+
+\subsubsection{H6 -- Janela Hidráulica Segura}
+\label{sec:res_h6}
+
+No aspecto hidráulico (\textbf{H6}), o aumento da viscosidade e da massa específica da salmoura elevou a pressão de entrada no condensador (PI-1.2) em aproximadamente \SI{80}{\milli\bar} ao longo da faixa de salinidade (de \SI{456}{\milli\bar} para \SI{536}{\milli\bar} no PLICA26 e de \SI{482}{\milli\bar} para \SI{546}{\milli\bar} no PLICA13). Esses valores demonstram que as vazões selecionadas (\SI{2000}{\liter\per\hour} e \SI{1500}{\liter\per\hour}, acima das faixas de catálogo) operam próximas ao limite estrutural de \SI{600}{\milli\bar}, maximizando o coeficiente convectivo de transferência de calor dentro da margem mecânica segura do módulo.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_pressoes}
+  \caption{Pressões manométricas na entrada (a) do condensador (PI-1.2) e (b) do evaporador (PI-1.4) em função da salinidade, frente ao limite de \SI{600}{\milli\bar} do fabricante. Barras: $U_{95}$ com $u_B = \SI{11.5}{\milli\bar}$ (Tabela~\ref{tab:instruments}).}
+  \label{fig:pressoes}
+\end{figure}
+
+\subsubsection{Síntese Estatística da Campanha 1}
+\label{sec:res_sintese}
+
+A Tabela~\ref{tab:sintese} reúne os indicadores com sua incerteza expandida e a ANOVA de dois fatores (módulo, salinidade e interação). Como os resíduos do STEC não são normais na escala original, a ANOVA do STEC foi feita sobre $\ln(\mathrm{STEC})$; nos quatro casos os testes de Shapiro--Wilk e de Levene não rejeitam normalidade e homogeneidade ($p > 0{,}05$; diagnóstico na Figura~\ref{fig:diagnostico}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Síntese da Campanha~1: média das três réplicas $\pm U_{95}$ (Seção~\ref{sec:estat}) e ANOVA de dois fatores. A ANOVA do STEC usa $\ln(\mathrm{STEC})$.}
+  \label{tab:sintese}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{\input{tabelas/tab_sintese}}
+\end{table}
+
+% -------------------------------------------------------------------------
+\subsection{Campanha 2: Água de Produção Real}
+\label{sec:res_campanha2}
+
+\subsubsection{Desempenho do Módulo}
+\label{sec:res_pw_desempenho}
+
+\todo{Descrever os três ensaios com água de produção: módulo, condições médias, $J$, GOR, STEC e condutividade do destilado, com média, desvio-padrão e incerteza expandida, e a comparação com a curva da Campanha~1.}
+
+\begin{previsaofig}{Figura 10 (F10) --- Desempenho com Água de Produção Frente à Curva Sintética}
+  \textbf{Conteúdo esperado:} $J$, GOR e condutividade do destilado dos três ensaios com água de produção sobrepostos às curvas da Campanha~1, com intervalo de confiança da curva sintética. Observações preliminares: fluxo cerca de \SI{17}{\percent} menor que o sintético a \SI{35}{\gram\per\liter}; condutividade do destilado da ordem de \SI{1530}{\micro\siemens\per\centi\meter}, contra 8 a \SI{19}{\micro\siemens\per\centi\meter} com salmoura sintética. \\
+  \textbf{Contribuição vinculada:} (iii).
+\end{previsaofig}
+
+\subsubsection{Caracterização Química da Alimentação e do Destilado}
+\label{sec:res_quimica}
+
+\todo{Apresentar as concentrações na alimentação e no destilado, a rejeição por composto e a comparação com os limites de descarte e de reuso (Seção~\ref{sec:quimica}).}
+
+\begin{previsaotab}{Tabela 3 (T3) --- Caracterização Química da Alimentação e do Permeado e Rejeição por Composto}
+  \textbf{Colunas previstas:} Parâmetro (Tabela~\ref{tab:quimica}); Unidade; Concentração na alimentação; Concentração no permeado (média dos três ensaios); Limite de quantificação; Rejeição $R_i$ (Equação~\ref{eq:rejeicao_quimica}); Limite de descarte ou reuso aplicável. \\
+  \textbf{Objetivo:} Identificar os componentes da matriz que atravessam a membrana ou afetam o processo.
+\end{previsaotab}
+
+% -------------------------------------------------------------------------
+\subsection{Análises Complementares}
+\label{sec:res_analises}
+
+\subsubsection{A1 -- Salinidade Crítica de Inversão}
+\label{sec:res_a1}
+
+A diferença de fluxo $J_{26}-J_{13}$ muda de sinal entre 185 e \SI{235}{\gram\per\liter} (Figura~\ref{fig:scrit}). Por interpolação linear das médias, a salinidade de inversão é $S^* = \SI{\valSstar}{\gram\per\liter}$, com intervalo de confiança de \SI{95}{\percent} entre \valSstarICa{} e \SI{\valSstarICb}{\gram\per\liter} obtido por \textit{bootstrap} das réplicas. As curvas se cruzam entre 185 e \SI{235}{\gram\per\liter} em \SI{\valSstarFrac}{\percent} das reamostragens, e o intervalo de confiança é calculado sobre essas reamostragens.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{fig_salinidade_critica}
+  \caption{Diferença de fluxo entre os módulos, $J_{26}-J_{13}$, em função da salinidade: diferença das médias com intervalo de confiança de \SI{95}{\percent} por \textit{bootstrap} das réplicas (20\,000 reamostragens). A linha tracejada marca $S^*$ e a faixa cinza, seu intervalo de confiança.}
+  \label{fig:scrit}
+\end{figure}
+
+\subsubsection{A2 -- Efeito da Área e da Vazão por Envelope}
+\label{sec:res_a2}
+
+\todo{Apresentar $J$ e GOR por envelope, o ajuste do modelo calibrado e a comparação entre arranjos em série e em paralelo.}
+
+\begin{previsaofig}{Figura 12 (F12) --- GOR e Fluxo em Função da Vazão por Envelope e Arranjos Série/Paralelo}
+  \textbf{Conteúdo esperado:} (a) GOR e $J$ medidos contra $\dot{V}_{env}$ com as curvas do modelo calibrado; (b) previsão do modelo para dois módulos em série e em paralelo com a mesma área total. \\
+  \textbf{Vínculo:} H1; contribuições (ii) e (v).
+\end{previsaofig}
+
+\subsubsection{A3 -- Queda de Fluxo pela Atividade da Água}
+\label{sec:res_a3}
+
+A redução da pressão de vapor pela atividade da água explica apenas uma pequena parte da perda de fluxo (Tabela~\ref{tab:excesso} e Figura~\ref{fig:excesso}). Em todas as salinidades e nos dois módulos, cerca de \SI{80}{\percent} da perda medida é excesso $\varepsilon(S)$ não explicado pela atividade da água. A \SI{235}{\gram\per\liter}, $\varepsilon = \vaEpsTreze$ no PLICA13 e $\vaEpsVinte$ no PLICA26, ou seja, \vaEpsFracTreze{} e \SI{\vaEpsFracVinte}{\percent} da perda. A elevação do ponto de ebulição estimada pelo modelo de Pitzer chega a cerca de \SI{4.1}{\kelvin} a \SI{235}{\gram\per\liter} e consome \vafBPETreze{} e \SI{\vafBPEVinte}{\percent} da diferença média de temperatura entre os canais, o que é coerente com o mecanismo de H2. As barras de incerteza se sobrepõem entre os módulos, de modo que a diferença de $\varepsilon$ entre eles não é significativa com três réplicas. \todo{A decomposição de $\varepsilon$ entre elevação do ponto de ebulição e polarização depende da análise A4.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Excesso de perda de fluxo (Equação~\ref{eq:excesso}): fluxo normalizado (média $\pm U_{95}$), razão isotérmica de pressões de vapor a \SI{70}{\celsius} (Pitzer), excesso $\varepsilon(S)$ e sua fração na perda total, elevação do ponto de ebulição e sua fração na diferença média de temperatura entre os canais, $\overline{\Delta T} = \tfrac{1}{2}[(T_{1.4}-T_{1.3}) + (T_{1.5}-T_{1.2})]$.}
+  \label{tab:excesso}
+  \footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/tab_excesso}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_excesso_fluxo}
+  \caption{Perda de fluxo entre 35~g\,L$^{-1}$ e cada salinidade, $1 - J(S)/J(35)$, decomposta na parte explicada pela redução isotérmica da pressão de vapor (tons claros) e no excesso $\varepsilon(S)$ (tons escuros). Barras: $U_{95}$ da perda total.}
+  \label{fig:excesso}
+\end{figure}
+
+\subsubsection{A4 -- Polarização de Temperatura e de Concentração}
+\label{sec:res_a4}
+
+\todo{Reportar velocidade, Reynolds, coeficientes $h$ e $k$, espessuras de camada limite e fatores de polarização, com destaque para 185 e \SI{235}{\gram\per\liter}.}
+
+\begin{previsaotab}{Tabela 4 (T4) --- Parâmetros de Polarização por Módulo e Salinidade}
+  \textbf{Colunas previstas:} Módulo; Salinidade [\si{\gram\per\liter}]; Velocidade no canal [\si{\meter\per\second}]; $Re$; $h$ [\si{\watt\per\square\meter\per\kelvin}]; $k$ [\si{\meter\per\second}]; $\delta_T$ e $\delta_c$ [\si{\micro\meter}]; $T_b - T_m$ [\si{\kelvin}]; $S_m/S_b$; fração da perda de fluxo atribuída à polarização [\si{\percent}]. \\
+  \textbf{Vínculo:} H2; contribuição (i).
+\end{previsaotab}
+
+\subsubsection{A5 -- Rendimento do Calor Residual}
+\label{sec:res_a5}
+
+A Tabela~\ref{tab:calor} reúne o calor recuperado na WHRU, $\dot{Q}_{WHRU} = \dot{m}_w c_{p,w}(T_{\text{TI-02}} - T_{\text{TI-01}})$ com a vazão do FI-01, o calor entregue por R1, $\dot{Q}_{R1} = \dot{m}_w c_{p,w}(T_{\text{TI-03}} - T_{\text{TI-02}})$, a razão $\eta_{rec}$ da Equação~\eqref{eq:etarec} e a produção de destilado por megawatt térmico entregue ao módulo. A WHRU recuperou \valQwhruMin{} a \SI{\valQwhruMax}{\kilo\watt}, cerca de \valEfetMin{} a \valEfetMax{} do calor cedido pelos gases entre TI-09 e TI-10 (estimado com a vazão de exaustão nominal de \SI{0.15}{\kilo\gram\per\second}). Como R1 também aqueceu o circuito, $\eta_{rec}$ variou de \valEtaMin{} a \valEtaMax{} e passa de 1 nos ensaios do PLICA26, nos quais o módulo recebeu mais calor que o recuperado da exaustão; considerando a soma $\dot{Q}_{WHRU} + \dot{Q}_{R1}$, a fração que chega ao módulo ficou entre \valEtaTotMin{} e \valEtaTotMax, e o restante foi rejeitado na torre de resfriamento pela V3V-01. Valores próximos ou acima de 1 indicam que o balanço do circuito não fecha dentro das incertezas disponíveis; a incerteza da vazão do FI-01 (\SI{3}{\percent} do fundo de escala) ainda não foi incluída. \todo{Informar o fundo de escala do FI-01 para completar $U_{95}$ de $\dot{Q}_{WHRU}$ e $\eta_{rec}$.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Calor recuperado na WHRU, calor entregue por R1, razão $\eta_{rec} = \dot{Q}_{in}/\dot{Q}_{WHRU}$, fração do calor do circuito entregue ao módulo e produção de destilado por unidade de calor entregue ao módulo (média $\pm U_{95}$; em $\dot{Q}_{WHRU}$, $\dot{Q}_{R1}$ e $\eta_{rec}$, $u_B$ inclui só os Pt100 do circuito). Produção $= 24\,000/\mathrm{STEC}$ [\si{\cubic\meter} por dia por MW].}
+  \label{tab:calor}
+  \footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/tab_calor}}
+\end{table}
+
+\subsubsection{A6 -- Condutividade do Destilado como Diagnóstico de Molhamento}
+\label{sec:res_a6}
+
+O destilado do PLICA13 foi \vaKdRazaoMin{} a \vaKdRazaoMax{} vezes mais condutivo que o do PLICA26 em todas as salinidades (Figura~\ref{fig:rejeicao}b), e sua condutividade cresceu durante o ensaio em quase todos os casos: a inclinação $\beta$ foi positiva e significativa ($p < 0{,}05$) em \vaBetaSigTreze{} dos 15 ensaios do PLICA13, com $\beta$ entre \vaBetaMinTreze{} e \SI{\vaBetaMaxTreze}{\micro\siemens\per\centi\meter\per\hour}, contra \vaBetaSigVinte{} dos 15 no PLICA26, com $\beta$ entre \vaBetaMinVinte{} e \SI{\vaBetaMaxVinte}{\micro\siemens\per\centi\meter\per\hour} (Figura~\ref{fig:kappa}b). Nos dois módulos, $\beta$ cresce com a salinidade (Spearman $\rho = \vaRhoSTreze$ e $\vaRhoSVinte$) e diminui com a rejeição de sais ($\rho = \vaRhoSRTreze$ e $\vaRhoSRVinte$; $p \vapRhoSRTreze$ e $p \vapRhoSRVinte$). A correlação com a pressão no canal quente (PI-1.4) é significativa apenas no PLICA26 ($\rho = \vaRhoPIVinte$, $p = \vapRhoPIVinte$; no PLICA13, $\rho = \vaRhoPITreze$, $p = \vapRhoPITreze$).
+
+Aplicado com a linha de base de \SI{35}{\gram\per\liter} de cada módulo (\vaKdLimTreze{} e \SI{\vaKdLimVinte}{\micro\siemens\per\centi\meter} para a média mais três desvios-padrão no PLICA13 e no PLICA26), o critério de alarme da Seção~\ref{sec:a6} é acionado em \vaBetaAlarmeTreze{} ensaios do PLICA13 e \vaBetaAlarmeVinte{} do PLICA26, todos a \SI{85}{\gram\per\liter} ou mais. Como a condutividade do destilado cresce naturalmente com a salinidade da alimentação, uma linha de base única por módulo não distingue molhamento de passagem de sal esperada; o critério deve usar uma linha de base por nível de salinidade, construída com os ensaios sem tendência significativa.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_condutividade_destilado}
+  \caption{(a) Séries de condutividade do destilado nas janelas estacionárias dos ensaios a 35 e \SI{235}{\gram\per\liter} (primeira réplica de cada módulo). (b) Inclinação $\beta = \mathrm{d}\kappa_d/\mathrm{d}t$ de cada um dos 30 ensaios, com intervalo de confiança de \SI{95}{\percent} da regressão linear, contra a rejeição de sais; círculos abertos marcam $\beta > 0$ significativo ($p < 0{,}05$).}
+  \label{fig:kappa}
+\end{figure}
+
+\subsubsection{A7 -- Contribuição de Voláteis ao Destilado da Água de Produção}
+\label{sec:res_a7}
+
+\todo{Reportar a decomposição da Equação~\eqref{eq:kappa_decomp} e a rejeição real de sal recalculada.}
+
+\begin{previsaotab}{Tabela 6 (T6) --- Decomposição da Condutividade do Destilado da Água de Produção}
+  \textbf{Colunas previstas:} Ensaio; pH; N amoniacal [\si{\milli\gram\per\liter}]; Carbono inorgânico [\si{\milli\gram\per\liter}]; $\kappa_d$ medida; $\kappa_{\mathrm{NH_4^+}}$; $\kappa_{\mathrm{HCO_3^-}}$; $\kappa_{\mathrm{sal}}$ [\si{\micro\siemens\per\centi\meter}]; $SR$ aparente e corrigida [\si{\percent}]. \\
+  \textbf{Vínculo:} contribuição (iii).
+\end{previsaotab}
+
+\subsubsection{A8 -- Fator de Correção para Água de Produção}
+\label{sec:res_a8}
+
+\todo{Reportar $f_{PW}$ (Equação~\ref{eq:fpw}) para fluxo e GOR, em relação a $S_{eq}$ e a \SI{35}{\gram\per\liter}, com incerteza.}
+
+\begin{previsaotab}{Tabela 7 (T7) --- Fatores de Correção para Água de Produção}
+  \textbf{Colunas previstas:} Indicador ($J$, GOR, STEC); Valor com água de produção; Valor sintético em $S_{eq}$; Valor sintético a \SI{35}{\gram\per\liter}; $f_{PW}$ em $S_{eq}$; $f_{PW}$ a \SI{35}{\gram\per\liter}; Incerteza expandida. \\
+  \textbf{Vínculo:} contribuições (iii) e (v).
+\end{previsaotab}
+
+\subsubsection{A9 -- Tendência Temporal e Limpeza}
+\label{sec:res_a9}
+
+O fluxo normalizado $J^*$ foi calculado com o modelo de ANCOVA $J \sim \text{módulo} \times S + T_{1.2}$, com a salinidade como fator, e ordenado pelas horas acumuladas de operação em regime estacionário (Figura~\ref{fig:tendencia}); esse tempo, de \vaHorasTreze{} e \SI{\vaHorasVinte}{\hour} no PLICA13 e no PLICA26, não inclui partidas, paradas e enxágues. No PLICA13 não há tendência detectável ($\vaTendTreze$~\si{\percent\per\hour}, $p = \vapTendTreze$). No PLICA26, $J^*$ cai $\vaTendVinte$~\si{\percent\per\hour} ($p = \vapTendVinte$): a primeira réplica, ensaiada entre fevereiro e abril de 2026, teve fluxo sistematicamente maior que as duas seguintes. Com essa taxa, $J^*$ cairia \SI{10}{\percent} em cerca de \SI{14}{\hour} de operação estacionária (entre 8 e \SI{45}{\hour} no intervalo de confiança da inclinação). Entre os ensaios houve apenas enxágue com água filtrada, sem limpeza química (Seção~\ref{sec:campanha_sintetica}); por isso a recuperação de fluxo após CIP (FRR) não pôde ser avaliada, e o declínio do PLICA26 não pode ser atribuído com segurança a incrustação, molhamento ou envelhecimento da membrana.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_tendencia_fluxo}
+  \caption{Fluxo normalizado $J^* = J/\hat{J}(S, T_{1.2})$ dos 30 ensaios contra as horas acumuladas de operação em regime estacionário de cada módulo (meio da janela de cada ensaio; rótulos: salinidade em \si{\gram\per\liter}), com as retas de regressão e o limiar de \SI{-10}{\percent}.}
+  \label{fig:tendencia}
+\end{figure}
+
+% -------------------------------------------------------------------------
+
+\subsection{Resposta às Lacunas da Literatura e às Questões de Dimensionamento}
+\label{sec:res_lacunas}
+
+Esta seção retoma as lacunas L1 a L3 e as questões D1 e D2 da Seção~\ref{sec:lacunas} e responde a cada uma com os resultados das Seções~\ref{sec:res_campanha1} a~\ref{sec:res_analises}.
+
+\subsubsection{L1 -- Desempenho acima de \SI{150}{\gram\per\liter} com Réplicas e Incerteza}
+\label{sec:res_l1}
+
+Os dois módulos operaram a 185 e \SI{235}{\gram\per\liter}, acima do limite de catálogo, nas três réplicas. A \SI{235}{\gram\per\liter}, o PLICA26 produziu $J = \SI{0.82}{\liter\per\square\meter\per\hour}$ com GOR de $0{,}48$ e STEC de \SI{875}{\kilo\watt\hour\per\cubic\meter}, e o PLICA13 produziu $J = \SI{0.69}{\liter\per\square\meter\per\hour}$ com GOR de $0{,}24$ e STEC de \SI{1976}{\kilo\watt\hour\per\cubic\meter}. A rejeição de sais permaneceu acima de \SI{99.1}{\percent} nos dois módulos (Seção~\ref{sec:res_h4}). Com a incerteza expandida, os valores a \SI{235}{\gram\per\liter} são $J = \valJVinteB$ e $\valJTrezeB$~\si{\liter\per\square\meter\per\hour}, GOR $= \valGORVinteB$ e $\valGORTrezeB$, STEC $= \valSTECVinteB$ e $\valSTECTrezeB$~\si{\kilo\watt\hour\per\cubic\meter} e $SR = \valSRVinteB$ e $\valSRTrezeB$~\si{\percent} (PLICA26 e PLICA13; Tabela~\ref{tab:l1}). A essa salinidade, a dispersão entre réplicas do fluxo é de cerca de \SI{33}{\percent} nos dois módulos e domina $U_{95}$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Indicadores acima do limite de catálogo (\SI{150}{\gram\per\liter}): média das três réplicas $\pm U_{95}$ e coeficiente de variação do fluxo entre réplicas.}
+  \label{tab:l1}
+  \footnotesize
+  \resizebox{\textwidth}{!}{\input{tabelas/tab_l1}}
+\end{table}
+
+\subsubsection{L2 -- Efeito do Aumento de Área além do Fluxo}
+\label{sec:res_l2}
+
+\textit{Eficiência térmica.} O PLICA26, com o dobro da área e $A_m/\dot{V}_f$ \SI{50}{\percent} maior, teve GOR maior e STEC menor que o PLICA13 em toda a faixa de salinidade: GOR \SI{30}{\percent} maior a \SI{35}{\gram\per\liter} e duas vezes maior a \SI{235}{\gram\per\liter}; STEC de 242 contra \SI{315}{\kilo\watt\hour\per\cubic\meter} a \SI{35}{\gram\per\liter} e de 875 contra \SI{1976}{\kilo\watt\hour\per\cubic\meter} a \SI{235}{\gram\per\liter} (Seções~\ref{sec:res_h1} e~\ref{sec:res_h5}). A análise A2 (Seção~\ref{sec:res_a2}) indica quanto desse ganho vem da menor vazão por envelope.
+
+\textit{Qualidade do destilado.} A rejeição do PLICA26 ficou entre \SI{99.89}{\percent} e \SI{99.97}{\percent}, e a do PLICA13 entre \SI{99.17}{\percent} e \SI{99.85}{\percent} (Seção~\ref{sec:res_h4}). O módulo maior produziu, portanto, destilado de melhor qualidade em todas as salinidades.
+
+\textit{Estabilidade.} Dentro de cada ensaio, o fluxo do PLICA26 foi mais estável: $CV_{int}$ entre \vaCVintMinVinte{} e \SI{\vaCVintMaxVinte}{\percent}, contra \vaCVintMinTreze{} a \SI{\vaCVintMaxTreze}{\percent} no PLICA13 (Figura~\ref{fig:area}c). A condutividade do destilado também cresceu menos durante os ensaios no PLICA26 ($\beta$ significativo em \vaBetaSigVinte{} de 15 ensaios, contra \vaBetaSigTreze{} de 15 no PLICA13; análise A6). Entre réplicas, os dois módulos tiveram dispersão semelhante, de \vaCVrepMinVinte{} a \SI{\vaCVrepMaxVinte}{\percent} no PLICA26 e de \vaCVrepMinTreze{} a \SI{\vaCVrepMaxTreze}{\percent} no PLICA13, com os maiores valores a \SI{235}{\gram\per\liter}. Ao longo da campanha, porém, só o PLICA26 mostrou declínio significativo do fluxo normalizado (análise A9). O aumento da área específica melhorou, portanto, a estabilidade dentro do ensaio e a qualidade do destilado, mas não a reprodutibilidade entre réplicas, e não evitou a queda de desempenho entre campanhas.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_efeito_area}
+  \caption{Efeito da área específica sobre (a) GOR, (b) STEC, (c) estabilidade do fluxo, pelo coeficiente de variação entre réplicas ($CV_{rep}$) e dentro da janela estacionária ($CV_{int}$, média das réplicas), e (d) condutividade do destilado. Em (a), (b) e (d), símbolos como na Figura~\ref{fig:fluxo}.}
+  \label{fig:area}
+\end{figure}
+
+\subsubsection{L3 -- Salmoura Sintética contra Água de Produção na Mesma Planta}
+\label{sec:res_l3}
+
+Os ensaios com água de produção foram feitos na mesma planta, com o mesmo módulo e nas mesmas condições operacionais da Campanha~1. Observações preliminares indicam fluxo cerca de \SI{17}{\percent} menor que o da salmoura sintética a \SI{35}{\gram\per\liter} e condutividade do destilado da ordem de \SI{1530}{\micro\siemens\per\centi\meter}, contra 8 a \SI{19}{\micro\siemens\per\centi\meter} com salmoura sintética. \todo{Confirmar esses valores e apresentar $f_{PW}$ (análise A8), a decomposição de $\kappa_d$ entre voláteis e sal (análise A7) e a rejeição por composto (Seção~\ref{sec:res_quimica}), concluindo quanto da diferença se deve à matriz e não à salinidade.}
+
+\subsubsection{D1 e D2 -- Área de Membrana e Calor Residual para Tratar Água de Produção}
+\label{sec:res_dim}
+
+A produção de destilado por megawatt de calor residual é o inverso do STEC. Com os valores medidos, um megawatt térmico entregue ao módulo produz cerca de 99 e \SI{76}{\cubic\meter} de destilado por dia a \SI{35}{\gram\per\liter} (PLICA26 e PLICA13), e cerca de 27 e \SI{12}{\cubic\meter} por dia a \SI{235}{\gram\per\liter}. Esses valores referem-se ao calor entregue ao módulo; o calor de exaustão correspondente da turbina é obtido dividindo-os por $\eta_{rec}$ (análise A5).
+
+As Equações~\eqref{eq:area} e~\eqref{eq:calor} foram integradas com as curvas $J(S)$ e STEC$(S)$ da Campanha~1, interpoladas linearmente entre as médias medidas, partindo de $S_0 = \SI{35}{\gram\per\liter}$, o menor nível ensaiado (Tabela~\ref{tab:dimensionamento} e Figura~\ref{fig:dimensionamento}). Para concentrar \SI{1}{\cubic\meter\per\hour} de alimentação até \SI{150}{\gram\per\liter}, o que retira \SI{0.77}{\cubic\meter\per\hour} de destilado, são necessários \vaAreqTrezeA{}~\si{\square\meter} de membrana e \SI{\vaQreqTrezeA}{\kilo\watt} de calor com o PLICA13, contra \vaAreqVinteA{}~\si{\square\meter} e \SI{\vaQreqVinteA}{\kilo\watt} com o PLICA26. Até \SI{235}{\gram\per\liter}, os valores sobem para \vaAreqTrezeB{}~\si{\square\meter} e \SI{\vaQreqTrezeB}{\kilo\watt} (PLICA13) e \vaAreqVinteB{}~\si{\square\meter} e \SI{\vaQreqVinteB}{\kilo\watt} (PLICA26). A menor área específica do PLICA13 exige \SIrange{25}{30}{\percent} menos membrana, e a maior área específica do PLICA26 exige \SIrange{23}{28}{\percent} menos calor; a escolha entre as duas configurações depende, portanto, de qual recurso é mais restrito na plataforma, área instalada ou calor residual. Os valores consideram $f_{PW} = 1$. \todo{Aplicar o fator $f_{PW}$ da análise A8 e a salinidade real da água de produção ($S_0$) quando os dados da Campanha~2 estiverem disponíveis.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Área de membrana e calor residual necessários para concentrar \SI{1}{\cubic\meter\per\hour} de alimentação de $S_0 = \SI{35}{\gram\per\liter}$ até $S_f$ (Equações~\ref{eq:area} e~\ref{eq:calor}, $f_{PW} = 1$), com intervalo de confiança de \SI{95}{\percent} por \textit{bootstrap} das réplicas entre parênteses. Destilado: vazão retirada, $1 - S_0/S_f$.}
+  \label{tab:dimensionamento}
+  \footnotesize
+  \input{tabelas/tab_dimensionamento}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_dimensionamento}
+  \caption{(a) Área de membrana e (b) calor residual entregue ao módulo necessários por \si{\cubic\meter\per\hour} de alimentação, em função da salinidade final, partindo de \SI{35}{\gram\per\liter}, para os dois valores de $A_m/\dot{V}_f$ ($f_{PW} = 1$). Faixas: intervalo de confiança de \SI{95}{\percent} por \textit{bootstrap} das réplicas.}
+  \label{fig:dimensionamento}
+\end{figure}
+
+% -------------------------------------------------------------------------
+
+\subsection{Posicionamento Frente à Literatura}
+
+A Tabela~\ref{tab:literatura} sintetiza a contribuição deste estudo em relação aos principais trabalhos de destilação por membrana com módulos espirais comerciais e aproveitamento de calor residual.
+
+\begin{table}[H]
+  \centering
+  \caption{Posicionamento comparativo deste trabalho frente à literatura de módulos espirais e calor residual.}
+  \label{tab:literatura}
+  \small
+  \begin{tabularx}{\textwidth}{@{} l l X X @{}}
+    \toprule
+    \textbf{Referência} & \textbf{Configuração / Escala} & \textbf{Escopo Principal} & \textbf{Diferencial do Presente Estudo} \\
+    \midrule
+    \citet{winter2011} & AGMD espiral (\SIrange{5}{14}{\square\meter}) & Caracterização paramétrica de módulos comerciais em escala real. & Avalia dois tamanhos comerciais sob calor residual real e salinidade até \SI{235}{\gram\per\liter}. \\
+    \citet{schwantes2013} & AGMD espiral (demonstração) & Planta piloto acoplada ao calor residual de gerador diesel. & Emprega calor residual de turbina e isola o efeito da área específica ($A_m/\dot{V}_f$). \\
+    \citet{dow2016} & DCMD piloto & Aproveitamento de calor residual industrial de baixa temperatura. & Arquitetura AGMD com recuperação interna de calor, reduzindo substancialmente o STEC. \\
+    \citet{andresmanas2020} & V-AGMD piloto comercial & Uso de vácuo na lacuna para elevar fluxo e GOR. & Opera sem vácuo (simplificação mecânica) mantendo alta rejeição em hipersalinidade. \\
+    \citet{requena2023} & V-AGMD (\SI{25.92}{\square\meter}) & Ensaios até \SI{245}{\gram\per\liter} e vazões de até \SI{1100}{\liter\per\hour}. & Expande a vazão até \SI{2000}{\liter\per\hour} sem vácuo e demonstra estabilidade fora do catálogo. \\
+    \citet{malaguti2024} & V-AGMD piloto & Alta salinidade; STEC mínimo de $\sim\SI{300}{\kilo\watt\hour\per\cubic\meter}$ a \SI{150}{\gram\per\liter}. & Comparação direta das curvas de STEC e inversão de fluxo entre dois módulos. \\
+    \citet{bindels2026} & Modelos AGMD piloto & Validação de modelos fenomenológicos contra 2716 pontos. & Fornece 30 pontos rigorosos com balanço fechado ($\pm\SI{1}{\percent}$) em regime extremo para calibração. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =========================================================================
+% 4. CONCLUSOES
+% =========================================================================
+\section{Conclusões}
+
+Este trabalho avaliou experimentalmente, em escala piloto (TRL~6), dois módulos comerciais AGMD espirais operados sem vácuo e aquecidos por calor residual de microturbina a \SI{80}{\celsius}, com salmoura de 35 a \SI{235}{\gram\per\liter}. Os módulos diferem na área específica por vazão de alimentação: \SI{8.64}{\square\meter\per(\cubic\meter\per\hour)} no PLICA13 e \SI{12.96}{\square\meter\per(\cubic\meter\per\hour)} no PLICA26. Com 30 ensaios em regime estacionário, três réplicas por condição e incertezas avaliadas segundo o GUM, as seis hipóteses de trabalho foram confirmadas, com as ressalvas apontadas a seguir.
+
+A área específica define um compromisso entre eficiência térmica e produtividade (H1). A \SI{35}{\gram\per\liter}, o PLICA26 atingiu GOR de $2{,}46$, contra $1{,}89$ no PLICA13, e o PLICA13 produziu fluxo \SI{40}{\percent} maior (\SI{3.61}{\liter\per\square\meter\per\hour}, contra \SI{2.59}{\liter\per\square\meter\per\hour}). O GOR do PLICA26 permaneceu maior em toda a faixa de salinidade, e o efeito do módulo sobre o GOR é significativo na ANOVA ($p < 0{,}001$), embora as barras de incerteza expandida das médias se sobreponham, porque a incerteza das temperaturas $T_{1.3}$ e $T_{1.4}$ domina o orçamento do GOR.
+
+A queda de fluxo com a salinidade, de \SI{81}{\percent} no PLICA13 e \SI{68}{\percent} no PLICA26 entre 35 e \SI{235}{\gram\per\liter}, é muito maior que a redução de cerca de \SI{15}{\percent} na pressão de vapor da salmoura (H2). Cerca de \SI{80}{\percent} da perda não é explicada pela atividade da água, e a elevação do ponto de ebulição, de aproximadamente \SI{4}{\kelvin} a \SI{235}{\gram\per\liter}, consome perto de \SI{40}{\percent} da diferença média de temperatura entre os canais, o que confirma que a força motriz estreita dos módulos com recuperação interna de calor é a principal vulnerabilidade em salmouras concentradas. Como o PLICA13 perde fluxo mais rapidamente, a sensibilidade à salinidade depende do módulo (H3): a interação módulo~$\times$~salinidade é significativa na ANOVA e na ANCOVA ($p < 0{,}001$), e as curvas de fluxo se cruzam em $S^* \approx \SI{\valSstar}{\gram\per\liter}$ (intervalo de confiança de \SI{95}{\percent} de \valSstarICa{} a \SI{\valSstarICb}{\gram\per\liter}). A \SI{235}{\gram\per\liter}, o PLICA26 supera o PLICA13 em fluxo (\SI{0.82}{\liter\per\square\meter\per\hour}, contra \SI{0.69}{\liter\per\square\meter\per\hour}), com dispersão entre réplicas de cerca de \SI{33}{\percent} nos dois módulos.
+
+A rejeição de sais ficou acima de \SI{99.1}{\percent} em todos os 30 ensaios (H4), mesmo acima do limite de catálogo de \SI{150}{\gram\per\liter}. O destilado do PLICA13, porém, foi 5 a 7 vezes mais condutivo que o do PLICA26, e sua condutividade cresceu durante quase todos os ensaios, o que indica passagem de sal crescente com a salinidade e recomenda monitorar a inclinação da condutividade do destilado com uma linha de base por nível de salinidade.
+
+O calor entregue ao módulo variou pouco, entre \SI{15.0}{\kilo\watt} e \SI{18.7}{\kilo\watt}, e o STEC cresceu com a salinidade (H5): de 242 para \SI{875}{\kilo\watt\hour\per\cubic\meter} no PLICA26 ($3{,}6\times$) e de 315 para \SI{1976}{\kilo\watt\hour\per\cubic\meter} no PLICA13 ($6{,}3\times$). Com calor residual sem custo de oportunidade, a operação é mais indicada para dessalinização até cerca de 85 a \SI{135}{\gram\per\liter} e para concentração de salmoura acima dessa faixa. No dimensionamento, a escolha da área específica depende do recurso mais restrito: para concentrar \SI{1}{\cubic\meter\per\hour} de 35 até \SI{150}{\gram\per\liter}, o PLICA13 exige cerca de \SI{30}{\percent} menos membrana, e o PLICA26, cerca de \SI{25}{\percent} menos calor.
+
+Do ponto de vista hidráulico (H6), a pressão na entrada do condensador subiu de 60 a \SI{80}{\milli\bar} entre 35 e \SI{235}{\gram\per\liter}, chegando a cerca de \SI{546}{\milli\bar}; as vazões escolhidas, acima das faixas de catálogo, operam portanto próximas, mas abaixo, do limite de \SI{600}{\milli\bar} do fabricante. Ao longo da campanha, o PLICA26 apresentou declínio significativo do fluxo normalizado entre a primeira réplica e as seguintes, cuja causa não pôde ser isolada sem limpeza química entre os ensaios. Os ensaios com água de produção real, conduzidos apenas no PLICA26, completam a avaliação do efeito da matriz sobre o desempenho e a qualidade do destilado.
+
+% =========================================================================
+% AGRADECIMENTOS
+% =========================================================================
+\section*{Agradecimentos}
+\addcontentsline{toc}{section}{Agradecimentos}
+
+Os autores agradecem à [Nome da Instituição / Laboratório / Empresa Parceira] pelo suporte técnico e infraestrutura da planta piloto Aquastill, bem como às agências de fomento [CNPq / CAPES / FAPERJ / Finep -- inserir números dos processos] pelo financiamento concedido à pesquisa.
+
+% =========================================================================
+% DECLARACAO DE INTERESSES
+% =========================================================================
+\section*{Declaração de Conflito de Interesses}
+\addcontentsline{toc}{section}{Declaração de Conflito de Interesses}
+
+Os autores declaram não haver quaisquer conflitos de interesses financeiros, comerciais ou pessoais que possam ter influenciado os resultados ou a interpretação apresentados neste manuscrito.
+
+% =========================================================================
+% ATIVIDADES DE CADA AUTOR (TAXONOMIA CREDIT)
+% =========================================================================
+\section*{Contribuição dos Autores}
+\addcontentsline{toc}{section}{Contribuição dos Autores}
+
+De acordo com a taxonomia CRediT (\textit{Contributor Roles Taxonomy}):
+\begin{itemize}
+  \item \textbf{Ramon de Paoli:} Conceituação, Metodologia, Investigação experimental, Curadoria de dados, Análise formal, Visualização, Redação -- rascunho original.
+  \item \textbf{Autor 2:} Metodologia, Validação, Análise estatística e de incertezas, Redação -- revisão e edição.
+  \item \textbf{Autor 3:} Recursos, Supervisão, Administração do projeto, Aquisição de financiamento, Redação -- revisão e edição.
+\end{itemize}
+
+% =========================================================================
+% REFERENCIAS BIBLIOGRAFICAS
+% =========================================================================
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+% =========================================================================
+% ANEXOS / MATERIAL SUPLEMENTAR
+% =========================================================================
+\clearpage
+\appendix
+\section{Material Suplementar e Dados Detalhados dos Ensaios}
+\label{app:suplementar}
+
+Este anexo reúne os registros completos dos 30 ensaios individuais, o detalhamento da propagação de incertezas metrológicas e as verificações diagnósticas dos modelos estatísticos.
+
+\begin{landscape}
+\begin{table}[p]
+  \centering
+  \caption{Registro dos 30 ensaios em ordem cronológica por módulo (médias na janela estacionária). Fech.: fechamento do balanço térmico $(\dot{Q}_{\mathrm{frio}}+\dot{Q}_{\mathrm{cond}})/\dot{Q}_{\mathrm{quente}}$. Data: início da janela estacionária.}
+  \label{tab:ensaios}
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\linewidth}{!}{\input{tabelas/tab_ensaios}}
+
+  \smallskip
+  \parbox{\linewidth}{\footnotesize \textsuperscript{a}Data corrigida pelo pareamento com os registros do circuito da turbina (Apêndice~\ref{app:pareamento}); o relógio do CLP registrou outra data (13/02/2012, 26/06/2025 ou um dia adiantado).}
+\end{table}
+\end{landscape}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Orçamento de incertezas do Tipo~B no ensaio de referência (PLICA26, \SI{35}{\gram\per\liter}, terceira réplica), com o mesmo modelo usado no EES: grandezas com contribuição $\ge \SI{0.05}{\percent}$ na variância de $u_B(Y)$, coeficientes de sensibilidade e incerteza expandida da condição. As temperaturas usam $u = \sqrt{s_T^2 + 0{,}1^2}$, com $s_T$ o desvio-padrão dos registros.}
+  \label{tab:orcamento}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{\input{tabelas/tab_orcamento}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_balanco_energia}
+  \caption{(a) Paridade entre o calor recebido pelo lado frio somado ao calor sensível do condensado e o calor cedido pela salmoura no lado quente, nos 30 ensaios (linha 1:1 e faixa de $\pm\SI{1}{\percent}$). (b) Fechamento do balanço em ordem cronológica dos ensaios de cada módulo; os valores ficam entre \valBalMin{} e \valBalMax{}.}
+  \label{fig:balanco}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_diagnostico_anova}
+  \caption{Diagnóstico da ANOVA de dois fatores do fluxo: (a) gráfico Q-Q dos resíduos; (b) resíduos contra valores ajustados; (c) resíduos contra a covariável $T_{1.2}$.}
+  \label{fig:diagnostico}
+\end{figure}
+
+\subsection{Pareamento dos Registros do Skid e do Circuito da Turbina}
+\label{app:pareamento}
+
+O CLP do skid e o supervisório da turbina gravam em relógios independentes e não sincronizados, e o relógio do CLP registrou datas erradas em parte dos ensaios do PLICA26 (13/02/2012 e 26/06/2025), além de anexar dois dias diferentes no mesmo arquivo em 28/05 e 17/07. Cada ensaio foi, por isso, associado a um registro da turbina pelos próprios sinais. As séries de $T_{1.2}$ e $T_{1.4}$ do skid (passo de \SI{10}{\second}) foram deslizadas sobre os canais TI-B e TI-02 de cada registro da turbina, reamostrado no mesmo passo, e o alinhamento escolhido é o que maximiza a correlação média das flutuações rápidas (sinais menos a média móvel de \SI{10}{\minute}), com diferença de hora do dia de no máximo \SI{4}{\hour} entre os relógios quando a data do CLP é plausível. A Tabela~\ref{tab:pareamento} lista o resultado. \emph{Confirmado}: data do CLP coerente e alinhamento verificado pelas flutuações; \emph{por data}: data do CLP coerente, verificação inconclusiva e alinhamento pela mesma hora do dia; \emph{provável}: data do CLP errada, registro escolhido pelas flutuações, com escore claramente maior que o do segundo candidato; \emph{incerto}: dois candidatos com escores próximos. Os arquivos da turbina foram renomeados como \texttt{TESTE\_<módulo>\_<ensaio>.csv}. Os três ensaios do PLICA26 a \SI{135}{\gram\per\liter}, inclusive o de pareamento incerto, têm $\dot{Q}_{WHRU}$ entre 12,5 e \SI{12.9}{\kilo\watt}, o que reforça a associação.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pareamento dos ensaios com os registros do circuito da turbina. Defasagem: diferença de hora do dia entre o relógio da turbina e o do CLP; escore: correlação média das flutuações de $T_{1.2}$/TI-B e $T_{1.4}$/TI-02.}
+  \label{tab:pareamento}
+  \footnotesize
+  \input{tabelas/tab_pareamento}
+\end{table}
+
+\end{document}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.1.10)  13 DEC 2026 18:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.1.10)  13 DEC 2026 20:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1221,14 +1221,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 221--223
 
 [4{C:/Users/ramon/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
 [5]
-<figuras/fluxograma_metodologia.pdf, id=439, 469.77307pt x 471.81871pt>
+<figuras/fluxograma_metodologia.pdf, id=441, 469.77307pt x 471.81871pt>
 File: figuras/fluxograma_metodologia.pdf Graphic file (type pdf)
 <use figuras/fluxograma_metodologia.pdf>
 Package pdftex.def Info: figuras/fluxograma_metodologia.pdf  used on input line
  254.
 (pdftex.def)             Requested size: 512.14963pt x 514.40178pt.
  [6]
-<figuras/planta3d_anotada.png, id=448, 657.1752pt x 593.5776pt>
+<figuras/planta3d_anotada.png, id=450, 657.1752pt x 593.5776pt>
 File: figuras/planta3d_anotada.png Graphic file (type png)
 <use figuras/planta3d_anotada.png>
 Package pdftex.def Info: figuras/planta3d_anotada.png  used on input line 266.
@@ -1238,14 +1238,14 @@ Package pdftex.def Info: figuras/planta3d_anotada.png  used on input line 266.
 
 pdfTeX warning: pdflatex.exe (file ./figuras/PID_turbina_dessalinizacao.pdf): P
 DF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/PID_turbina_dessalinizacao.pdf, id=509, 1204.5pt x 760.34062pt>
+<figuras/PID_turbina_dessalinizacao.pdf, id=511, 1204.5pt x 760.34062pt>
 File: figuras/PID_turbina_dessalinizacao.pdf Graphic file (type pdf)
 <use figuras/PID_turbina_dessalinizacao.pdf>
 Package pdftex.def Info: figuras/PID_turbina_dessalinizacao.pdf  used on input 
 line 281.
 (pdftex.def)             Requested size: 512.14963pt x 323.30872pt.
 [9] [10 <./figuras/PID_turbina_dessalinizacao.pdf>]
-<figuras/PID_TRL6.png, id=620, 3613.5pt x 2669.975pt>
+<figuras/PID_TRL6.png, id=622, 3613.5pt x 2669.975pt>
 File: figuras/PID_TRL6.png Graphic file (type png)
 <use figuras/PID_TRL6.png>
 Package pdftex.def Info: figuras/PID_TRL6.png  used on input line 335.
@@ -1254,7 +1254,7 @@ Package pdftex.def Info: figuras/PID_TRL6.png  used on input line 335.
 
 pdfTeX warning: pdflatex.exe (file ./figuras/module.pdf): PDF inclusion: found 
 PDF version <1.7>, but at most version <1.5> allowed
-<figuras/module.pdf, id=644, 597.55246pt x 845.07724pt>
+<figuras/module.pdf, id=649, 597.55246pt x 845.07724pt>
 File: figuras/module.pdf Graphic file (type pdf)
 <use figuras/module.pdf>
 Package pdftex.def Info: figuras/module.pdf  used on input line 354.
@@ -1276,31 +1276,33 @@ Underfull \hbox (badness 10000) in alignment at lines 745--745
  []
 
 [24] (tabelas/tab_condicoes.tex)
-<figuras/fig_serie_temporal.pdf, id=869, 433.065pt x 319.19127pt>
+<figuras/fig_serie_temporal.pdf, id=884, 433.065pt x 319.19127pt>
 File: figuras/fig_serie_temporal.pdf Graphic file (type pdf)
 <use figuras/fig_serie_temporal.pdf>
 Package pdftex.def Info: figuras/fig_serie_temporal.pdf  used on input line 789
 .
 (pdftex.def)             Requested size: 512.14963pt x 377.48015pt.
-<figuras/fig_fluxo_salinidade.pdf, id=872, 289.51967pt x 197.38031pt>
+<figuras/fig_fluxo_salinidade.pdf, id=887, 289.51967pt x 197.38031pt>
 File: figuras/fig_fluxo_salinidade.pdf Graphic file (type pdf)
 <use figuras/fig_fluxo_salinidade.pdf>
 Package pdftex.def Info: figuras/fig_fluxo_salinidade.pdf  used on input line 8
 05.
 (pdftex.def)             Requested size: 307.2929pt x 209.50822pt.
-<figuras/fig_gor_salinidade.pdf, id=875, 271.33064pt x 197.38031pt>
+<figuras/fig_gor_salinidade.pdf, id=890, 271.33064pt x 197.38031pt>
 File: figuras/fig_gor_salinidade.pdf Graphic file (type pdf)
 <use figuras/fig_gor_salinidade.pdf>
 Package pdftex.def Info: figuras/fig_gor_salinidade.pdf  used on input line 812
 .
 (pdftex.def)             Requested size: 307.2929pt x 223.55515pt.
-<figuras/fig_mapa_gor_fluxo.pdf, id=878, 271.33064pt x 202.94516pt>
+<figuras/fig_mapa_gor_fluxo.pdf, id=893, 271.33064pt x 202.94516pt>
 File: figuras/fig_mapa_gor_fluxo.pdf Graphic file (type pdf)
 <use figuras/fig_mapa_gor_fluxo.pdf>
 Package pdftex.def Info: figuras/fig_mapa_gor_fluxo.pdf  used on input line 819
 .
 (pdftex.def)             Requested size: 307.2929pt x 229.85799pt.
-<figuras/fig_atividade_forca_motriz.pdf, id=881, 488.91637pt x 192.73926pt>
+ [25] [26 <./figuras/fig_serie_temporal.pdf> <./figuras/fig_fluxo_salinidade.pd
+f>] [27 <./figuras/fig_gor_salinidade.pdf> <./figuras/fig_mapa_gor_fluxo.pdf>]
+<figuras/fig_atividade_forca_motriz.pdf, id=1063, 488.91637pt x 192.73926pt>
 File: figuras/fig_atividade_forca_motriz.pdf Graphic file (type pdf)
 <use figuras/fig_atividade_forca_motriz.pdf>
 Package pdftex.def Info: figuras/fig_atividade_forca_motriz.pdf  used on input 
@@ -1319,67 +1321,65 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 836.
 
-[25] [26 <./figuras/fig_serie_temporal.pdf> <./figuras/fig_fluxo_salinidade.pdf
->] [27 <./figuras/fig_gor_salinidade.pdf> <./figuras/fig_mapa_gor_fluxo.pdf>]
-<figuras/fig_rejeicao_condutividade.pdf, id=1049, 489.2679pt x 198.70236pt>
+<figuras/fig_rejeicao_condutividade.pdf, id=1067, 489.2679pt x 198.70236pt>
 File: figuras/fig_rejeicao_condutividade.pdf Graphic file (type pdf)
 <use figuras/fig_rejeicao_condutividade.pdf>
 Package pdftex.def Info: figuras/fig_rejeicao_condutividade.pdf  used on input 
 line 848.
 (pdftex.def)             Requested size: 512.14963pt x 208.00084pt.
-
-[28 <./figuras/fig_atividade_forca_motriz.pdf> <./figuras/fig_rejeicao_condutiv
-idade.pdf>]
-<figuras/fig_stec_produtividade.pdf, id=1139, 489.2679pt x 192.73926pt>
+[28 <./figuras/fig_atividade_forca_motriz.pdf>]
+<figuras/fig_stec_produtividade.pdf, id=1118, 489.2679pt x 192.73926pt>
 File: figuras/fig_stec_produtividade.pdf Graphic file (type pdf)
 <use figuras/fig_stec_produtividade.pdf>
 Package pdftex.def Info: figuras/fig_stec_produtividade.pdf  used on input line
  862.
 (pdftex.def)             Requested size: 512.14963pt x 201.75868pt.
-<figuras/fig_pressoes.pdf, id=1142, 489.2679pt x 185.73389pt>
+ [29 <./figuras/fig_rejeicao_condutividade.pdf> <./figuras/fig_stec_produtivida
+de.pdf>]
+<figuras/fig_pressoes.pdf, id=1206, 489.2679pt x 185.73389pt>
 File: figuras/fig_pressoes.pdf Graphic file (type pdf)
 <use figuras/fig_pressoes.pdf>
 Package pdftex.def Info: figuras/fig_pressoes.pdf  used on input line 874.
 (pdftex.def)             Requested size: 512.14963pt x 194.4255pt.
- (tabelas/tab_sintese.tex) [29 <./figuras/fig_stec_produtividade.pdf>] [30 <./f
-iguras/fig_pressoes.pdf>]
-<figuras/fig_salinidade_critica.pdf, id=1239, 283.13179pt x 191.84149pt>
+
+(tabelas/tab_sintese.tex) [30 <./figuras/fig_pressoes.pdf>]
+<figuras/fig_salinidade_critica.pdf, id=1259, 283.13179pt x 191.84149pt>
 File: figuras/fig_salinidade_critica.pdf Graphic file (type pdf)
 <use figuras/fig_salinidade_critica.pdf>
 Package pdftex.def Info: figuras/fig_salinidade_critica.pdf  used on input line
  928.
 (pdftex.def)             Requested size: 307.2929pt x 208.2161pt.
  [31 <./figuras/fig_salinidade_critica.pdf>] (tabelas/tab_excesso.tex)
-<figuras/fig_excesso_fluxo.pdf, id=1281, 427.24492pt x 191.81552pt>
+<figuras/fig_excesso_fluxo.pdf, id=1301, 427.24492pt x 191.81552pt>
 File: figuras/fig_excesso_fluxo.pdf Graphic file (type pdf)
 <use figuras/fig_excesso_fluxo.pdf>
 Package pdftex.def Info: figuras/fig_excesso_fluxo.pdf  used on input line 958.
 
 (pdftex.def)             Requested size: 512.14963pt x 229.9638pt.
- [32 <./figuras/fig_excesso_fluxo.pdf>]
-(tabelas/tab_calor.tex)
-<figuras/fig_condutividade_destilado.pdf, id=1326, 488.70216pt x 192.75806pt>
+ [32 <./figuras/fig_excesso_fluxo.pdf>] (tabelas/tab_calor.tex)
+<figuras/fig_condutividade_destilado.pdf, id=1347, 488.70216pt x 192.75806pt>
 File: figuras/fig_condutividade_destilado.pdf Graphic file (type pdf)
 <use figuras/fig_condutividade_destilado.pdf>
 Package pdftex.def Info: figuras/fig_condutividade_destilado.pdf  used on input
  line 995.
 (pdftex.def)             Requested size: 512.14963pt x 202.01074pt.
  [33]
-<figuras/fig_tendencia_fluxo.pdf, id=1336, 427.08107pt x 185.31079pt>
+<figuras/fig_tendencia_fluxo.pdf, id=1360, 427.08107pt x 185.31079pt>
 File: figuras/fig_tendencia_fluxo.pdf Graphic file (type pdf)
 <use figuras/fig_tendencia_fluxo.pdf>
 Package pdftex.def Info: figuras/fig_tendencia_fluxo.pdf  used on input line 10
 27.
 (pdftex.def)             Requested size: 512.14963pt x 222.23042pt.
- [34 <./figuras/fig_condutividade_destilado.pdf>]
-(tabelas/tab_l1.tex) [35 <./figuras/fig_tendencia_fluxo.pdf>]
-<figuras/fig_efeito_area.pdf, id=1456, 489.2679pt x 359.19516pt>
+ [34 <./figuras/fig_condutividade_destilado.pdf>] (tabelas/tab_l1.tex) [35 <./f
+iguras/fig_tendencia_fluxo.pdf>]
+<figuras/fig_efeito_area.pdf, id=1480, 489.2679pt x 359.19516pt>
 File: figuras/fig_efeito_area.pdf Graphic file (type pdf)
 <use figuras/fig_efeito_area.pdf>
 Package pdftex.def Info: figuras/fig_efeito_area.pdf  used on input line 1063.
 (pdftex.def)             Requested size: 512.14963pt x 376.00409pt.
- [36 <./figuras/fig_efeito_area.pdf>] (tabelas/tab_dimensionamento.tex)
-<figuras/fig_dimensionamento.pdf, id=1521, 489.2679pt x 192.73926pt>
+
+[36 <./figuras/fig_efeito_area.pdf>] (tabelas/tab_dimensionamento.tex)
+<figuras/fig_dimensionamento.pdf, id=1545, 489.2679pt x 192.73926pt>
 File: figuras/fig_dimensionamento.pdf Graphic file (type pdf)
 <use figuras/fig_dimensionamento.pdf>
 Package pdftex.def Info: figuras/fig_dimensionamento.pdf  used on input line 10
@@ -1403,6 +1403,16 @@ Underfull \hbox (badness 4132) in paragraph at lines 1118--1118
 
 Underfull \hbox (badness 2261) in paragraph at lines 1118--1118
 []|\T1/lmr/m/n/10 Aproveitamento de ca-lor
+ []
+
+
+Underfull \hbox (badness 1038) in paragraph at lines 1118--1118
+\T1/lmr/m/n/10 re-si-dual abaixo de $\OT1/lmr/m/n/10 40$$[]$
+ []
+
+
+Underfull \hbox (badness 2237) in paragraph at lines 1118--1118
+\T1/lmr/m/n/10 em usina ter-me-lé-trica a
  []
 
 
@@ -1431,31 +1441,32 @@ Underfull \hbox (badness 10000) in paragraph at lines 1118--1118
  []
 
 [37 <./figuras/fig_dimensionamento.pdf>] [38] (Main.bbl [39] [40] [41]
-Underfull \hbox (badness 3579) in paragraph at lines 362--367
+Underfull \hbox (badness 3579) in paragraph at lines 432--437
 []\T1/lmr/m/n/10.95 SGS do Bra-sil.  Ser-vi-ços de la-bo-ra-tó-rio.  [][]$\T1/l
 mtt/m/n/10.95 https : / / www . sgs . com / pt-[]br / service-[]groups /
  []
 
-) [42] [43
+[42]) [43] [44
 
-] (tabelas/tab_ensaios.tex) [44] (tabelas/tab_orcamento.tex)
-<figuras/fig_balanco_energia.pdf, id=1635, 489.2679pt x 192.73366pt>
+] (tabelas/tab_ensaios.tex) [45] (tabelas/tab_orcamento.tex)
+<figuras/fig_balanco_energia.pdf, id=1663, 489.2679pt x 192.73366pt>
 File: figuras/fig_balanco_energia.pdf Graphic file (type pdf)
 <use figuras/fig_balanco_energia.pdf>
 Package pdftex.def Info: figuras/fig_balanco_energia.pdf  used on input line 12
 08.
 (pdftex.def)             Requested size: 512.14963pt x 201.75284pt.
-<figuras/fig_diagnostico_anova.pdf, id=1636, 495.0738pt x 163.70718pt>
+<figuras/fig_diagnostico_anova.pdf, id=1664, 495.0738pt x 163.70718pt>
 File: figuras/fig_diagnostico_anova.pdf Graphic file (type pdf)
 <use figuras/fig_diagnostico_anova.pdf>
 Package pdftex.def Info: figuras/fig_diagnostico_anova.pdf  used on input line 
 1215.
 (pdftex.def)             Requested size: 512.14963pt x 169.35468pt.
- [45
+
+[46
 
 
- <./figuras/fig_balanco_energia.pdf>] (tabelas/tab_pareamento.tex) [46 <./figur
-as/fig_diagnostico_anova.pdf>] [47] (Main.aux)
+ <./figuras/fig_balanco_energia.pdf>] (tabelas/tab_pareamento.tex) [47 <./figur
+as/fig_diagnostico_anova.pdf>] [48] (Main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1464,13 +1475,13 @@ Package rerunfilecheck Info: File `Main.out' has not changed.
 (rerunfilecheck)             Checksum: E1E21ED40E0B820E47115714A27DC954;16796.
  ) 
 Here is how much of TeX's memory you used:
- 36126 strings out of 467870
- 780931 string characters out of 5418355
- 1198581 words of memory out of 5000000
- 64175 multiletter control sequences out of 15000+600000
+ 36171 strings out of 467870
+ 781757 string characters out of 5418355
+ 1199465 words of memory out of 5000000
+ 64208 multiletter control sequences out of 15000+600000
  725701 words of font info for 114 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 98i,15n,118p,2409b,1239s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 98i,15n,118p,2409b,1273s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/ramon/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
 b><C:/Users/ramon/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pf
 b><C:/Users/ramon/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb
@@ -1500,9 +1511,9 @@ Data/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/ramon/AppD
 ata/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/ramon/AppDa
 ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/ramon/AppDa
 ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Main.pdf (47 pages, 3185938 bytes).
+Output written on Main.pdf (48 pages, 3194534 bytes).
 PDF statistics:
- 1902 PDF objects out of 2073 (max. 8388607)
- 223 named destinations out of 1000 (max. 500000)
+ 1932 PDF objects out of 2073 (max. 8388607)
+ 235 named destinations out of 1000 (max. 500000)
  726 words of extra memory for PDF output out of 10000 (max. 10000000)
 

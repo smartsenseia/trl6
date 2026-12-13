@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: bd5486b4-7aa4-4819-bb6f-3d75470492e0
-  modified: 2026-12-13T21:40:48.906Z
+  modified: 2026-12-13T23:26:36.659Z
 ---
 
 Sinalizadas ao usuário em 13/12/2026, sem decisão até então:
@@ -27,6 +27,8 @@ Informações confirmadas pelo usuário (13/12/2026): solução nova a cada ensa
 Mais confirmações (13/12/2026): sal = NaCl P.A.-A.C.S. Synth/Labsynth (CAS 7647-14-5, sacos de 25 kg), ~1 t consumida nas 30 rodadas; Campanha 2 só no PLICA26 a 2000 L/h, mesmas temperaturas quente/fria; sensores do circuito da turbina: Pt100 ±0,1 °C e vazão 3 % do fundo de escala (PI do circuito ainda sem dados); WHRU = ACTE GAP 30-3-2 (assumido a partir da ficha enviada); turbina Bladon MTG12 (gráfico de consumo da Bladon é confidencial — não citar; usar o datasheet REF085).
 
 Circuito da turbina (13/12/2026): registros em TURBINA/2026/**/TESTE*.csv (1 s; canais TI_01..TI_11, TI_A, TI_B, P_01..05, F_01..04). Pareados aos 30 ensaios por `TURBINA/parear_turbina.py` (correlação das flutuações T1.2↔TI_B e T1.4↔TI_02; decisões no dicionário PAREAMENTO; arquivos renomeados TESTE_<módulo>_<ensaio>.csv; nome original em pareamento_turbina.csv). Achados: relógio da turbina ≈ relógio do CLP (defasagem 0, às vezes ±1 h); CLP do PLICA26 gravou datas erradas (2012, 2025, +1 dia em abril) e anexou dois dias nos arquivos de 28/05 e 17/07 → datas reais: PLICA26 de fev a jul/2026; 135gl_exp1 do PLICA26 é "incerto" (26/03). TI_B ≈ TIC-1.2 (não o lado quente como diz a tabela). **Banco R1 energizado em 29/30 ensaios (4–7 kW elétricos no circuito)** → calor ao skid não é só residual; usuário precisa decidir o enquadramento. Balanço com F_03 no HX-3.1 não fecha (não usar); Q_torre instável (não usar). Falta: fundo de escala do FI-01, combustível usado. 7 arquivos da turbina sem par (03/02, 19/02, 03/03, 10/03, 19/03, 02/06, 03/09).
+
+Referências (13/12/2026, ver [[api-elsevier-referencias]]): `jwpe2026` (JWPE vol. 94, 111317 — trabalho anterior do grupo que ensaiou a membrana até 235 g/L) segue placeholder: não está indexado no Scopus; pedir DOI/autores/título ao usuário.
 
 **Why:** evitar redescobrir ou reverter essas questões.
 **How to apply:** perguntar o status antes de reabrir; não alterar sem decisão do usuário.

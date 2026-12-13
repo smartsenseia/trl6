@@ -5,3 +5,4 @@
 - [Pendências de dados](pendencias-dados-trl6.md) — banco R1 energizado (calor não só residual), datas erradas do CLP/pareamento turbina, Pt100 0,1 vs 0,27–0,40 K, saturação QIC, FS do FI-01
 - [Ambiente Windows/Excel/LaTeX](ambiente-windows-excel-latex.md) — Excel COM para recalcular, Pillow, PermissionError, usetex
 - [Estilo do texto do artigo](estilo-texto-artigo.md) — conclusões em prosa, sem listas; enumerar inline
+- [API Elsevier e verificação de referências](api-elsevier-referencias.md) — chave só libera Scopus Search/metadados; o que foi corrigido no refs.bib

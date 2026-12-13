@@ -1,0 +1,466 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(Main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/base\fleqn.clo)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/base\size11.clo))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/invalid\
+babel-brazil.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/en\babel
+-english.tex)
+
+Package babel Warning: Name 'brazil' is deprecated.
+(babel)                Use 'brazilian' instead.
+(babel)                Reported on input line 4320.
+
+
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/babel-portuges\brazilia
+n.ldf)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/babel-english\english.l
+df)) (C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/titling\titling.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+ (C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/siunitx\siunitx.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/translations\translatio
+ns.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty))
+) (C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+))) (C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty)
+
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape.sty
+
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape-nom
+etadata.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/graphics\lscape.sty)))
+(tabelas/valores.tex) (tabelas/valores_analises.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcolorbox.sty
+
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def)))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex)))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tools\verbatim.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/environ\environ.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/trimspaces\trimspaces.s
+ty))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbraster.cod
+e.tex
+Library (tcolorbox): 'tcbraster.code.tex' version '6.9.0'
+)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskins.code
+.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.9.0'
+
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzfill.image
+.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzlibraryfil
+l.image.code.tex))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskinsjigsa
+w.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.9.0'
+))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbbreakable.
+code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.9.0'
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/pdfcol\pdfcol.sty))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbhooks.code
+.tex
+Library (tcolorbox): 'tcbhooks.code.tex' version '6.9.0'
+)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbtheorems.c
+ode.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '6.9.0'
+)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbfitting.co
+de.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '6.9.0'
+)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistingsut
+f8.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.9.0'
+
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistings.c
+ode.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '6.9.0'
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistingsco
+re.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '6.9.0'
+
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbprocessing
+.code.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '6.9.0'
+)))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/listingsutf8\listingsut
+f8.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty))))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbexternal.c
+ode.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '6.9.0'
+)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbmagazine.c
+ode.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '6.9.0'
+)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbvignette.c
+ode.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '6.9.0'
+
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryfadings.code.tex
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryfadings.code.tex)))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbposter.cod
+e.tex
+Library (tcolorbox): 'tcbposter.code.tex' version '6.9.0'
+)) (C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+))) (C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+) (C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+) (C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty)))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty)))
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def) (Main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\tran
+slations-basic-dictionary-english.trsl)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\tran
+slations-basic-dictionary-brazil.trsl)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg)) (Main.out) (Main.out)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd) [1{C:/Use
+rs/ramon/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ramon/AppDa
+ta/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}{C:/Users/ramon/AppData/L
+ocal/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/ramon/AppData/Local
+/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/ramon/AppData/Local
+/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}] (Main.toc [2]) [3]
+(C:\Users\ramon\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd)
+Underfull \hbox (badness 10000) in paragraph at lines 221--223
+
+[4{C:/Users/ramon/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
+[5] [6] [7 <./figuras/fluxograma_metodologia.pdf>] [8 <./figuras/planta3d_anota
+da.png (PNG copy)>]
+
+pdfTeX warning: pdflatex.exe (file ./figuras/PID_turbina_dessalinizacao.pdf): P
+DF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+[9] [10 <./figuras/PID_turbina_dessalinizacao.pdf>] [11 <./figuras/PID_TRL6.png
+>]
+
+pdfTeX warning: pdflatex.exe (file ./figuras/module.pdf): PDF inclusion: found 
+PDF version <1.7>, but at most version <1.5> allowed
+
+LaTeX Warning: Float too large for page by 57.90672pt on input line 357.
+
+[12{C:/Users/ramon/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.e
+nc}] [13 <./figuras/module.pdf>] [14] [15] [16] [17]
+Underfull \hbox (badness 10000) in alignment at lines 564--564
+[][][][] 
+[18] [19] [20] [21] [22] [23]
+Underfull \hbox (badness 10000) in alignment at lines 745--745
+[][][][] 
+[24] (tabelas/tab_condicoes.tex) [25] [26 <./figuras/fig_serie_temporal.pdf> <.
+/figuras/fig_fluxo_salinidade.pdf>] [27 <./figuras/fig_gor_salinidade.pdf> <./f
+iguras/fig_mapa_gor_fluxo.pdf>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 836.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\times' on input line 836.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 836.
+
+[28 <./figuras/fig_atividade_forca_motriz.pdf>] [29 <./figuras/fig_rejeicao_con
+dutividade.pdf> <./figuras/fig_stec_produtividade.pdf>]
+(tabelas/tab_sintese.tex) [30 <./figuras/fig_pressoes.pdf>] [31 <./figuras/fig_
+salinidade_critica.pdf>] (tabelas/tab_excesso.tex) [32 <./figuras/fig_excesso_f
+luxo.pdf>] (tabelas/tab_calor.tex) [33] [34 <./figuras/fig_condutividade_destil
+ado.pdf>] (tabelas/tab_l1.tex) [35 <./figuras/fig_tendencia_fluxo.pdf>]
+[36 <./figuras/fig_efeito_area.pdf>] (tabelas/tab_dimensionamento.tex)
+Underfull \hbox (badness 10000) in paragraph at lines 1118--1118
+[]|\T1/lmr/m/n/10 Caracterização pa-ra-
+
+Underfull \hbox (badness 10000) in paragraph at lines 1118--1118
+\T1/lmr/m/n/10 mé-trica de mó-du-los
+
+Underfull \hbox (badness 4132) in paragraph at lines 1118--1118
+\T1/lmr/m/n/10 mer-ci-ais sob ca-lor re-si-
+
+Underfull \hbox (badness 2261) in paragraph at lines 1118--1118
+[]|\T1/lmr/m/n/10 Aproveitamento de ca-lor
+
+Underfull \hbox (badness 1038) in paragraph at lines 1118--1118
+\T1/lmr/m/n/10 re-si-dual abaixo de $\OT1/lmr/m/n/10 40$$[]$
+
+Underfull \hbox (badness 2237) in paragraph at lines 1118--1118
+\T1/lmr/m/n/10 em usina ter-me-lé-trica a
+
+Underfull \hbox (badness 1931) in paragraph at lines 1118--1118
+[]|\T1/lmr/m/n/10 Arquitetura AGMD com
+
+Underfull \hbox (badness 10000) in paragraph at lines 1118--1118
+[]|\T1/lmr/m/n/10 Expande a va-zão até
+
+Underfull \hbox (badness 2772) in paragraph at lines 1118--1118
+\OT1/lmr/m/n/10 2000$$L h[]$ \T1/lmr/m/n/10 sem vá-cuo e
+
+Underfull \hbox (badness 10000) in paragraph at lines 1118--1118
+\T1/lmr/m/n/10 de-mons-tra es-ta-bi-li-dade
+
+Underfull \hbox (badness 10000) in paragraph at lines 1118--1118
+[]|\T1/lmr/m/n/10 Comparação di-reta das
+[37 <./figuras/fig_dimensionamento.pdf>] [38] (Main.bbl [39] [40] [41]
+Underfull \hbox (badness 3579) in paragraph at lines 432--437
+[]\T1/lmr/m/n/10.95 SGS do Bra-sil.  Ser-vi-ços de la-bo-ra-tó-rio.  [][]$\T1/l
+mtt/m/n/10.95 https : / / www . sgs . com / pt-[]br / service-[]groups /
+[42]) [43] [44] (tabelas/tab_ensaios.tex) [45] (tabelas/tab_orcamento.tex)
+[46 <./figuras/fig_balanco_energia.pdf>] (tabelas/tab_pareamento.tex) [47 <./fi
+guras/fig_diagnostico_anova.pdf>] [48] (Main.aux) )
+(see the transcript file for additional information)<C:/Users/ramon/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/ramon/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/ramon/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/Users/ramon/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/ramon/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/ramon/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/Users/ramon/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/ramon/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/ramon/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/ramon/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/ramon/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/ramon/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/ramon/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/ramon/AppData/Local/Program
+s/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/ramon/AppData/Local/Programs/
+MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/ramon/AppData/Local/Programs/Mi
+KTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/ramon/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/lm/lmr9.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/lm/lmri10.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/lm/lmri9.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/lm/lmss8.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/lm/lmssbx10.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/lm/lmsy10.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/lm/lmsy5.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/lm/lmsy6.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/lm/lmsy7.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX/fo
+nts/type1/public/lm/lmsy8.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/lm/lmsy9.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX/font
+s/type1/public/lm/lmtt10.pfb><C:/Users/ramon/AppData/Local/Programs/MiKTeX/font
+s/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on Main.pdf (48 pages, 3194534 bytes).
+Transcript written on Main.log.

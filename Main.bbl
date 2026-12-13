@@ -1,4 +1,4 @@
-\begin{thebibliography}{54}
+\begin{thebibliography}{65}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -58,6 +58,7 @@ A.~Panagopoulos, K.-J. Haralambous, and M.~Loizidou.
 \newblock Desalination brine disposal methods and treatment technologies -- a
   review.
 \newblock \emph{Science of the Total Environment}, 693:\penalty0 133545, 2019.
+\newblock \doi{10.1016/j.scitotenv.2019.07.351}.
 
 \bibitem[Thiel et~al.(2015)Thiel, Tow, Banchik, Chung, and
   Lienhard~V]{thiel2015}
@@ -67,10 +68,20 @@ G.~P. Thiel, E.~W. Tow, L.~D. Banchik, H.~W. Chung, and J.~H. Lienhard~V.
 \newblock \emph{Desalination}, 366:\penalty0 94--112, 2015.
 \newblock \doi{10.1016/j.desal.2014.12.038}.
 
+\bibitem[Davenport et~al.(2018)Davenport, Deshmukh, Werber, and
+  Elimelech]{davenport2018}
+D.~M. Davenport, A.~Deshmukh, J.~R. Werber, and M.~Elimelech.
+\newblock High-pressure reverse osmosis for energy-efficient hypersaline brine
+  desalination: Current status, design considerations, and research needs.
+\newblock \emph{Environmental Science \& Technology Letters}, 5\penalty0
+  (8):\penalty0 467--475, 2018.
+\newblock \doi{10.1021/acs.estlett.8b00274}.
+
 \bibitem[El-Dessouky and Ettouney(2002)]{eldessouky2002}
 H.~T. El-Dessouky and H.~M. Ettouney.
 \newblock \emph{Fundamentals of Salt Water Desalination}.
 \newblock Elsevier, Amsterdam, 2002.
+\newblock \doi{10.1016/B978-0-444-50810-2.X5000-3}.
 
 \bibitem[Nguyen et~al.(2013)Nguyen, Pierobon, Elmegaard, Haglind, Breuhaus, and
   Voldsund]{nguyen2013}
@@ -79,6 +90,7 @@ T.-V. Nguyen, L.~Pierobon, B.~Elmegaard, F.~Haglind, P.~Breuhaus, and
 \newblock Exergetic assessment of energy systems on {North Sea} oil and gas
   platforms.
 \newblock \emph{Energy}, 62:\penalty0 23--36, 2013.
+\newblock \doi{10.1016/j.energy.2013.03.011}.
 
 \bibitem[Pierobon et~al.(2013)Pierobon, Nguyen, Larsen, Haglind, and
   Elmegaard]{pierobon2013}
@@ -86,6 +98,7 @@ L.~Pierobon, T.-V. Nguyen, U.~Larsen, F.~Haglind, and B.~Elmegaard.
 \newblock Multi-objective optimization of organic {Rankine} cycles for waste
   heat recovery: Application in an offshore platform.
 \newblock \emph{Energy}, 58:\penalty0 538--549, 2013.
+\newblock \doi{10.1016/j.energy.2013.05.039}.
 
 \bibitem[Lawson and Lloyd(1997)]{lawson1997}
 K.~W. Lawson and D.~R. Lloyd.
@@ -121,6 +134,7 @@ F.~Macedonio, A.~Ali, T.~Poerio, E.~El-Sayed, E.~Drioli, and M.~Abdel-Jawad.
   produced water.
 \newblock \emph{Separation and Purification Technology}, 126:\penalty0 69--81,
   2014.
+\newblock \doi{10.1016/j.seppur.2014.02.004}.
 
 \bibitem[Duong et~al.(2015)Duong, Chivas, Nelemans, Duke, Gray, Cath, and
   Nghiem]{duong2015}
@@ -129,6 +143,7 @@ H.~C. Duong, A.~R. Chivas, B.~Nelemans, M.~Duke, S.~Gray, T.~Y. Cath, and L.~D.
 \newblock Treatment of {RO} brine from {CSG} produced water by spiral-wound air
   gap membrane distillation -- a pilot study.
 \newblock \emph{Desalination}, 366:\penalty0 121--129, 2015.
+\newblock \doi{10.1016/j.desal.2014.10.026}.
 
 \bibitem[Tijing et~al.(2015)Tijing, Woo, Choi, Lee, Kim, and Shon]{tijing2015}
 L.~D. Tijing, Y.~C. Woo, J.-S. Choi, S.~Lee, S.-H. Kim, and H.~K. Shon.
@@ -145,6 +160,13 @@ M.~Rezaei, D.~M. Warsinger, J.~H. Lienhard~V, M.~C. Duke, T.~Matsuura, and
 \newblock \emph{Water Research}, 139:\penalty0 329--352, 2018.
 \newblock \doi{10.1016/j.watres.2018.03.058}.
 
+\bibitem[Yao et~al.(2018)Yao, Woo, Tijing, Choi, and Shon]{yao2018}
+M.~Yao, Y.~C. Woo, L.~D. Tijing, J.-S. Choi, and H.~K. Shon.
+\newblock Effects of volatile organic compounds on water recovery from produced
+  water via vacuum membrane distillation.
+\newblock \emph{Desalination}, 440:\penalty0 146--155, 2018.
+\newblock \doi{10.1016/j.desal.2017.11.012}.
+
 \bibitem[Thomas et~al.(2017)Thomas, Mavukkandy, Loutatidou, and
   Arafat]{thomas2017}
 N.~Thomas, M.~O. Mavukkandy, S.~Loutatidou, and H.~A. Arafat.
@@ -152,6 +174,7 @@ N.~Thomas, M.~O. Mavukkandy, S.~Loutatidou, and H.~A. Arafat.
   past five decades.
 \newblock \emph{Separation and Purification Technology}, 189:\penalty0
   108--127, 2017.
+\newblock \doi{10.1016/j.seppur.2017.07.069}.
 
 \bibitem[Mankins(1995)]{mankins1995}
 J.~C. Mankins.
@@ -185,26 +208,63 @@ J.~A. Andrés-Mañas, A.~Ruiz-Aguirre, F.~G. Acién, and G.~Zaragoza.
 \newblock \emph{Desalination}, 475:\penalty0 114202, 2020.
 \newblock \doi{10.1016/j.desal.2019.114202}.
 
-\bibitem[Requena et~al.(2023)Requena, Andrés-Mañas, and
-  Zaragoza]{requena2023}
+\bibitem[Andrés-Mañas et~al.(2023)Andrés-Mañas, Requena, and
+  Zaragoza]{andresmanas2023}
+J.~A. Andrés-Mañas, I.~Requena, and G.~Zaragoza.
+\newblock Membrane distillation of high salinity feeds: Steady-state modelling
+  and optimization of a pilot-scale module in vacuum-assisted air gap
+  operation.
+\newblock \emph{Desalination}, 553:\penalty0 116449, 2023.
+\newblock \doi{10.1016/j.desal.2023.116449}.
+
+\bibitem[Requena et~al.(2024)Requena, Andrés-Mañas, and
+  Zaragoza]{requena2024}
 I.~Requena, J.~A. Andrés-Mañas, and G.~Zaragoza.
-\newblock Experimental assessment of spiral-wound vacuum-enhanced air-gap
-  membrane distillation modules for high-salinity brine concentration.
-\newblock \emph{Desalination}, 553:\penalty0 116471, 2023.
+\newblock Influence of internal design on the performance of pilot
+  vacuum-assisted air-gap membrane distillation modules for brine concentration
+  with solar energy.
+\newblock \emph{Desalination}, 573:\penalty0 117218, 2024.
+\newblock \doi{10.1016/j.desal.2023.117218}.
 
-\bibitem[Malaguti et~al.(2024)]{malaguti2024}
-M.~Malaguti et~al.
-\newblock Pilot-scale vacuum air-gap membrane distillation for hypersaline
-  brine treatment: energy performance and operational limits.
-\newblock \emph{Desalination}, 2024.
-\newblock Conferir metadados bibliográficos completos antes da submissão.
+\bibitem[Malaguti et~al.(2024)Malaguti, Presson, Tiraferri, Hickenbottom, and
+  Achilli]{malaguti2024}
+M.~Malaguti, L.~K. Presson, A.~Tiraferri, K.~L. Hickenbottom, and A.~Achilli.
+\newblock Productivity, selectivity, and energy consumption of pilot-scale
+  vacuum assisted air-gap membrane distillation for the desalination of
+  high-salinity streams.
+\newblock \emph{Desalination}, 582:\penalty0 117511, 2024.
+\newblock \doi{10.1016/j.desal.2024.117511}.
 
-\bibitem[Bindels et~al.(2026)]{bindels2026}
-M.~Bindels et~al.
-\newblock Validation of pilot-scale air-gap membrane distillation models across
-  wide operating conditions.
-\newblock \emph{Journal of Membrane Science / Desalination}, 2026.
-\newblock Conferir referência exata de 2026 citada no plano do artigo.
+\bibitem[Lisbôa et~al.(2024)Lisbôa, Curcino, Cárdenas~Gómez,
+  Penaranda~Chenche, Cotta, and Naveira-Cotta]{lisboa2024}
+K.~M. Lisbôa, I.~V. Curcino, A.~O. Cárdenas~Gómez, L.~E. Penaranda~Chenche,
+  R.~M. Cotta, and C.~P. Naveira-Cotta.
+\newblock A reduced model for pilot-scale vacuum-enhanced air gap membrane
+  distillation ({V-AGMD}) modules: Experimental validation and paths for
+  process improvement.
+\newblock \emph{Separation and Purification Technology}, 350:\penalty0 127891,
+  2024.
+\newblock \doi{10.1016/j.seppur.2024.127891}.
+
+\bibitem[Curcino et~al.(2026)Curcino, Cotta, Naveira-Cotta, and
+  Lisbôa]{curcino2026}
+I.~V. Curcino, R.~M. Cotta, C.~P. Naveira-Cotta, and K.~M. Lisbôa.
+\newblock Investigation of feedwater channel heat and mass transfer effects on
+  water productivity and energy efficiency in pilot-scale vacuum-assisted air
+  gap membrane distillation ({V-AGMD}).
+\newblock \emph{Desalination}, 620:\penalty0 119574, 2026.
+\newblock \doi{10.1016/j.desal.2025.119574}.
+
+\bibitem[Bindels et~al.(2026)Bindels, Andrés-Mañas, Ding, Hitsov,
+  Mutlu-Salmanlı, Hardikar, Cath, Vanneste, Vidić, Achilli, Pawar, Koyuncu,
+  Hickenbottom, Nelemans, Zaragoza, and Childress]{bindels2026}
+M.~Bindels, J.~A. Andrés-Mañas, W.~Ding, I.~Hitsov, Ö. Mutlu-Salmanlı,
+  M.~Hardikar, T.~Y. Cath, J.~Vanneste, R.~D. Vidić, A.~Achilli, R.~Pawar, İ.
+  Koyuncu, K.~L. Hickenbottom, B.~Nelemans, G.~Zaragoza, and A.~E. Childress.
+\newblock Pilot-scale membrane distillation modeling: Validation, comparison,
+  and consensus.
+\newblock \emph{Desalination}, 620:\penalty0 119674, 2026.
+\newblock \doi{10.1016/j.desal.2025.119674}.
 
 \bibitem[{Aquastill}(2025)]{AquastillManual}
 {Aquastill}.
@@ -332,17 +392,27 @@ M.~Bindels et~al.
 \newblock \url{https://www.obramax.com.br}, 2026.
 \newblock Acesso em: 13 dez. 2026.
 
-\bibitem[{[Titular/inventores a completar]}(2010)]{patWO2010011138}
-{[Titular/inventores a completar]}.
-\newblock {[Título a completar]}.
-\newblock Patente WO 2010/011138 A1, 2010.
-\newblock Completar inventores e título antes da submissão.
+\bibitem[Martínez-Díez and Vázquez-González(1999)]{martinezdiez1999}
+L.~Martínez-Díez and M.~I. Vázquez-González.
+\newblock Temperature and concentration polarization in membrane distillation
+  of aqueous salt solutions.
+\newblock \emph{Journal of Membrane Science}, 156\penalty0 (2):\penalty0
+  265--273, 1999.
+\newblock \doi{10.1016/S0376-7388(98)00349-4}.
 
-\bibitem[{[Titular/inventores a completar]}(2013)]{patWO2013144004}
-{[Titular/inventores a completar]}.
-\newblock {[Título a completar]}.
-\newblock Patente WO 2013/144004 A1, 2013.
-\newblock Completar inventores e título antes da submissão.
+\bibitem[Nelemans and Van~Sonsbeek(2010)]{patWO2010011138}
+B.~J. Nelemans and H.~J. Van~Sonsbeek.
+\newblock Device suitable for treating a fluid, as well as a method suitable
+  for manufacturing such a device.
+\newblock Patente WO 2010/011138 A1, depositante Panvest BV, 2010.
+\newblock Publicada em 28 jan. 2010.
+
+\bibitem[Nelemans and Lahaije(2013)]{patWO2013144004}
+B.~J. Nelemans and J.~F.~E. Lahaije.
+\newblock Device suitable for the treatment of a fluid, as well as a method and
+  machine suitable for the manufacture of such a device.
+\newblock Patente WO 2013/144004 A1, depositante AKA Patenten BV, 2013.
+\newblock Publicada em 3 out. 2013.
 
 \bibitem[{JCGM}(2008)]{GUM2008}
 {JCGM}.
@@ -373,10 +443,43 @@ M.~H. Sharqawy, J.~H. Lienhard~V, and S.~M. Zubair.
   354--380, 2010.
 \newblock \doi{10.5004/dwt.2010.1079}.
 
+\bibitem[Pitzer and Mayorga(1973)]{pitzer1973}
+K.~S. Pitzer and G.~Mayorga.
+\newblock Thermodynamics of electrolytes. {II}. activity and osmotic
+  coefficients for strong electrolytes with one or both ions univalent.
+\newblock \emph{Journal of Physical Chemistry}, 77\penalty0 (19):\penalty0
+  2300--2308, 1973.
+\newblock \doi{10.1021/j100638a009}.
+
+\bibitem[Montgomery(2017)]{montgomery2017}
+D.~C. Montgomery.
+\newblock \emph{Design and Analysis of Experiments}.
+\newblock Wiley, Hoboken, NJ, 9 edition, 2017.
+
+\bibitem[Shapiro and Wilk(1965)]{shapiro1965}
+S.~S. Shapiro and M.~B. Wilk.
+\newblock An analysis of variance test for normality (complete samples).
+\newblock \emph{Biometrika}, 52\penalty0 (3--4):\penalty0 591--611, 1965.
+\newblock \doi{10.1093/biomet/52.3-4.591}.
+
+\bibitem[Efron and Tibshirani(1993)]{efron1993}
+B.~Efron and R.~J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall, New York, 1993.
+\newblock \doi{10.1201/9780429246593}.
+
 \bibitem[Schock and Miquel(1987)]{schock1987}
 G.~Schock and A.~Miquel.
 \newblock Mass transfer and pressure loss in spiral wound modules.
 \newblock \emph{Desalination}, 64:\penalty0 339--352, 1987.
 \newblock \doi{10.1016/0011-9164(87)90107-X}.
+
+\bibitem[Chung et~al.(2016)Chung, Swaminathan, Warsinger, and
+  Lienhard~V]{chung2016}
+H.~W. Chung, J.~Swaminathan, D.~M. Warsinger, and J.~H. Lienhard~V.
+\newblock Multistage vacuum membrane distillation ({MSVMD}) systems for high
+  salinity applications.
+\newblock \emph{Journal of Membrane Science}, 497:\penalty0 128--141, 2016.
+\newblock \doi{10.1016/j.memsci.2015.09.009}.
 
 \end{thebibliography}
