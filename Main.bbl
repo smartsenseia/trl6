@@ -1,0 +1,382 @@
+\begin{thebibliography}{54}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Veil et~al.(2004)Veil, Puder, Elcock, and Redweik]{veil2004}
+J.~A. Veil, M.~G. Puder, D.~Elcock, and R.~J. Redweik.
+\newblock A white paper describing produced water from production of crude oil,
+  natural gas, and coal bed methane.
+\newblock Technical report, Argonne National Laboratory, Argonne, IL, 2004.
+
+\bibitem[Fakhru'l-Razi et~al.(2009)Fakhru'l-Razi, Pendashteh, Abdullah, Biak,
+  Madaeni, and Abidin]{fakhrulrazi2009}
+A.~Fakhru'l-Razi, A.~Pendashteh, L.~C. Abdullah, D.~R.~A. Biak, S.~S. Madaeni,
+  and Z.~Z. Abidin.
+\newblock Review of technologies for oil and gas produced water treatment.
+\newblock \emph{Journal of Hazardous Materials}, 170\penalty0 (2--3):\penalty0
+  530--551, 2009.
+\newblock \doi{10.1016/j.jhazmat.2009.05.044}.
+
+\bibitem[Igunnu and Chen(2014)]{igunnu2014}
+E.~T. Igunnu and G.~Z. Chen.
+\newblock Produced water treatment technologies.
+\newblock \emph{International Journal of Low-Carbon Technologies}, 9\penalty0
+  (3):\penalty0 157--177, 2014.
+\newblock \doi{10.1093/ijlct/cts049}.
+
+\bibitem[Shaffer et~al.(2013)Shaffer, Arias~Chavez, Ben-Sasson,
+  Romero-Vargas~Castrillón, Yip, and Elimelech]{shaffer2013}
+D.~L. Shaffer, L.~H. Arias~Chavez, M.~Ben-Sasson, S.~Romero-Vargas~Castrillón,
+  N.~Y. Yip, and M.~Elimelech.
+\newblock Desalination and reuse of high-salinity shale gas produced water:
+  drivers, technologies, and future directions.
+\newblock \emph{Environmental Science \& Technology}, 47\penalty0
+  (17):\penalty0 9569--9583, 2013.
+\newblock \doi{10.1021/es401966e}.
+
+\bibitem[{Conselho Nacional do Meio Ambiente (CONAMA)}(2007)]{conama2007}
+{Conselho Nacional do Meio Ambiente (CONAMA)}.
+\newblock Resolução n{\textordmasculine} 393, de 8 de agosto de 2007: dispõe
+  sobre o descarte contínuo de água de processo ou de produção em
+  plataformas marítimas de petróleo e gás natural.
+\newblock Diário Oficial da União, Brasília, 2007.
+
+\bibitem[Tong and Elimelech(2016)]{tong2016}
+T.~Tong and M.~Elimelech.
+\newblock The global rise of zero liquid discharge for wastewater management:
+  drivers, technologies, and future directions.
+\newblock \emph{Environmental Science \& Technology}, 50\penalty0
+  (13):\penalty0 6846--6855, 2016.
+\newblock \doi{10.1021/acs.est.6b01000}.
+
+\bibitem[Panagopoulos et~al.(2019)Panagopoulos, Haralambous, and
+  Loizidou]{panagopoulos2019}
+A.~Panagopoulos, K.-J. Haralambous, and M.~Loizidou.
+\newblock Desalination brine disposal methods and treatment technologies -- a
+  review.
+\newblock \emph{Science of the Total Environment}, 693:\penalty0 133545, 2019.
+
+\bibitem[Thiel et~al.(2015)Thiel, Tow, Banchik, Chung, and
+  Lienhard~V]{thiel2015}
+G.~P. Thiel, E.~W. Tow, L.~D. Banchik, H.~W. Chung, and J.~H. Lienhard~V.
+\newblock Energy consumption in desalinating produced water from shale oil and
+  gas extraction.
+\newblock \emph{Desalination}, 366:\penalty0 94--112, 2015.
+\newblock \doi{10.1016/j.desal.2014.12.038}.
+
+\bibitem[El-Dessouky and Ettouney(2002)]{eldessouky2002}
+H.~T. El-Dessouky and H.~M. Ettouney.
+\newblock \emph{Fundamentals of Salt Water Desalination}.
+\newblock Elsevier, Amsterdam, 2002.
+
+\bibitem[Nguyen et~al.(2013)Nguyen, Pierobon, Elmegaard, Haglind, Breuhaus, and
+  Voldsund]{nguyen2013}
+T.-V. Nguyen, L.~Pierobon, B.~Elmegaard, F.~Haglind, P.~Breuhaus, and
+  M.~Voldsund.
+\newblock Exergetic assessment of energy systems on {North Sea} oil and gas
+  platforms.
+\newblock \emph{Energy}, 62:\penalty0 23--36, 2013.
+
+\bibitem[Pierobon et~al.(2013)Pierobon, Nguyen, Larsen, Haglind, and
+  Elmegaard]{pierobon2013}
+L.~Pierobon, T.-V. Nguyen, U.~Larsen, F.~Haglind, and B.~Elmegaard.
+\newblock Multi-objective optimization of organic {Rankine} cycles for waste
+  heat recovery: Application in an offshore platform.
+\newblock \emph{Energy}, 58:\penalty0 538--549, 2013.
+
+\bibitem[Lawson and Lloyd(1997)]{lawson1997}
+K.~W. Lawson and D.~R. Lloyd.
+\newblock Membrane distillation.
+\newblock \emph{Journal of Membrane Science}, 124\penalty0 (1):\penalty0 1--25,
+  1997.
+\newblock \doi{10.1016/S0376-7388(96)00236-0}.
+
+\bibitem[Alkhudhiri et~al.(2012)Alkhudhiri, Darwish, and Hilal]{alkhudhiri2012}
+A.~Alkhudhiri, N.~Darwish, and N.~Hilal.
+\newblock Membrane distillation: A comprehensive review.
+\newblock \emph{Desalination}, 287:\penalty0 2--18, 2012.
+\newblock \doi{10.1016/j.desal.2011.08.027}.
+
+\bibitem[Drioli et~al.(2015)Drioli, Ali, and Macedonio]{drioli2015}
+E.~Drioli, A.~Ali, and F.~Macedonio.
+\newblock Membrane distillation: Recent developments and perspectives.
+\newblock \emph{Desalination}, 356:\penalty0 56--84, 2015.
+\newblock \doi{10.1016/j.desal.2014.10.028}.
+
+\bibitem[Winter et~al.(2011)Winter, Koschikowski, and Wieghaus]{winter2011}
+D.~Winter, J.~Koschikowski, and M.~Wieghaus.
+\newblock Desalination using membrane distillation: Experimental studies on
+  full scale spiral wound modules.
+\newblock \emph{Journal of Membrane Science}, 375\penalty0 (1--2):\penalty0
+  104--112, 2011.
+\newblock \doi{10.1016/j.memsci.2011.03.030}.
+
+\bibitem[Macedonio et~al.(2014)Macedonio, Ali, Poerio, El-Sayed, Drioli, and
+  Abdel-Jawad]{macedonio2014}
+F.~Macedonio, A.~Ali, T.~Poerio, E.~El-Sayed, E.~Drioli, and M.~Abdel-Jawad.
+\newblock Direct contact membrane distillation for treatment of oilfield
+  produced water.
+\newblock \emph{Separation and Purification Technology}, 126:\penalty0 69--81,
+  2014.
+
+\bibitem[Duong et~al.(2015)Duong, Chivas, Nelemans, Duke, Gray, Cath, and
+  Nghiem]{duong2015}
+H.~C. Duong, A.~R. Chivas, B.~Nelemans, M.~Duke, S.~Gray, T.~Y. Cath, and L.~D.
+  Nghiem.
+\newblock Treatment of {RO} brine from {CSG} produced water by spiral-wound air
+  gap membrane distillation -- a pilot study.
+\newblock \emph{Desalination}, 366:\penalty0 121--129, 2015.
+
+\bibitem[Tijing et~al.(2015)Tijing, Woo, Choi, Lee, Kim, and Shon]{tijing2015}
+L.~D. Tijing, Y.~C. Woo, J.-S. Choi, S.~Lee, S.-H. Kim, and H.~K. Shon.
+\newblock Fouling and its control in membrane distillation -- a review.
+\newblock \emph{Journal of Membrane Science}, 475:\penalty0 215--244, 2015.
+\newblock \doi{10.1016/j.memsci.2014.09.042}.
+
+\bibitem[Rezaei et~al.(2018)Rezaei, Warsinger, Lienhard~V, Duke, Matsuura, and
+  Samhaber]{rezaei2018}
+M.~Rezaei, D.~M. Warsinger, J.~H. Lienhard~V, M.~C. Duke, T.~Matsuura, and
+  W.~M. Samhaber.
+\newblock Wetting phenomena in membrane distillation: Mechanisms, reversal, and
+  prevention.
+\newblock \emph{Water Research}, 139:\penalty0 329--352, 2018.
+\newblock \doi{10.1016/j.watres.2018.03.058}.
+
+\bibitem[Thomas et~al.(2017)Thomas, Mavukkandy, Loutatidou, and
+  Arafat]{thomas2017}
+N.~Thomas, M.~O. Mavukkandy, S.~Loutatidou, and H.~A. Arafat.
+\newblock Membrane distillation research \& implementation: Lessons from the
+  past five decades.
+\newblock \emph{Separation and Purification Technology}, 189:\penalty0
+  108--127, 2017.
+
+\bibitem[Mankins(1995)]{mankins1995}
+J.~C. Mankins.
+\newblock Technology readiness levels: A white paper.
+\newblock Technical report, NASA, Office of Space Access and Technology,
+  Advanced Concepts Office, Washington, DC, 1995.
+
+\bibitem[Schwantes et~al.(2013)Schwantes, Cipollina, Gross, Koschikowski,
+  Pfeifle, Rolletschek, and Subiela]{schwantes2013}
+R.~Schwantes, A.~Cipollina, F.~Gross, J.~Koschikowski, D.~Pfeifle,
+  M.~Rolletschek, and V.~Subiela.
+\newblock Membrane distillation: Solar and waste heat driven demonstration
+  plants for desalination.
+\newblock \emph{Desalination}, 323:\penalty0 93--106, 2013.
+\newblock \doi{10.1016/j.desal.2013.04.011}.
+
+\bibitem[Dow et~al.(2016)Dow, Gray, Li, Zhang, Ostarcevic, Liubinas, Atherton,
+  Roeszler, Gibbs, and Duke]{dow2016}
+N.~Dow, S.~Gray, J.~Li, J.~Zhang, E.~Ostarcevic, A.~Liubinas, P.~Atherton,
+  G.~Roeszler, A.~Gibbs, and M.~Duke.
+\newblock Pilot trial of membrane distillation driven by low grade waste heat:
+  Membrane fouling and energy assessment.
+\newblock \emph{Desalination}, 391:\penalty0 30--42, 2016.
+\newblock \doi{10.1016/j.desal.2016.01.023}.
+
+\bibitem[Andrés-Mañas et~al.(2020)Andrés-Mañas, Ruiz-Aguirre, Acién, and
+  Zaragoza]{andresmanas2020}
+J.~A. Andrés-Mañas, A.~Ruiz-Aguirre, F.~G. Acién, and G.~Zaragoza.
+\newblock Performance increase of membrane distillation pilot scale modules
+  operating in vacuum-enhanced air-gap configuration.
+\newblock \emph{Desalination}, 475:\penalty0 114202, 2020.
+\newblock \doi{10.1016/j.desal.2019.114202}.
+
+\bibitem[Requena et~al.(2023)Requena, Andrés-Mañas, and
+  Zaragoza]{requena2023}
+I.~Requena, J.~A. Andrés-Mañas, and G.~Zaragoza.
+\newblock Experimental assessment of spiral-wound vacuum-enhanced air-gap
+  membrane distillation modules for high-salinity brine concentration.
+\newblock \emph{Desalination}, 553:\penalty0 116471, 2023.
+
+\bibitem[Malaguti et~al.(2024)]{malaguti2024}
+M.~Malaguti et~al.
+\newblock Pilot-scale vacuum air-gap membrane distillation for hypersaline
+  brine treatment: energy performance and operational limits.
+\newblock \emph{Desalination}, 2024.
+\newblock Conferir metadados bibliográficos completos antes da submissão.
+
+\bibitem[Bindels et~al.(2026)]{bindels2026}
+M.~Bindels et~al.
+\newblock Validation of pilot-scale air-gap membrane distillation models across
+  wide operating conditions.
+\newblock \emph{Journal of Membrane Science / Desalination}, 2026.
+\newblock Conferir referência exata de 2026 citada no plano do artigo.
+
+\bibitem[{Aquastill}(2025)]{AquastillManual}
+{Aquastill}.
+\newblock \emph{{AQ25BR01} Membrane Distillation Pilot ({TRL}~6): Operation
+  Manual and Factory Acceptance Test Documentation ({P\&ID}, Module and
+  Instrument Datasheets)}.
+\newblock Aquastill, 2025.
+\newblock Documentação técnica fornecida à UFRJ; FAT realizado em 3--4 de
+  julho de 2025.
+
+\bibitem[{Bladon Micro Turbine}(2022{\natexlab{a}})]{bladon_ds}
+{Bladon Micro Turbine}.
+\newblock \emph{{MTG12}: 12 kVA Multifuel Micro Turbine Power -- Datasheet}.
+\newblock Bladon Micro Turbine, Coventry, Reino Unido, 2022{\natexlab{a}}.
+\newblock REF085 Rev.1.
+
+\bibitem[{Bladon Micro Turbine}(2022{\natexlab{b}})]{bladon_guia}
+{Bladon Micro Turbine}.
+\newblock \emph{Guía de inicio rápido -- Modelo {MTG12TL} (modelos
+  {MTG000001} en adelante)}.
+\newblock Bladon Micro Turbine, 2022{\natexlab{b}}.
+\newblock Número de pieza 1014498-A, outubro de 2022; tabela de redução de
+  potência com temperatura e altitude.
+
+\bibitem[{ACTE}(2016)]{acte_gap}
+{ACTE}.
+\newblock \emph{{GAP} 30-3-2 Recuperator/Economizer: Technical Datasheet}.
+\newblock ACTE s.a., Ans, Bélgica, 2016.
+
+\bibitem[{Bladon Micro Turbine}(2026)]{web_bladon}
+{Bladon Micro Turbine}.
+\newblock {MTG12} micro turbine genset.
+\newblock \url{https://bladonjets.com/products/mtg12}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{ACTE}(2026)]{web_acte}
+{ACTE}.
+\newblock Heat recuperators for exhaust gas, micro-turbines and gas turbines.
+\newblock
+  \url{https://www.directindustry.com/prod/acte/product-158841-1644806.html},
+  2026.
+\newblock Catálogo do fabricante. Acesso em: 13 dez. 2026.
+
+\bibitem[{Grundfos}(2026)]{web_grundfos}
+{Grundfos}.
+\newblock Bombas e soluções de bombeamento.
+\newblock \url{https://www.grundfos.com/br}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{Dancor}(2026)]{web_dancor}
+{Dancor}.
+\newblock Bombas centrífugas e autoaspirantes.
+\newblock \url{https://www.dancor.com.br}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{WEG}(2026)]{web_weg}
+{WEG}.
+\newblock Inversores de frequência.
+\newblock \url{https://www.weg.net}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{Tranter}(2026)]{web_tranter}
+{Tranter}.
+\newblock Plate heat exchangers.
+\newblock \url{https://www.tranter.com}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{Alfa Laval}(2026)]{web_alfalaval}
+{Alfa Laval}.
+\newblock Trocadores de calor a placas.
+\newblock \url{https://www.alfalaval.com/pt/}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{Fibrav Fibra de Vidro}(2026)]{web_fibrav}
+{Fibrav Fibra de Vidro}.
+\newblock Reservatórios em fibra de vidro.
+\newblock \url{https://www.fibrav.com.br}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{Komeco}(2026)]{web_komeco}
+{Komeco}.
+\newblock Vasos de expansão e pressurizadores.
+\newblock \url{https://www.komeco.com.br}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{Siemens}(2026)]{web_siemens}
+{Siemens}.
+\newblock Controladores lógicos programáveis {SIMATIC}.
+\newblock \url{https://www.siemens.com/br}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{Omega Engineering}(2026)]{web_omega}
+{Omega Engineering}.
+\newblock Sensores de temperatura {RTD} {Pt100}.
+\newblock \url{https://www.omega.com}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{Emerson}(2026)]{web_emerson}
+{Emerson}.
+\newblock Instrumentação de medição de temperatura e pressão.
+\newblock \url{https://www.emerson.com/pt-br}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{WIKA}(2026)]{web_wika}
+{WIKA}.
+\newblock Instrumentação de pressão, temperatura e vazão.
+\newblock \url{https://www.wika.com}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{KROHNE}(2026)]{web_krohne}
+{KROHNE}.
+\newblock Medidores de vazão.
+\newblock \url{https://www.krohne.com}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{Stemac}(2026)]{web_stemac}
+{Stemac}.
+\newblock Grupos geradores e tanques de combustível.
+\newblock \url{https://www.stemac.com.br}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{Obramax}(2026)]{web_obramax}
+{Obramax}.
+\newblock Tubos e conexões de {PVC}.
+\newblock \url{https://www.obramax.com.br}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{[Titular/inventores a completar]}(2010)]{patWO2010011138}
+{[Titular/inventores a completar]}.
+\newblock {[Título a completar]}.
+\newblock Patente WO 2010/011138 A1, 2010.
+\newblock Completar inventores e título antes da submissão.
+
+\bibitem[{[Titular/inventores a completar]}(2013)]{patWO2013144004}
+{[Titular/inventores a completar]}.
+\newblock {[Título a completar]}.
+\newblock Patente WO 2013/144004 A1, 2013.
+\newblock Completar inventores e título antes da submissão.
+
+\bibitem[{JCGM}(2008)]{GUM2008}
+{JCGM}.
+\newblock Evaluation of measurement data -- guide to the expression of
+  uncertainty in measurement.
+\newblock Technical Report JCGM 100:2008, Joint Committee for Guides in
+  Metrology, 2008.
+
+\bibitem[{[Autores a completar]}(2026)]{jwpe2026}
+{[Autores a completar]}.
+\newblock {[Título a completar]}.
+\newblock \emph{Journal of Water Process Engineering}, 94:\penalty0 111317,
+  2026.
+\newblock Completar autores, título e DOI antes da submissão.
+
+\bibitem[{SGS do Brasil}(2026)]{web_sgs}
+{SGS do Brasil}.
+\newblock Serviços de laboratório.
+\newblock
+  \url{https://www.sgs.com/pt-br/service-groups/servicos-de-laboratorio}, 2026.
+\newblock Acesso em: 13 dez. 2026.
+
+\bibitem[Sharqawy et~al.(2010)Sharqawy, Lienhard~V, and Zubair]{sharqawy2010}
+M.~H. Sharqawy, J.~H. Lienhard~V, and S.~M. Zubair.
+\newblock Thermophysical properties of seawater: a review of existing
+  correlations and data.
+\newblock \emph{Desalination and Water Treatment}, 16\penalty0 (1--3):\penalty0
+  354--380, 2010.
+\newblock \doi{10.5004/dwt.2010.1079}.
+
+\bibitem[Schock and Miquel(1987)]{schock1987}
+G.~Schock and A.~Miquel.
+\newblock Mass transfer and pressure loss in spiral wound modules.
+\newblock \emph{Desalination}, 64:\penalty0 339--352, 1987.
+\newblock \doi{10.1016/0011-9164(87)90107-X}.
+
+\end{thebibliography}

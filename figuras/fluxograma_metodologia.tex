@@ -1,0 +1,113 @@
+% Fluxograma da metodologia - compilar com: pdflatex fluxograma_metodologia.tex
+\documentclass[border=4pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, fit, backgrounds, calc}
+
+\definecolor{cAzul}{HTML}{1F4E79}
+\definecolor{cAzulC}{HTML}{DCE6F2}
+\definecolor{cVerde}{HTML}{2E6B4F}
+\definecolor{cVerdeC}{HTML}{DDEEE5}
+\definecolor{cLaranja}{HTML}{9C4A12}
+\definecolor{cLaranjaC}{HTML}{F8E6D8}
+\definecolor{cCinza}{HTML}{4D4D4D}
+\definecolor{cCinzaC}{HTML}{EFEFEF}
+
+\begin{document}
+\sffamily
+\begin{tikzpicture}[
+  node distance = 5mm and 5mm,
+  caixa/.style = {draw=cAzul, fill=cAzulC, rounded corners=2pt, line width=0.7pt,
+                  align=center, font=\footnotesize, inner sep=4pt, minimum height=13mm},
+  larga/.style  = {caixa, text width=150mm},
+  meia/.style   = {caixa, text width=72mm, minimum height=21mm},
+  pw/.style     = {draw=cLaranja, fill=cLaranjaC},
+  proc/.style   = {draw=cVerde, fill=cVerdeC},
+  saida/.style  = {caixa, draw=cCinza, fill=cCinzaC, text width=26mm, minimum height=17mm},
+  seta/.style   = {-{Stealth[length=2.6mm]}, line width=0.8pt, cCinza},
+  etapa/.style  = {font=\scriptsize\bfseries, text=cCinza, rotate=90, anchor=south},
+]
+
+% ---------------- 1. Fonte de calor e planta ----------------
+\node[larga] (planta) {\textbf{Planta piloto AGMD em TRL~6, sem vácuo na lacuna}\\[1pt]
+  Calor residual de turbina $\rightarrow$ trocador de calor $\rightarrow$ entrada do evaporador a 80\,°C (TIC-1.4)\\
+  Módulos espirais PLICA13 (12,96\,m$^2$; 1500\,L/h) e PLICA26 (25,92\,m$^2$; 2000\,L/h)};
+
+% ---------------- 2. Campanhas ----------------
+\node[meia, below=7mm of planta.south west, anchor=north west] (sint)
+  {\textbf{Campanha com salmoura sintética}\\[1pt]
+   PLICA13 e PLICA26\\
+   5 salinidades (35, 85, 135, 185 e 235\,g/L)\\
+   3 réplicas por condição $\Rightarrow$ 30 ensaios};
+\node[meia, pw, below=7mm of planta.south east, anchor=north east] (pwc)
+  {\textbf{Campanha com água de produção real}\\[1pt]
+   PLICA26 a 2000\,L/h e 80\,°C\\
+   Alimentação do ponto de descarte/reinjeção ($\approx$42\,mS/cm)\\
+   3 rodadas + controle com salmoura de mesmo TDS};
+
+% ---------------- 3. Aquisição ----------------
+\node[meia, below=7mm of sint] (scada)
+  {\textbf{Aquisição contínua (supervisório, ambas as campanhas)}\\[1pt]
+   60 sinais a cada 10\,s: temperaturas, pressões,\\
+   vazão, condutividades e volume do tanque de destilado};
+\node[meia, pw, anchor=center] (quim) at (pwc.center |- scada.center)
+  {\textbf{Amostragem e análises químicas}\\[1pt]
+   Alimentação, concentrado e permeado: TDS, íons,\\
+   TOG, COT, BTEX, fenóis, amônia, pH e alcalinidade};
+
+% ---------------- 4. Tratamento ----------------
+\node[larga, proc, below=7mm of $(scada.south)!0.5!(quim.south)$] (regime)
+  {\textbf{Filtro de regime estacionário}\\[1pt]
+   Vazão dentro de $\pm$5\,\% do nominal; TIC-1.4 $\geq$ 75\,°C; produção contínua de permeado};
+
+\node[larga, proc, below=of regime] (indic)
+  {\textbf{Indicadores de desempenho}\\[1pt]
+   Fluxo $J$, GOR, STEC, rejeição de sais, condutividade do destilado, força motriz efetiva $\Delta T_{\mathrm{ef}}$,\\
+   perda de carga e inclinações temporais de fluxo e de condutividade do destilado};
+
+\node[larga, proc, below=of indic] (estat)
+  {\textbf{Incerteza e estatística}\\[1pt]
+   Incerteza expandida (GUM, tipos A e B) $\cdot$ ANOVA de dois fatores (módulo $\times$ salinidade)\\ ANCOVA $\cdot$ modelo misto com a ordem cronológica das réplicas};
+
+% ---------------- 5. Saídas ----------------
+\coordinate (base) at ($(estat.south)+(0,-8mm)$);
+\node[saida, anchor=north] (sC) at (base) {\textbf{C}\\Água de produção\\vs. sintética};
+\node[saida, left=3mm of sC]  (sB) {\textbf{B}\\Scale-up\\13 $\rightarrow$ 26\,m$^2$};
+\node[saida, left=3mm of sB]  (sA) {\textbf{A}\\Desempenho vs.\\salinidade};
+\node[saida, right=3mm of sC] (sD) {\textbf{D}\\Estabilidade,\\molhamento e\\incrustação};
+\node[saida, right=3mm of sD] (sE) {\textbf{E}\\Integração com a\\turbina e projeto\\offshore};
+
+% ---------------- Setas ----------------
+\draw[seta] (planta.south -| sint.north) -- (sint.north);
+\draw[seta] (planta.south -| pwc.north)  -- (pwc.north);
+\draw[seta] (sint) -- (scada);
+\draw[seta] (pwc)  -- (quim);
+\draw[seta] (scada.south) -- (scada.south |- regime.north);
+\draw[seta] (quim.south)  -- (quim.south  |- regime.north);
+\draw[seta] (regime) -- (indic);
+\draw[seta] (indic) -- (estat);
+\foreach \s in {sA,sB,sC,sD,sE}{
+  \draw[seta] (estat.south -| \s.north) -- (\s.north);
+}
+
+% ---------------- Rótulos das etapas ----------------
+\coordinate (xl) at ($(planta.west)+(-3mm,0)$);
+\node[etapa] at (xl |- planta.center) {Infraestrutura};
+\node[etapa] at ($(xl |- sint.center)!0.5!(xl |- scada.center)$) {Ensaios e dados};
+\node[etapa] at (xl |- indic.center) {Processamento};
+\node[etapa] at (xl |- sC.center) {Resultados};
+
+% ---------------- Legenda ----------------
+\node[draw=cAzul, fill=cAzulC, minimum width=4mm, minimum height=3mm, below=5mm of sA.south west, anchor=north west] (l1) {};
+\node[font=\scriptsize, right=1mm of l1] (t1) {Salmoura sintética / planta};
+\node[draw=cLaranja, fill=cLaranjaC, minimum width=4mm, minimum height=3mm, right=4mm of t1] (l2) {};
+\node[font=\scriptsize, right=1mm of l2] (t2) {Água de produção real};
+\node[draw=cVerde, fill=cVerdeC, minimum width=4mm, minimum height=3mm, right=4mm of t2] (l3) {};
+\node[font=\scriptsize, right=1mm of l3] (t3) {Tratamento dos dados};
+\node[draw=cCinza, fill=cCinzaC, minimum width=4mm, minimum height=3mm, right=4mm of t3] (l4) {};
+\node[font=\scriptsize, right=1mm of l4] {Blocos de resultados};
+
+\end{tikzpicture}
+\end{document}
