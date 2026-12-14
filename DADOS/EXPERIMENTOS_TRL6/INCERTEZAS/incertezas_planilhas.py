@@ -1,9 +1,10 @@
 """Incertezas tipo B (propagadas pelos sensores, mesmo modelo dos arquivos .EES) e incertezas totais
-expandidas para todos os ensaios das planilhas RESULTS_PLICA13 e RESULTS_PLICA26.
+expandidas para todos os ensaios das planilhas RESULTS_PLICA13, RESULTS_PLICA26 e RESULTS_PLICA26_PW (água de produção).
 
 Uso (na pasta INCERTEZAS):
     python incertezas_planilhas.py                    # as duas planilhas; grava, recalcula no Excel e confere
     python incertezas_planilhas.py --apenas PLICA13   # só uma
+    python incertezas_planilhas.py --apenas PW        # só a planilha de água de produção (formato do PLICA13)
     python incertezas_planilhas.py --so-relatorio     # só calcula em Python e grava o CSV (não mexe nas planilhas)
 
 O que é gravado em cada planilha
@@ -11,8 +12,9 @@ O que é gravado em cada planilha
 Aba INCERTEZAS_B (tudo em fórmulas do Excel, recalcula sozinha se os dados mudarem):
   * entradas de cada ensaio lidas dos registros da própria aba: médias de FIC-1.1, QIC-1.1, QI-4.1, FP médio,
     VT (volume total), TT (tempo total), Cp/ρ/h_fg corrigidos pela salinidade;
-  * temperaturas TI-1.3 (TI13) e TIC-1.4 (TIC14): tipo A = desvio padrão dos registros, tipo B = sensor (0,1 °C),
-    u = √(A² + B²);
+  * temperaturas TI-1.3 (TI13) e TIC-1.4 (TIC14): dispersão = desvio padrão dos registros, sensor = Pt100 classe B
+    de catálogo (0,30 + 0,005·|T| K), u = √(s² + u_Pt100²);
+  * vazão, condutividades: exatidão de catálogo tomada como incerteza-padrão (distribuição normal);
   * propagação analítica (1ª ordem, igual ao EES) para FP, GOR, IJR, Q_ENTRADA, HEAT_RECOVERY (STEC) e,
     no PLICA13, GOR (CLP), GOR por balanço e STEC pelo fluxo;
   * bloco de parâmetros (incertezas fixas do EES) editável abaixo da tabela.
@@ -47,7 +49,9 @@ AQUI = Path(__file__).resolve().parent
 PADRAO = {
     "PLICA13": AQUI.parent / "PLICA13" / "RESULTS" / "RESULTS_PLICA13.xlsx",
     "PLICA26": AQUI.parent / "PLICA26" / "RESULTS" / "RESULTS_PLICA26.xlsx",
+    "PW": AQUI.parent / "PW REAL" / "RESULTS" / "RESULTS_PLICA26_PW.xlsx",
 }
+FORMATO_13 = ("PLICA13", "PW")  # planilhas com regime estável na coluna BE e indicadores em BI:BK
 ABA = "INCERTEZAS_B"
 HOJE = date.today().strftime("%d/%m/%Y")
 LARANJA = PatternFill("solid", fgColor="FFFCE4D6")
@@ -62,10 +66,10 @@ COLUNAS = [  # (chave, título, formato)
     ("n", "Registros usados", "0"), ("area", "Área do módulo [m²]", "0.00"), ("L", "L = H = √área [m]", "0.000000"),
     ("FP_medio", "FP médio da planilha [L/m²·h]", "0.0000"), ("T", "T (cálculo inverso) = V/(FP·área) [h]", "0.0000000"),
     ("FIC11", "FIC11 média [L/h]", "0.00"),
-    ("TI13", "TI13 média [°C]", "0.000"), ("sd_TI13", "TI13 tipo A: desvio dos registros [°C]", "0.0000"),
-    ("u_TI13", "TI13 u total = √(A²+B²) [°C]", "0.0000"),
-    ("TIC14", "TIC14 média [°C]", "0.000"), ("sd_TIC14", "TIC14 tipo A: desvio dos registros [°C]", "0.0000"),
-    ("u_TIC14", "TIC14 u total = √(A²+B²) [°C]", "0.0000"),
+    ("TI13", "TI13 média [°C]", "0.000"), ("sd_TI13", "TI13: desvio dos registros s [°C]", "0.0000"),
+    ("u_TI13", "TI13 u = √(s² + u_Pt100²) [°C]", "0.0000"),
+    ("TIC14", "TIC14 média [°C]", "0.000"), ("sd_TIC14", "TIC14: desvio dos registros s [°C]", "0.0000"),
+    ("u_TIC14", "TIC14 u = √(s² + u_Pt100²) [°C]", "0.0000"),
     ("dT", "ΔT = TIC14 − TI13 [°C]", "0.000"), ("u_dT", "u(ΔT) = √(u_TIC14²+u_TI13²) [°C]", "0.0000"),
     ("CP", "CP corrigido [kJ/kg·K]", "0.0000"), ("RHO", "RHO corrigida [kg/m³]", "0.000"),
     ("HLV", "HLV corrigido [kJ/kg]", "0"), ("QIC11", "QIC11 média [µS/cm]", "0.0"), ("QI41", "QI41 média [µS/cm]", "0.000"),
@@ -84,15 +88,17 @@ COL = {k: L(i + 1) for i, (k, _, _) in enumerate(COLUNAS)}
 EXTRAS_PLICA13 = {"GOR_CLP", "u_GOR_CLP", "GOR_BALANCO", "u_GOR_BALANCO", "STEC_FLUXO", "u_STEC_FLUXO"}
 
 PARAMETROS = [  # (chave, rótulo, valor, unidade)
-    ("uB_temp", "Incerteza tipo B do sensor de temperatura", ees.U_B_SENSOR_TEMPERATURA, "°C"),
+    ("pt_a0", "Pt100 classe B (catálogo): parcela fixa a0 de u = a0 + a1·|T|", ees.PT100_A0, "°C"),
+    ("pt_a1", "Pt100 classe B (catálogo): coeficiente a1 de u = a0 + a1·|T|", ees.PT100_A1, "—"),
     ("aresta", "Aresta do volume de referência (A = B = C)", ees.ARESTA_REFERENCIA, "m"),
     ("u_aresta", "Incerteza de A, B, C", ees.INCERTEZAS_FIXAS["A"][1], "m"),
     ("u_LH", "Incerteza de L e H", ees.INCERTEZAS_FIXAS["L"][1], "m"),
     ("u_T", "Incerteza de T", ees.INCERTEZAS_FIXAS["T"][1], "h"),
     ("u_TT", "Incerteza de TT (tempo total)", ees.INCERTEZAS_FIXAS["TT"][1], "h"),
-    ("ur_FIC", "Incerteza relativa de FIC11 (vazão)", ees.INCERTEZAS_FIXAS["FIC11"][1], "—"),
-    ("ur_QIC", "Incerteza relativa de QIC11", ees.INCERTEZAS_FIXAS["QIC11"][1], "—"),
-    ("ur_QI", "Incerteza relativa de QI41", ees.INCERTEZAS_FIXAS["QI41"][1], "—"),
+    ("ur_FIC", "Incerteza relativa de FIC11 (vazão; catálogo Bürkert 8041)", ees.INCERTEZAS_FIXAS["FIC11"][1], "—"),
+    ("ur_QIC", "Incerteza relativa de QIC11 (catálogo Bürkert 8228)", ees.INCERTEZAS_FIXAS["QIC11"][1][0], "—"),
+    ("u0_QIC", "Parcela absoluta de QIC11 (catálogo)", ees.INCERTEZAS_FIXAS["QIC11"][1][1], "µS/cm"),
+    ("ur_QI", "Incerteza relativa de QI41 (catálogo Bürkert 8222)", ees.INCERTEZAS_FIXAS["QI41"][1], "—"),
     ("ur_VT", "Incerteza relativa de VT (volume total)", ees.INCERTEZAS_FIXAS["VT"][1], "—"),
     ("u_CP", "Incerteza de CP", ees.INCERTEZAS_FIXAS["CP"][1], "kJ/kg·K"),
     ("u_HLV", "Incerteza de HLV", ees.INCERTEZAS_FIXAS["HLV"][1], "kJ/kg"),
@@ -122,7 +128,7 @@ def parametros_plica13(wb):
 
 
 def ensaios(wb, plica):
-    par = parametros_plica13(wb) if plica == "PLICA13" else None
+    par = parametros_plica13(wb) if plica in FORMATO_13 else None
     out = []
     for ws in wb.worksheets:
         if ws.cell(1, 1).value not in ("TIME", "TIME [s]"):
@@ -133,8 +139,11 @@ def ensaios(wb, plica):
                                   ("AP", "Module type"), ("AN", "GOR")]}
         ultima = max(r for r in range(2, ws.max_row + 1) if isinstance(ws.cell(r, c["B"]).value, (int, float)))
         B, J, K, Q, S, AM, AK, AP, AN = (coluna(ws, c[k], ultima) for k in ("B", "J", "K", "Q", "S", "AM", "AK", "AP", "AN"))
-        conc = float("".join(ch for ch in ws.title.split("gl")[0] if ch.isdigit()))
-        if plica == "PLICA13":
+        if plica == "PW":  # salinidade de referência das propriedades, célula BJ2 da aba
+            conc = float(ws["BJ2"].value)
+        else:
+            conc = float("".join(ch for ch in ws.title.split("gl")[0] if ch.isdigit()))
+        if plica in FORMATO_13:
             est = [par["vaz_min"] <= b <= par["vaz_max"] and k >= par["tic_min"] and am > par["fluxo_min"]
                    and k > j and q > 0 for b, j, k, q, am in zip(B, J, K, Q, AM)]
             idx = [i for i, e in enumerate(est) if e]
@@ -154,8 +163,8 @@ def ensaios(wb, plica):
                  FP_medio=st.mean(sel(AM)), FIC11=st.mean(sel(B)), TI13=st.mean(sel(J)), sd_TI13=st.stdev(sel(J)),
                  TIC14=st.mean(sel(K)), sd_TIC14=st.stdev(sel(K)), QIC11=st.mean(sel(Q)) * 1000, QI41=st.mean(sel(S)),
                  VT=vt, TT=tt, CP=cp, RHO=rho, HLV=hlv, GOR_CLP_medio=st.mean(sel(AN)))
-        d["u_TI13"] = ees.incerteza_temperatura(d["sd_TI13"])
-        d["u_TIC14"] = ees.incerteza_temperatura(d["sd_TIC14"])
+        d["u_TI13"] = ees.incerteza_temperatura(d["sd_TI13"], d["TI13"])
+        d["u_TIC14"] = ees.incerteza_temperatura(d["sd_TIC14"], d["TIC14"])
         x = ees.montar_entradas(fp_medio=d["FP_medio"], area=d["area"], fic11=d["FIC11"], ti13=d["TI13"],
                                 tic14=d["TIC14"], qic11_mS=d["QIC11"] / 1000, qi41=d["QI41"], vt=vt, tt_h=tt,
                                 cp=cp, rho=rho, hlv=hlv)
@@ -202,8 +211,8 @@ def formulas_ensaio(d, plica, r, P):
     f.update({
         "L": f"=SQRT({c['area']})",
         "T": f"={P['V']}/({c['FP_medio']}*{c['L']}^2)",
-        "u_TI13": f"=SQRT({c['sd_TI13']}^2+{P['uB_temp']}^2)",
-        "u_TIC14": f"=SQRT({c['sd_TIC14']}^2+{P['uB_temp']}^2)",
+        "u_TI13": f"=SQRT({c['sd_TI13']}^2+({P['pt_a0']}+{P['pt_a1']}*ABS({c['TI13']}))^2)",
+        "u_TIC14": f"=SQRT({c['sd_TIC14']}^2+({P['pt_a0']}+{P['pt_a1']}*ABS({c['TIC14']}))^2)",
         "dT": f"={c['TIC14']}-{c['TI13']}",
         "u_dT": f"=SQRT({c['u_TIC14']}^2+{c['u_TI13']}^2)",
         "urV": f"=SQRT(3)*{P['u_aresta']}/{P['aresta']}",
@@ -217,7 +226,7 @@ def formulas_ensaio(d, plica, r, P):
                   f"+({P['u_CP']}/{c['CP']})^2+{P['ur_FIC']}^2)"),
         # IJR = (QIC11 − QI41)/QIC11·100
         "IJR": f"=({c['QIC11']}-{c['QI41']})/{c['QIC11']}*100",
-        "u_IJR": f"=100*{c['QI41']}/{c['QIC11']}*SQRT({P['ur_QI']}^2+{P['ur_QIC']}^2)",
+        "u_IJR": f"=100*{c['QI41']}/{c['QIC11']}*SQRT({P['ur_QI']}^2+({P['ur_QIC']}+{P['u0_QIC']}/{c['QIC11']})^2)",
         # Q = ΔT·CP·1000·(FIC11/3,6e6)·RHO
         "Q_ENTRADA": f"={c['dT']}*({c['CP']}*1000)*(({c['FIC11']}/(1000*3600))*{c['RHO']})",
         "u_Q_ENTRADA": (f"={c['Q_ENTRADA']}*SQRT(({c['u_dT']}/{c['dT']})^2+({P['u_CP']}/{c['CP']})^2+{P['ur_FIC']}^2"
@@ -227,7 +236,7 @@ def formulas_ensaio(d, plica, r, P):
         "u_HEAT_RECOVERY": (f"={c['HEAT_RECOVERY']}*SQRT(({c['u_Q_ENTRADA']}/{c['Q_ENTRADA']})^2"
                             f"+({P['u_TT']}/{c['TT']})^2+{P['ur_VT']}^2)"),
     })
-    if plica == "PLICA13":
+    if plica in FORMATO_13:
         f.update({
             # mesma incerteza relativa do GOR do modelo (mesmos sensores)
             "u_GOR_CLP": f"={c['GOR_CLP']}*{c['u_GOR']}/{c['GOR']}",
@@ -244,7 +253,7 @@ def escrever_aba(wb, dados, plica):
     if ABA in wb.sheetnames:
         del wb[ABA]
     ws = wb.create_sheet(ABA)
-    colunas = [cc for cc in COLUNAS if plica == "PLICA13" or cc[0] not in EXTRAS_PLICA13]
+    colunas = [cc for cc in COLUNAS if plica in FORMATO_13 or cc[0] not in EXTRAS_PLICA13]
     for i, (_, titulo, _) in enumerate(colunas, start=1):
         cell = ws.cell(1, i, titulo)
         cell.font, cell.fill = Font(name="Arial", size=9, bold=True), AZUL_CAB
@@ -255,12 +264,13 @@ def escrever_aba(wb, dados, plica):
 
     # bloco de parâmetros abaixo da tabela
     r0 = len(dados) + 4
-    ws.cell(r0, 1, "PARÂMETROS DE INCERTEZA (iguais aos do EES; texto azul pode ser alterado)").font = Font(name="Arial", size=10, bold=True)
+    ws.cell(r0, 1, "PARÂMETROS DE INCERTEZA (catálogo dos sensores e dimensões; distribuição normal; texto azul pode ser alterado)").font = Font(name="Arial", size=10, bold=True)
     P = {}
     for i, (k, rot, val, un) in enumerate(PARAMETROS, start=r0 + 1):
         ws.cell(i, 1, rot).font = Font(name="Arial", size=10)
         cv = ws.cell(i, 4)
-        cv.value = val if val is not None else f"=D{r0 + 2}^3*1000"
+        linha_aresta = r0 + 1 + [k2 for k2, *_ in PARAMETROS].index("aresta")
+        cv.value = val if val is not None else f"=D{linha_aresta}^3*1000"
         cv.font = Font(name="Arial", size=10, color=AZUL_TXT if val is not None else None)
         cv.number_format = ("0.00E+00" if val is not None and val < 1e-3 else
                             "0.0000" if val is None or val >= 1 else "0.000000")
@@ -284,8 +294,10 @@ def escrever_aba(wb, dados, plica):
     notas = [
         ("Como ler esta aba", True),
         ("Gerada por INCERTEZAS/incertezas_planilhas.py em " + HOJE + ". Todas as células são fórmulas: recalculam se os dados mudarem.", False),
-        ("Temperaturas: tipo A = desvio padrão dos registros" + (" em regime estável (coluna BE)" if plica == "PLICA13" else "")
-         + "; tipo B = sensor; u = √(A² + B²). É essa u que entra na propagação (igual ao EES).", False),
+        ("Temperaturas: s = desvio padrão dos registros" + (" em regime estável (coluna BE)" if plica in FORMATO_13 else "")
+         + "; sensor = Pt100 classe B de catálogo, 0,30 + 0,005·|T| K; u = √(s² + u_Pt100²). É essa u que entra na propagação.", False),
+        ("Sensores: exatidão de catálogo tomada como incerteza-padrão de distribuição normal (sem dividir por √3): "
+         "FIC-1.1 3,5 %; QIC-1.1 2 % + 5 µS/cm; QI-4.1 3 %.", False),
         ("Propagação de 1ª ordem, igual ao EES: u(F) = √Σ(∂F/∂x·u(x))², escrita na forma analítica de cada indicador.", False),
         ("VT e TT: " + ("volume total = último − primeiro de Production V-AG; tempo total = último − primeiro TIME."
                         if plica == "PLICA26" else
@@ -460,8 +472,9 @@ def registrar_plica13(wb, log):
         if ws.cell(r, 1).value == "Pendente" and "RESOLVIDO" not in str(ws.cell(r, 2).value):
             ws.cell(r, 2).value = f"RESOLVIDO em {HOJE}: " + str(ws.cell(r, 2).value)
     titulo = "Incertezas tipo B (sensores)"
-    texto = ("Aba INCERTEZAS_B (fórmulas): temperaturas com tipo A = desvio dos registros em regime estável e tipo B = "
-             "0,1 °C, u = √(A²+B²); propagação igual aos arquivos .EES. Alimenta BJ30, BJ35, BJ40 e as linhas BI45:BK52 "
+    texto = ("Aba INCERTEZAS_B (fórmulas): temperaturas com s = desvio dos registros em regime estável e sensor Pt100 "
+             "classe B de catálogo (0,30 + 0,005·|T| K), u = √(s²+u²); vazão 3,5 %, QIC 2 % + 5 µS/cm, QI 3 % (catálogo, "
+             "distribuição normal); propagação igual aos arquivos .EES. Alimenta BJ30, BJ35, BJ40 e as linhas BI45:BK52 "
              "de cada aba (calor, STEC, GOR CLP, GOR por balanço), a coluna H da aba INCERTEZAS e as colunas de "
              "incerteza no fim do RESUMO. Total expandido = t·√(u_A²+u_B²). Gerado por INCERTEZAS/incertezas_planilhas.py.")
     for r in range(1, ws.max_row + 1):
@@ -485,7 +498,7 @@ def conferir(caminho: Path, dados, plica):
     ws = wv[ABA]
     chaves = ["sd_TI13", "sd_TIC14", "u_TI13", "u_TIC14", "FP", "u_FP", "GOR", "u_GOR", "IJR", "u_IJR",
               "Q_ENTRADA", "u_Q_ENTRADA", "HEAT_RECOVERY", "u_HEAT_RECOVERY"]
-    if plica == "PLICA13":
+    if plica in FORMATO_13:
         chaves += ["u_GOR_BALANCO", "u_STEC_FLUXO"]
     pior, onde = 0.0, None
     for r, d in enumerate(dados, start=2):
@@ -520,13 +533,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--plica13", default=str(PADRAO["PLICA13"]))
     ap.add_argument("--plica26", default=str(PADRAO["PLICA26"]))
-    ap.add_argument("--apenas", choices=["PLICA13", "PLICA26"])
+    ap.add_argument("--pw", default=str(PADRAO["PW"]))
+    ap.add_argument("--apenas", choices=["PLICA13", "PLICA26", "PW"])
     ap.add_argument("--so-relatorio", action="store_true", help="não altera as planilhas")
     ap.add_argument("--sem-excel", action="store_true", help="não recalcula no Excel depois de salvar")
     a = ap.parse_args()
 
     todos = {}
-    for plica, caminho in (("PLICA13", Path(a.plica13)), ("PLICA26", Path(a.plica26))):
+    for plica, caminho in (("PLICA13", Path(a.plica13)), ("PLICA26", Path(a.plica26)), ("PW", Path(a.pw))):
         if a.apenas and plica != a.apenas:
             continue
         if not a.so_relatorio:

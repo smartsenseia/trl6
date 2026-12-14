@@ -12,12 +12,17 @@ Modelo (idêntico ao EES):
     Q_ENTRADA = (TIC14 − TI13)·(CP·1000)·(FIC11/(1000·3600))·RHO     [W]
     HEAT_RECOVERY = Q_ENTRADA / (VT/TT)   [W/(L/h)] = [kWh/m³]  (STEC)
 
-Incertezas (as mesmas das janelas "Uncertainties of Measured Variables" do EES):
-    A, B, C, L, H ........ 0,00003 (absoluta)
-    T, TT ................ 0,0014 h (absoluta)
+Incertezas-padrão das entradas (distribuição normal; o valor de catálogo entra direto, sem dividir por √3):
+    A, B, C, L, H ........ 0,00003 m (paquímetro / dimensões)
+    T, TT ................ 0,0014 h (registro do CLP a cada 10 s)
     CP, HLV, RHO ......... 1E-08 (propriedades corrigidas pela salinidade; praticamente sem incerteza)
-    FIC11, QIC11, QI41, VT  2 % (relativa)
-    TIC14, TI13 .......... u = sqrt(u_A² + u_B²), u_A = desvio padrão dos registros, u_B = 0,1 °C (sensor)
+    FIC11 ................ 3,5 % da leitura (Bürkert 8041, fator K padrão — catálogo)
+    QIC11 ................ 2 % da leitura + 5 µS/cm (Bürkert 8228 — catálogo)
+    QI41 ................. 3 % da leitura (Bürkert 8222 — catálogo)
+    VT ................... 2 % (volume totalizado pelo CLP a partir do tanque de medição; valor do EES)
+    TIC14, TI13 .......... u = sqrt(s² + u_Pt100²), s = desvio padrão dos registros da janela,
+                           u_Pt100 = 0,30 + 0,005·|T| K (Pt100 classe B, EN 60751 — catálogo Günther 74-WTH)
+    (0,1 °C vale só para os Pt100 do circuito de água quente da turbina — U_B_TEMPERATURA_CIRCUITO)
 
 Uso direto (refaz um arquivo .EES):
     python incertezas_ees.py INCERTEZA_TRL6_35.EES --u-TI13 0.72 --u-TIC14 0.9222
@@ -33,7 +38,11 @@ import re
 from pathlib import Path
 
 # ----------------------------------------------------------------------------- parâmetros
-U_B_SENSOR_TEMPERATURA = 0.1  # °C, incerteza tipo B do sensor de temperatura
+# Pt100 classe B (EN 60751), catálogo Günther 74-WTH: u = A0 + A1·|T|  [K]
+PT100_A0 = 0.30
+PT100_A1 = 0.005
+U_B_TEMPERATURA_CIRCUITO = 0.1  # °C, Pt100 do circuito de água quente da turbina (interface hidráulica)
+QIC_ABS = 5.0  # µS/cm, parcela absoluta da exatidão do QIC-1.1
 
 # (tipo, valor): "abs" = absoluta, "rel" = fração do valor (0,02 = 2 %)
 INCERTEZAS_FIXAS = {
@@ -47,9 +56,9 @@ INCERTEZAS_FIXAS = {
     "CP": ("abs", 1e-8),
     "HLV": ("abs", 1e-8),
     "RHO": ("abs", 1e-8),
-    "FIC11": ("rel", 0.02),
-    "QIC11": ("rel", 0.02),
-    "QI41": ("rel", 0.02),
+    "FIC11": ("rel", 0.035),
+    "QIC11": ("relabs", (0.02, QIC_ABS)),
+    "QI41": ("rel", 0.03),
     "VT": ("rel", 0.02),
     "RHO_D": ("abs", 1e-8),
 }
@@ -70,9 +79,14 @@ UNIDADES = {"FP": "L/m²·h", "GOR": "—", "IJR": "%", "Q_ENTRADA": "W", "HEAT_
             "GOR_BALANCO": "—", "STEC_FLUXO": "kWh/m³"}
 
 
-def incerteza_temperatura(desvio_padrao: float, u_sensor: float = U_B_SENSOR_TEMPERATURA) -> float:
-    """Incerteza total da temperatura: raiz da soma dos quadrados do tipo A (desvio) e do tipo B (sensor)."""
-    return math.sqrt(desvio_padrao ** 2 + u_sensor ** 2)
+def u_pt100(temperatura: float) -> float:
+    """Incerteza-padrão de catálogo do Pt100 classe B do skid: 0,30 + 0,005·|T| [K]."""
+    return PT100_A0 + PT100_A1 * abs(temperatura)
+
+
+def incerteza_temperatura(desvio_padrao: float, temperatura: float) -> float:
+    """u(T) = √(s² + u_Pt100(T)²): dispersão dos registros + sensor de catálogo."""
+    return math.sqrt(desvio_padrao ** 2 + u_pt100(temperatura) ** 2)
 
 
 def propriedades(concentracao: float, cp_coef=CP_COEF, rho_coef=RHO_COEF, hlv_tabela=None) -> dict:
@@ -111,7 +125,12 @@ def tempo_inverso(fp_medio: float, L: float, H: float, aresta: float = ARESTA_RE
 def incertezas_absolutas(valores: dict, u_TI13: float, u_TIC14: float, fixas: dict = INCERTEZAS_FIXAS) -> dict:
     u = {}
     for nome, (tipo, val) in fixas.items():
-        u[nome] = val * abs(valores[nome]) if tipo == "rel" else val
+        if tipo == "rel":
+            u[nome] = val * abs(valores[nome])
+        elif tipo == "relabs":  # catálogo "x % da leitura + parcela absoluta"
+            u[nome] = val[0] * abs(valores[nome]) + val[1]
+        else:
+            u[nome] = val
     u["TI13"] = u_TI13
     u["TIC14"] = u_TIC14
     return u
@@ -213,13 +232,13 @@ def main():
     ap.add_argument("arquivo_ees")
     ap.add_argument("--u-TI13", type=float, help="incerteza total de TI13 (°C)")
     ap.add_argument("--u-TIC14", type=float, help="incerteza total de TIC14 (°C)")
-    ap.add_argument("--desvio-TI13", type=float, help="desvio padrão dos registros de TI13; u = sqrt(desvio² + 0,1²)")
+    ap.add_argument("--desvio-TI13", type=float, help="desvio padrão dos registros de TI13; u = sqrt(desvio² + u_Pt100(T)²)")
     ap.add_argument("--desvio-TIC14", type=float, help="desvio padrão dos registros de TIC14")
     a = ap.parse_args()
     v = ler_arquivo_ees(a.arquivo_ees)
     v.setdefault("RHO_D", RHO_DESTILADO)
-    u_ti = a.u_TI13 if a.u_TI13 is not None else incerteza_temperatura(a.desvio_TI13 or 0.0)
-    u_tic = a.u_TIC14 if a.u_TIC14 is not None else incerteza_temperatura(a.desvio_TIC14 or 0.0)
+    u_ti = a.u_TI13 if a.u_TI13 is not None else incerteza_temperatura(a.desvio_TI13 or 0.0, v["TI13"])
+    u_tic = a.u_TIC14 if a.u_TIC14 is not None else incerteza_temperatura(a.desvio_TIC14 or 0.0, v["TIC14"])
     u = incertezas_absolutas(v, u_ti, u_tic)
     imprimir(propagar(v, u), v, u)
 

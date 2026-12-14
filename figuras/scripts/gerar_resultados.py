@@ -236,7 +236,8 @@ def fig_atividade(df, R):
     ax = axs[1]
     for mod in D.ARQ:
         d = df[df.modulo == mod]
-        ax.plot(d.dTef, d.J, MARC[mod], ms=4, color=COR[mod], mec="white", mew=0.5, label=ROT[mod])
+        ax.errorbar(d.dTef, d.J, xerr=d.U_dTef_run, yerr=d.U_J_run, fmt=MARC[mod], ms=4, color=COR[mod], mec="white",
+                    mew=0.5, elinewidth=0.6, capsize=1.5, alpha=0.9, label=ROT[mod])
         fit = stats.linregress(d.dTef, d.J)
         xg = np.linspace(d.dTef.min(), d.dTef.max(), 10)
         ax.plot(xg, fit.intercept + fit.slope * xg, color=COR[mod], lw=1.0)
@@ -404,13 +405,14 @@ def fig_efeito_area(df, R):
 def fig_balanco(df):
     fig, axs = plt.subplots(1, 2, figsize=(W2, 2.9))
     ax = axs[0]
-    v = np.concatenate([df.Qh, df.Qc]) / 1000
+    v = np.concatenate([df.Qh - df.U_Qh_run, df.Qh + df.U_Qh_run, df.Qc - df.U_Qc_run, df.Qc + df.U_Qc_run]) / 1000
     lim = np.array([v.min() * 0.97, v.max() * 1.03])
     ax.fill_between(lim, lim * 0.99, lim * 1.01, color="#f0f0f0", lw=0)
     ax.plot(lim, lim, color=TINTA2, lw=0.8)
     for mod in D.ARQ:
         d = df[df.modulo == mod]
-        ax.plot(d.Qh / 1000, d.Qc / 1000, MARC[mod], color=COR[mod], ms=4.5, mec="white", mew=0.5, label=ROT[mod])
+        ax.errorbar(d.Qh / 1000, d.Qc / 1000, xerr=d.U_Qh_run / 1000, yerr=d.U_Qc_run / 1000, fmt=MARC[mod],
+                    color=COR[mod], ms=4.5, mec="white", mew=0.5, elinewidth=0.6, capsize=1.5, label=ROT[mod])
     ax.text(lim[0] + 0.03 * (lim[1] - lim[0]), lim[1] - 0.08 * (lim[1] - lim[0]),
             r"linha 1:1 e faixa de $\pm 1\,\%$", fontsize=7.5, color=TINTA2)
     eixo(ax, r"$\dot Q_{\mathrm{quente}}$ (cedido pela salmoura) [kW]",
@@ -421,7 +423,8 @@ def fig_balanco(df):
     ax = axs[1]
     for mod in D.ARQ:
         d = df[df.modulo == mod].sort_values("ordem")
-        ax.plot(d.ordem, d.balanco, MARC[mod] + "-", color=COR[mod], ms=4.5, mec="white", mew=0.5, lw=0.8)
+        ax.errorbar(d.ordem, d.balanco, yerr=d.U_bal_run, fmt=MARC[mod] + "-", color=COR[mod], ms=4.5, mec="white",
+                    mew=0.5, lw=0.8, elinewidth=0.6, capsize=1.5)
     ax.axhspan(0.99, 1.01, color="#f0f0f0", lw=0, zorder=0)
     ax.axhline(1, color=TINTA2, lw=0.8)
     eixo(ax, r"Ordem cronológica do ensaio no módulo", r"$(\dot Q_{\mathrm{frio}} + \dot Q_{\mathrm{cond}})/\dot Q_{\mathrm{quente}}$", sal=False)
@@ -601,7 +604,7 @@ def tab_ensaios(df):
 
 
 def tab_orcamento(df, R):
-    """Orçamento de incertezas tipo B (mesmo modelo do EES) no ensaio de referência PLICA26, 35 g/L, exp3."""
+    """Contribuições para a incerteza tipo B (propagação GUM) no ensaio de referência PLICA26, 35 g/L, exp3."""
     r = df[(df.modulo == "PLICA26") & (df.S == 35) & (df.rep == 3)].iloc[0]
     x = EES.montar_entradas(fp_medio=r.ib_FP_medio, area=r.ib_area, fic11=r.ib_FIC11, ti13=r.ib_TI13, tic14=r.ib_TIC14,
                             qic11_mS=r.ib_QIC11 / 1000, qi41=r.ib_QI41, vt=r.ib_VT, tt_h=r.ib_TT, cp=r.ib_CP, rho=r.ib_RHO,
@@ -615,9 +618,9 @@ def tab_orcamento(df, R):
         xp, xm = dict(x), dict(x)
         xp[k] += h; xm[k] -= h
         deriv[k] = {s: (EES.modelo(xp)[s] - EES.modelo(xm)[s]) / (2 * h) for s in EES.SAIDAS}
-    sensor = {"TIC14": "TIC-1.4 (Pt100): $\\sqrt{s^2 + 0{,}1^2}$", "TI13": "TI-1.3 (Pt100): $\\sqrt{s^2 + 0{,}1^2}$",
-              "FIC11": "FIC-1.1, 2\\,\\%", "T": "Tempo inverso, 5\\,s", "TT": "Relógio do CLP, 5\\,s",
-              "VT": "Tanque T-4.1, 2\\,\\%", "QIC11": "QIC-1.1, 2\\,\\%", "QI41": "QI-4.1, 2\\,\\%",
+    sensor = {"TIC14": "TIC-1.4 (Pt100 cl.\\,B): $\\sqrt{s^2 + u_{Pt}^2}$", "TI13": "TI-1.3 (Pt100 cl.\\,B): $\\sqrt{s^2 + u_{Pt}^2}$",
+              "FIC11": "FIC-1.1, 3{,}5\\,\\%", "T": "Tempo inverso, 5\\,s", "TT": "Relógio do CLP, 5\\,s",
+              "VT": "Volume totalizado, 2\\,\\%", "QIC11": "QIC-1.1, 2\\,\\% + 5\\,$\\mu$S/cm", "QI41": "QI-4.1, 3\\,\\%",
               "A": "Arestas $A$, $B$, $C$", "L": "Dimensões $L$, $H$", "CP": "Correlação $c_p(S)$",
               "HLV": "Tabela $\\Delta h_v(S)$", "RHO": "Correlação $\\rho(S)$"}
     simb = {"TIC14": "$T_{1.4}$ [$^\\circ$C]", "TI13": "$T_{1.3}$ [$^\\circ$C]", "FIC11": "$\\dot V_f$ [L\\,h$^{-1}$]",

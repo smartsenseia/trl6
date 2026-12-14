@@ -41,9 +41,17 @@ IB = dict(aba=0, u_FP=27, u_GOR=29, u_IJR=31, u_Q=33, u_HR=35)
 IB_ENTRADAS = dict(area=4, L=5, FP_medio=6, T=7, FIC11=8, TI13=9, u_TI13=11, TIC14=12, u_TIC14=14,
                    CP=17, RHO=18, HLV=19, QIC11=20, QI41=21, VT=22, TT=23)
 
-U_B_KAPPA_REL = 0.017   # QI-4.1, Tabela de instrumentação (1,7 %)
-U_B_PRESSAO = 11.5      # PI-1.2 / PI-1.4 [mbar]
-U_B_PRESSAO_GAP = 14.4  # PI-4.1 [mbar]
+# Incertezas-padrão dos sensores (distribuição normal, valor declarado tomado como incerteza-padrão,
+# como no EES / GUM; NÃO dividir por √3). Mesmos valores da propagação de incertezas_ees.py.
+U_B_KAPPA_REL = 0.03    # QI-4.1: 3 % da leitura (catálogo Bürkert 8222)
+U_B_VAZAO_REL = 0.035   # FIC-1.1: 3,5 % da leitura (catálogo Bürkert 8041, fator K padrão)
+
+
+def u_pt100(T):
+    """Pt100 classe B do skid (catálogo Günther 74-WTH, EN 60751): 0,30 + 0,005·|T| [K]."""
+    return 0.30 + 0.005 * np.abs(T)
+U_B_PRESSAO = 20.0      # PI-1.2 / PI-1.4 [mbar]: 1 % do fundo de escala de 2 bar
+U_B_PRESSAO_GAP = 25.0  # PI-4.1 [mbar]: classe 2,5 em 1 bar
 
 
 def _salinidade(nome):
@@ -138,6 +146,8 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
                 modulo=mod, S=_salinidade(nome), rep=_replica(nome), aba=nome, inicio=inicio,
                 n=int(mask.sum()), duracao_min=mask.sum() * INTERVALO_S / 60,
                 Vf=np.mean(g("B")), T12=np.mean(g("I")), T13=np.mean(g("J")), T14=np.mean(g("K")), T15=np.mean(g("L")),
+                sT12=np.std(g("I"), ddof=1), sT13=np.std(g("J"), ddof=1), sT14=np.std(g("K"), ddof=1),
+                sT15=np.std(g("L"), ddof=1),
                 PI12=np.mean(g("N")), PI14=np.mean(g("O")), PI41=np.mean(g("P")),
                 kf=np.mean(g("Q")), kd=np.mean(kd),
                 J=np.mean(g("AM")), sJ=np.std(g("AM"), ddof=1), GOR=np.mean(g("AO")), GOR_CLP=np.mean(g("AN")),
@@ -164,6 +174,20 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
     df["uB_PI41"] = U_B_PRESSAO_GAP
     df["uB_m3"] = df["m3_dia_MW"] * df["uB_STEC"] / df["STEC"]
     df["uB_prod_kW"] = df["prod_kW"] * df["uB_Qin"] / df["Qin"]
+    # incerteza total expandida POR ENSAIO (mesma convenção das abas de ensaio: u_A = desvio dos registros,
+    # u_B = propagação dos sensores de catálogo; U = t(n−1)·√(u_A² + u_B²))
+    df["t_run"] = stats.t.ppf(0.975, df["n"] - 1)
+    for k in ("12", "13", "14", "15"):
+        df["uT" + k] = np.hypot(df["sT" + k], u_pt100(df["T" + k]))
+    df["U_J_run"] = df.t_run * np.hypot(df.sJ, df.uB_J)
+    dTh, dTc = df.T14 - df.T15, df.T13 - df.T12
+    urh = np.hypot(np.hypot(df.uT14, df.uT15) / dTh, U_B_VAZAO_REL)
+    urc = np.hypot(np.hypot(df.uT13, df.uT12) / dTc, U_B_VAZAO_REL)
+    df["U_Qh_run"] = df.t_run * df.Qh * urh
+    df["U_Qc_run"] = df.t_run * df.Qc * urc
+    # razão do balanço: a vazão cancela, ficam as temperaturas
+    df["U_bal_run"] = df.t_run * df.balanco * np.hypot(np.hypot(df.uT14, df.uT15) / dTh, np.hypot(df.uT13, df.uT12) / dTc)
+    df["U_dTef_run"] = df.t_run * 0.5 * np.sqrt(df.uT12 ** 2 + df.uT13 ** 2 + df.uT14 ** 2 + df.uT15 ** 2)
     df["dT_cond"] = df["T13"] - df["T12"]
     df["dT_aq"] = df["T14"] - df["T13"]
     df = juntar_turbina(df)

@@ -1,9 +1,51 @@
-\begin{thebibliography}{65}
+\begin{thebibliography}{113}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Al-Ghouti et~al.(2019)Al-Ghouti, Al-Kaabi, Ashfaq, and
+  Da'na]{AlGhouti2019}
+M.~A. Al-Ghouti, M.~A. Al-Kaabi, M.~Y. Ashfaq, and D.~A. Da'na.
+\newblock Produced water characteristics, treatment and reuse: A review.
+\newblock \emph{Journal of Water Process Engineering}, 28:\penalty0 222--239,
+  2019.
+\newblock \doi{10.1016/j.jwpe.2019.02.001}.
+
+\bibitem[D{\'o}rea et~al.(2007)D{\'o}rea, Bispo, Arag{\~a}o, Cunha, Navickiene,
+  Alves, Rom{\~a}o, and Garcia]{Dorea2007}
+H.~D{\'o}rea, J.~Bispo, K.~Arag{\~a}o, B.~Cunha, S.~Navickiene, J.~Alves,
+  L.~Rom{\~a}o, and C.~Garcia.
+\newblock Analysis of {BTEX}, {PAHs} and metals in the oilfield produced water
+  in the state of {Sergipe}, {Brazil}.
+\newblock \emph{Microchemical Journal}, 85\penalty0 (2):\penalty0 234--238,
+  2007.
+\newblock \doi{10.1016/j.microc.2006.06.010}.
+
+\bibitem[Lu et~al.(2006)Lu, Wang, Shan, Li, and Wang]{Lu2006}
+J.~Lu, X.~Wang, B.~Shan, X.~Li, and W.~Wang.
+\newblock Analysis of chemical compositions contributable to chemical oxygen
+  demand ({COD}) of oilfield produced water.
+\newblock \emph{Chemosphere}, 62\penalty0 (2):\penalty0 322--331, 2006.
+\newblock \doi{10.1016/j.chemosphere.2005.04.073}.
+
+\bibitem[Neff et~al.(2011)Neff, Lee, and DeBlois]{Neff2011}
+J.~Neff, K.~Lee, and E.~M. DeBlois.
+\newblock Produced water: Overview of composition, fates, and effects.
+\newblock In K.~Lee and J.~Neff, editors, \emph{Produced Water: Environmental
+  Risks and Advances in Mitigation Technologies}, pages 3--54. Springer, New
+  York, 2011.
+\newblock \doi{10.1007/978-1-4614-0046-2_1}.
+
+\bibitem[Olajire(2020)]{Olajire2020}
+A.~A. Olajire.
+\newblock Recent advances on the treatment technology of oil and gas produced
+  water for sustainable energy industry: Mechanistic aspects and process
+  chemistry perspectives.
+\newblock \emph{Chemical Engineering Journal Advances}, 4:\penalty0 100049,
+  2020.
+\newblock \doi{10.1016/j.ceja.2020.100049}.
 
 \bibitem[Veil et~al.(2004)Veil, Puder, Elcock, and Redweik]{veil2004}
 J.~A. Veil, M.~G. Puder, D.~Elcock, and R.~J. Redweik.
@@ -37,6 +79,55 @@ D.~L. Shaffer, L.~H. Arias~Chavez, M.~Ben-Sasson, S.~Romero-Vargas~Castrillón,
   (17):\penalty0 9569--9583, 2013.
 \newblock \doi{10.1021/es401966e}.
 
+\bibitem[Liu et~al.(2021{\natexlab{a}})Liu, Lu, Li, Xu, Pan, Dai, Wang, and
+  Yang]{Liu2021STOTEN}
+Yiqian Liu, Hao Lu, Yudong Li, Hong Xu, Zhicheng Pan, Pinyi Dai, Hualin Wang,
+  and Qiang Yang.
+\newblock A review of treatment technologies for produced water in offshore oil
+  and gas fields.
+\newblock \emph{Science of The Total Environment}, 775:\penalty0 145485,
+  2021{\natexlab{a}}.
+\newblock \doi{10.1016/j.scitotenv.2021.145485}.
+
+\bibitem[Beyer et~al.(2020)Beyer, Goks{\o}yr, Hjermann, and
+  Klungs{\o}yr]{Beyer2020}
+Jonny Beyer, Anders Goks{\o}yr, Dag~{\O}ystein Hjermann, and Jarle
+  Klungs{\o}yr.
+\newblock Environmental effects of offshore produced water discharges: A review
+  focused on the {Norwegian} continental shelf.
+\newblock \emph{Marine Environmental Research}, 162:\penalty0 105155, 2020.
+\newblock \doi{10.1016/j.marenvres.2020.105155}.
+
+\bibitem[Liu et~al.(2021{\natexlab{b}})Liu, Li, Lu, Pan, Dai, Sun, and
+  Yang]{Liu2021JCP}
+Yiqian Liu, Yudong Li, Hao Lu, Zhicheng Pan, Pinyi Dai, Gainan Sun, and Qiang
+  Yang.
+\newblock A full-scale process for produced water treatment on offshore
+  oilfield: Reduction of organic pollutants dominated by hydrocarbons.
+\newblock \emph{Journal of Cleaner Production}, 296:\penalty0 126511,
+  2021{\natexlab{b}}.
+\newblock \doi{10.1016/j.jclepro.2021.126511}.
+
+\bibitem[Zheng et~al.(2016)Zheng, Chen, Thanyamanta, Hawboldt, Zhang, and
+  Liu]{Zheng2016}
+Jisi Zheng, Bing Chen, Worakanok Thanyamanta, Kelly Hawboldt, Baiyu Zhang, and
+  Bo~Liu.
+\newblock Offshore produced water management: A review of current practice and
+  challenges in harsh/{Arctic} environments.
+\newblock \emph{Marine Pollution Bulletin}, 104\penalty0 (1--2):\penalty0
+  7--19, 2016.
+\newblock \doi{10.1016/j.marpolbul.2016.01.004}.
+
+\bibitem[Judd et~al.(2014)Judd, Qiblawey, Al-Marri, Clarkin, Watson, Ahmed, and
+  Bach]{Judd2014}
+S.~Judd, H.~Qiblawey, M.~Al-Marri, C.~Clarkin, S.~Watson, A.~Ahmed, and
+  S.~Bach.
+\newblock The size and performance of offshore produced water oil-removal
+  technologies for reinjection.
+\newblock \emph{Separation and Purification Technology}, 134:\penalty0
+  241--246, 2014.
+\newblock \doi{10.1016/j.seppur.2014.07.037}.
+
 \bibitem[{Conselho Nacional do Meio Ambiente (CONAMA)}(2007)]{conama2007}
 {Conselho Nacional do Meio Ambiente (CONAMA)}.
 \newblock Resolução n{\textordmasculine} 393, de 8 de agosto de 2007: dispõe
@@ -60,6 +151,86 @@ A.~Panagopoulos, K.-J. Haralambous, and M.~Loizidou.
 \newblock \emph{Science of the Total Environment}, 693:\penalty0 133545, 2019.
 \newblock \doi{10.1016/j.scitotenv.2019.07.351}.
 
+\bibitem[Husveg et~al.(2007)Husveg, Rambeau, Drengstig, and
+  Bilstad]{husveg2007}
+Trygve Husveg, Odile Rambeau, Tormod Drengstig, and Torleiv Bilstad.
+\newblock Performance of a deoiling hydrocyclone during variable flow rates.
+\newblock \emph{Minerals Engineering}, 20\penalty0 (4):\penalty0 368--379,
+  2007.
+\newblock \doi{10.1016/j.mineng.2006.12.002}.
+
+\bibitem[Saththasivam et~al.(2016)Saththasivam, Loganathan, and
+  Sarp]{saththasivam2016}
+Jayaprakash Saththasivam, Kavithaa Loganathan, and Sarper Sarp.
+\newblock An overview of oil--water separation using gas flotation systems.
+\newblock \emph{Chemosphere}, 144:\penalty0 671--680, 2016.
+\newblock \doi{10.1016/j.chemosphere.2015.08.087}.
+
+\bibitem[Srinivasan and Viraraghavan(2008)]{srinivasan2008}
+Asha Srinivasan and Thiruvenkatachari Viraraghavan.
+\newblock Removal of oil by walnut shell media.
+\newblock \emph{Bioresource Technology}, 99\penalty0 (17):\penalty0 8217--8220,
+  2008.
+\newblock \doi{10.1016/j.biortech.2008.03.072}.
+
+\bibitem[Hendges et~al.(2021)Hendges, Costa, Temochko, G{\'o}mez~Gonz{\'a}lez,
+  Mazur, Marinho, da~Silva, Weschenfelder, de~Souza, and de~Souza]{hendges2021}
+Letiane~Thomas Hendges, Tamires~Cristina Costa, Bruna Temochko, Sergio~Yesid
+  G{\'o}mez~Gonz{\'a}lez, Luciana~Prazeres Mazur, Belisa~Alcantara Marinho,
+  Adriano da~Silva, Silvio~Edegar Weschenfelder, Ant{\^o}nio Augusto~Ulson
+  de~Souza, and Selene M. A. Guelli~Ulson de~Souza.
+\newblock Adsorption and desorption of water-soluble naphthenic acid in
+  simulated offshore oilfield produced water.
+\newblock \emph{Process Safety and Environmental Protection}, 145:\penalty0
+  262--272, 2021.
+\newblock \doi{10.1016/j.psep.2020.08.018}.
+
+\bibitem[Ferreira et~al.(2024)Ferreira, Skjolding, Sanchez, Bernar~Ntynez,
+  Ivanova, Feilberg, Chhetri, and Andersen]{ferreira2024}
+Ana~Rita Ferreira, Lars~Michael Skjolding, Diego~Francisco Sanchez,
+  Alexandros~Georgios Bernar~Ntynez, Yanina~Dragomilova Ivanova, Karen~Louise
+  Feilberg, Ravi~K. Chhetri, and Henrik~R. Andersen.
+\newblock Offshore produced water treatment by a biofilm reactor on the seabed:
+  The effect of temperature and matrix characteristics.
+\newblock \emph{Journal of Environmental Management}, 365:\penalty0 121391,
+  2024.
+\newblock \doi{10.1016/j.jenvman.2024.121391}.
+
+\bibitem[Purnima et~al.(2023)Purnima, Paul, Pakshirajan, and
+  Pugazhenthi]{purnima2023}
+Madu Purnima, Tanushree Paul, Kannan Pakshirajan, and G.~Pugazhenthi.
+\newblock Onshore oilfield produced water treatment by hybrid
+  microfiltration-biological process using kaolin based ceramic membrane and
+  oleaginous \textit{Rhodococcus opacus}.
+\newblock \emph{Chemical Engineering Journal}, 453:\penalty0 139850, 2023.
+\newblock \doi{10.1016/j.cej.2022.139850}.
+
+\bibitem[Ahmad et~al.(2018)Ahmad, Guria, and Mandal]{ahmad2018}
+Tausif Ahmad, Chandan Guria, and Ajay Mandal.
+\newblock Optimal synthesis and operation of low-cost polyvinyl
+  chloride/bentonite ultrafiltration membranes for the purification of oilfield
+  produced water.
+\newblock \emph{Journal of Membrane Science}, 564:\penalty0 859--877, 2018.
+\newblock \doi{10.1016/j.memsci.2018.07.093}.
+
+\bibitem[Melo et~al.(2010)Melo, Schluter, Ferreira, Magda, J{\'u}nior, and
+  de~Aquino]{melo2010}
+Marcel Melo, Helga Schluter, Jailton Ferreira, Rosana Magda, Agenor J{\'u}nior,
+  and Oswaldo de~Aquino.
+\newblock Advanced performance evaluation of a reverse osmosis treatment for
+  oilfield produced water aiming reuse.
+\newblock \emph{Desalination}, 250\penalty0 (3):\penalty0 1016--1018, 2010.
+\newblock \doi{10.1016/j.desal.2009.09.095}.
+
+\bibitem[Minier-Matar et~al.(2025)Minier-Matar, Al-Maas, Al-Romaihi, Hussain,
+  and Adham]{miniermatar2025}
+Joel Minier-Matar, Mashael Al-Maas, Hala Al-Romaihi, Altaf Hussain, and Samer
+  Adham.
+\newblock Experimental comparison between low salt rejection and counter flow
+  reverse osmosis for produced water desalination.
+\newblock \emph{Desalination}, 616:\penalty0 119305, 2025.
+\newblock \doi{10.1016/j.desal.2025.119305}.
+
 \bibitem[Thiel et~al.(2015)Thiel, Tow, Banchik, Chung, and
   Lienhard~V]{thiel2015}
 G.~P. Thiel, E.~W. Tow, L.~D. Banchik, H.~W. Chung, and J.~H. Lienhard~V.
@@ -77,11 +248,104 @@ D.~M. Davenport, A.~Deshmukh, J.~R. Werber, and M.~Elimelech.
   (8):\penalty0 467--475, 2018.
 \newblock \doi{10.1021/acs.estlett.8b00274}.
 
+\bibitem[El-Dessouky et~al.(1999)El-Dessouky, Ettouney, and
+  Al-Roumi]{eldessouky1999}
+H.~T. El-Dessouky, H.~M. Ettouney, and Y.~Al-Roumi.
+\newblock Multi-stage flash desalination: present and future outlook.
+\newblock \emph{Chemical Engineering Journal}, 73:\penalty0 173--190, 1999.
+\newblock \doi{10.1016/S1385-8947(99)00035-2}.
+
+\bibitem[Tareemi and Sharshir(2023)]{tareemi2023}
+A.~A. Tareemi and S.~W. Sharshir.
+\newblock A state-of-art overview of multi-stage flash desalination and water
+  treatment: Principles, challenges, and heat recovery in hybrid systems.
+\newblock \emph{Solar Energy}, 266:\penalty0 112157, 2023.
+\newblock \doi{10.1016/j.solener.2023.112157}.
+
+\bibitem[Lawal et~al.(2023)Lawal, Antar, Ismaila, Khalifa, and
+  Alawad]{lawal2023}
+D.~U. Lawal, M.~A. Antar, K.~G. Ismaila, A.~Khalifa, and S.~M. Alawad.
+\newblock Hybrid multi-stage flash (msf) and membrane distillation (md)
+  desalination system for energy saving and brine minimization.
+\newblock \emph{Desalination}, 548:\penalty0 116231, 2023.
+\newblock \doi{10.1016/j.desal.2022.116231}.
+
+\bibitem[Al-Shammiri and Safar(1999)]{alshammiri1999}
+M.~Al-Shammiri and M.~Safar.
+\newblock Multi-effect distillation plants: state of the art.
+\newblock \emph{Desalination}, 126:\penalty0 45--59, 1999.
+\newblock \doi{10.1016/S0011-9164(99)00154-X}.
+
+\bibitem[Zhao et~al.(2011)Zhao, Xue, Li, Sun, and Zhang]{zhao2011}
+D.~Zhao, J.~Xue, S.~Li, H.~Sun, and Q.~Zhang.
+\newblock Theoretical analyses of thermal and economical aspects of
+  multi-effect distillation desalination dealing with high-salinity wastewater.
+\newblock \emph{Desalination}, 273:\penalty0 292--298, 2011.
+\newblock \doi{10.1016/j.desal.2011.01.048}.
+
+\bibitem[Nghiem et~al.(2015)Nghiem, Elters, Simon, Tatsuya, and
+  Price]{nghiem2015}
+L.~D. Nghiem, C.~Elters, A.~Simon, T.~Tatsuya, and W.~Price.
+\newblock Coal seam gas produced water treatment by ultrafiltration, reverse
+  osmosis and multi-effect distillation: A pilot study.
+\newblock \emph{Separation and Purification Technology}, 146:\penalty0 94--100,
+  2015.
+\newblock \doi{10.1016/j.seppur.2015.03.022}.
+
+\bibitem[Ettouney(2006)]{ettouney2006}
+H.~Ettouney.
+\newblock Design of single-effect mechanical vapor compression.
+\newblock \emph{Desalination}, 190:\penalty0 1--15, 2006.
+\newblock \doi{10.1016/j.desal.2005.08.003}.
+
+\bibitem[Shamet and Antar(2023)]{shamet2023}
+O.~Shamet and M.~Antar.
+\newblock Mechanical vapor compression desalination technology -- a review.
+\newblock \emph{Renewable and Sustainable Energy Reviews}, 187:\penalty0
+  113757, 2023.
+\newblock \doi{10.1016/j.rser.2023.113757}.
+
+\bibitem[Onishi et~al.(2017{\natexlab{a}})Onishi, Carrero-Parreño,
+  Reyes-Labarta, Ruiz-Femenia, Salcedo-Díaz, Fraga, and Caballero]{onishi2017}
+V.~C. Onishi, A.~Carrero-Parreño, J.~A. Reyes-Labarta, R.~Ruiz-Femenia,
+  R.~Salcedo-Díaz, E.~S. Fraga, and J.~A. Caballero.
+\newblock Shale gas flowback water desalination: Single vs multiple-effect
+  evaporation with vapor recompression cycle and thermal integration.
+\newblock \emph{Desalination}, 404:\penalty0 230--248, 2017{\natexlab{a}}.
+\newblock \doi{10.1016/j.desal.2016.11.003}.
+
+\bibitem[Chen et~al.(2021)Chen, Burhan, Shahzad, Ybyraiymkul, Akhtar, Li, and
+  Ng]{chen2021}
+Q.~Chen, M.~Burhan, M.~W. Shahzad, D.~Ybyraiymkul, F.~H. Akhtar, Y.~Li, and
+  K.~C. Ng.
+\newblock A zero liquid discharge system integrating multi-effect distillation
+  and evaporative crystallization for desalination brine treatment.
+\newblock \emph{Desalination}, 502:\penalty0 114928, 2021.
+\newblock \doi{10.1016/j.desal.2020.114928}.
+
+\bibitem[Onishi et~al.(2017{\natexlab{b}})Onishi, Carrero-Parreño,
+  Reyes-Labarta, Fraga, and Caballero]{onishi2017zld}
+V.~C. Onishi, A.~Carrero-Parreño, J.~A. Reyes-Labarta, E.~S. Fraga, and J.~A.
+  Caballero.
+\newblock Desalination of shale gas produced water: A rigorous design approach
+  for zero-liquid discharge evaporation systems.
+\newblock \emph{Journal of Cleaner Production}, 140:\penalty0 1399--1414,
+  2017{\natexlab{b}}.
+\newblock \doi{10.1016/j.jclepro.2016.10.012}.
+
 \bibitem[El-Dessouky and Ettouney(2002)]{eldessouky2002}
 H.~T. El-Dessouky and H.~M. Ettouney.
 \newblock \emph{Fundamentals of Salt Water Desalination}.
 \newblock Elsevier, Amsterdam, 2002.
 \newblock \doi{10.1016/B978-0-444-50810-2.X5000-3}.
+
+\bibitem[Henthorne et~al.(2015)Henthorne, Van~Pelt, and Johnson]{henthorne2015}
+L.~Henthorne, S.~Van~Pelt, and H.~Johnson.
+\newblock Offshore {IOR/EOR} implementation through weight and footprint
+  reduction.
+\newblock In \emph{SPE Produced Water Handling \& Management Symposium}, pages
+  95--104, Galveston, Texas, USA, 2015. Society of Petroleum Engineers.
+\newblock \doi{10.2118/174532-MS}.
 
 \bibitem[Nguyen et~al.(2013)Nguyen, Pierobon, Elmegaard, Haglind, Breuhaus, and
   Voldsund]{nguyen2013}
@@ -166,6 +430,143 @@ M.~Yao, Y.~C. Woo, L.~D. Tijing, J.-S. Choi, and H.~K. Shon.
   water via vacuum membrane distillation.
 \newblock \emph{Desalination}, 440:\penalty0 146--155, 2018.
 \newblock \doi{10.1016/j.desal.2017.11.012}.
+
+\bibitem[Tomaszewska(1996)]{tomaszewska1996}
+M.~Tomaszewska.
+\newblock Preparation and properties of flat-sheet membranes from
+  poly(vinylidene fluoride) for membrane distillation.
+\newblock \emph{Desalination}, 104:\penalty0 1--11, 1996.
+\newblock \doi{10.1016/0011-9164(96)00020-3}.
+
+\bibitem[Termpiyakul et~al.(2005)Termpiyakul, Jiraratananon, and
+  Srisurichan]{termpiyakul2005}
+P.~Termpiyakul, R.~Jiraratananon, and S.~Srisurichan.
+\newblock Heat and mass transfer characteristics of a direct contact membrane
+  distillation process for desalination.
+\newblock \emph{Desalination}, 177:\penalty0 133--141, 2005.
+\newblock \doi{10.1016/j.desal.2004.11.019}.
+
+\bibitem[Tang et~al.(2010)Tang, Jia, Zhang, Li, and Cao]{tang2010}
+N.~Tang, Q.~Jia, H.~Zhang, J.~Li, and S.~Cao.
+\newblock Preparation and morphological characterization of narrow pore size
+  distributed polypropylene hydrophobic membranes for vacuum membrane
+  distillation via thermally induced phase separation.
+\newblock \emph{Desalination}, 256:\penalty0 27--36, 2010.
+\newblock \doi{10.1016/j.desal.2010.02.024}.
+
+\bibitem[Pangarkar et~al.(2010)Pangarkar, Thorat, Parjane, and
+  Abhang]{pangarkar2010}
+B.~L. Pangarkar, P.~V. Thorat, S.~B. Parjane, and R.~M. Abhang.
+\newblock Performance evaluation of vacuum membrane distillation for
+  desalination by using a flat sheet membrane.
+\newblock \emph{Desalination and Water Treatment}, 21:\penalty0 328--334, 2010.
+\newblock \doi{10.5004/dwt.2010.1400}.
+
+\bibitem[Fan and Peng(2012)]{fan2012}
+H.~Fan and Y.~Peng.
+\newblock Application of pvdf membranes in desalination and comparison of the
+  vmd and dcmd processes.
+\newblock \emph{Chemical Engineering Science}, 79:\penalty0 94--102, 2012.
+\newblock \doi{10.1016/j.ces.2012.05.052}.
+
+\bibitem[Hou et~al.(2012)Hou, Dai, Wang, Fan, Zhang, and Luan]{hou2012}
+D.~Hou, G.~Dai, J.~Wang, H.~Fan, L.~Zhang, and Z.~Luan.
+\newblock Preparation and characterization of pvdf/nonwoven fabric flat-sheet
+  composite membranes for desalination through direct contact membrane
+  distillation.
+\newblock \emph{Separation and Purification Technology}, 101:\penalty0 1--10,
+  2012.
+\newblock \doi{10.1016/j.seppur.2012.08.031}.
+
+\bibitem[Zhang et~al.(2013)Zhang, Song, Li, Wang, and Wang]{zhang2013}
+J.~Zhang, Z.~Song, B.~Li, Q.~Wang, and S.~Wang.
+\newblock Fabrication and characterization of superhydrophobic poly (vinylidene
+  fluoride) membrane for direct contact membrane distillation.
+\newblock \emph{Desalination}, 324:\penalty0 1--9, 2013.
+\newblock \doi{10.1016/j.desal.2013.05.018}.
+
+\bibitem[Yang et~al.(2014)Yang, Li, Gilron, Kong, Yin, Oren, Linder, and
+  He]{yang2014}
+C.~Yang, X.~Li, J.~Gilron, D.~Kong, Y.~Yin, Y.~Oren, C.~Linder, and T.~He.
+\newblock Cf$_4$ plasma-modified superhydrophobic pvdf membranes for direct
+  contact membrane distillation.
+\newblock \emph{Journal of Membrane Science}, 456:\penalty0 155--161, 2014.
+\newblock \doi{10.1016/j.memsci.2014.01.013}.
+
+\bibitem[Tijing et~al.(2014)Tijing, Woo, Johir, Choi, and Shon]{tijing2014}
+L.~D. Tijing, Y.~C. Woo, M.~A.~H. Johir, J.~Choi, and H.~K. Shon.
+\newblock A novel dual-layer bicomponent electrospun nanofibrous membrane for
+  desalination by direct contact membrane distillation.
+\newblock \emph{Chemical Engineering Journal}, 256:\penalty0 155--159, 2014.
+\newblock \doi{10.1016/j.cej.2014.06.076}.
+
+\bibitem[Efome et~al.(2015)Efome, Baghbanzadeh, Rana, Matsuura, and
+  Lan]{efome2015}
+J.~E. Efome, M.~Baghbanzadeh, D.~Rana, T.~Matsuura, and C.~Q. Lan.
+\newblock Effects of superhydrophobic sio$_2$ nanoparticles on the performance
+  of pvdf flat sheet membranes for vacuum membrane distillation.
+\newblock \emph{Desalination}, 373:\penalty0 47--57, 2015.
+\newblock \doi{10.1016/j.desal.2015.07.002}.
+
+\bibitem[Tijing et~al.(2016)Tijing, Woo, Shim, He, Choi, Kim, and
+  Shon]{tijing2016}
+L.~D. Tijing, Y.~C. Woo, W.~Shim, T.~He, J.~Choi, S.~Kim, and H.~K. Shon.
+\newblock Superhydrophobic nanofiber membrane containing carbon nanotubes for
+  high-performance direct contact membrane distillation.
+\newblock \emph{Journal of Membrane Science}, 502:\penalty0 158--170, 2016.
+\newblock \doi{10.1016/j.memsci.2015.12.014}.
+
+\bibitem[Woo et~al.(2016)Woo, Tijing, Shim, Choi, Kim, He, Drioli, and
+  Shon]{woo2016}
+Y.~C. Woo, L.~D. Tijing, W.~Shim, J.~Choi, S.~Kim, T.~He, E.~Drioli, and H.~K.
+  Shon.
+\newblock Water desalination using graphene-enhanced electrospun nanofiber
+  membrane via air gap membrane distillation.
+\newblock \emph{Journal of Membrane Science}, 520:\penalty0 99--110, 2016.
+\newblock \doi{10.1016/j.memsci.2016.07.049}.
+
+\bibitem[Zhang et~al.(2016)Zhang, Liu, Sun, Li, and Li]{zhang2016}
+H.~Zhang, M.~Liu, D.~Sun, B.~Li, and P.~Li.
+\newblock Evaluation of commercial ptfe membranes for desalination of brine
+  water through vacuum membrane distillation.
+\newblock \emph{Chemical Engineering and Processing: Process Intensification},
+  110:\penalty0 52--63, 2016.
+\newblock \doi{10.1016/j.cep.2016.09.023}.
+
+\bibitem[Hou et~al.(2017)Hou, Lin, Ding, Wang, and Wang]{hou2017}
+D.~Hou, D.~Lin, C.~Ding, D.~Wang, and J.~Wang.
+\newblock Fabrication and characterization of electrospun superhydrophobic
+  pvdf-hfp/sinps hybrid membrane for membrane distillation.
+\newblock \emph{Separation and Purification Technology}, 189:\penalty0 82--89,
+  2017.
+\newblock \doi{10.1016/j.seppur.2017.07.082}.
+
+\bibitem[Zahirifar et~al.(2018)Zahirifar, Karimi-Sabet, Moosavian, Hadi, and
+  Khadiv-Parsi]{zahirifar2018}
+J.~Zahirifar, J.~Karimi-Sabet, S.~M.~A. Moosavian, A.~Hadi, and
+  P.~Khadiv-Parsi.
+\newblock Fabrication of a novel octadecylamine functionalized graphene
+  oxide/pvdf dual-layer flat sheet membrane for desalination via air gap
+  membrane distillation.
+\newblock \emph{Desalination}, 428:\penalty0 227--239, 2018.
+\newblock \doi{10.1016/j.desal.2017.11.028}.
+
+\bibitem[Alsalhy et~al.(2018)Alsalhy, Ibrahim, and Hashim]{alsalhy2018}
+Q.~F. Alsalhy, S.~S. Ibrahim, and F.~A. Hashim.
+\newblock Experimental and theoretical investigation of air gap membrane
+  distillation process for water desalination.
+\newblock \emph{Chemical Engineering Research and Design}, 130:\penalty0
+  95--108, 2018.
+\newblock \doi{10.1016/j.cherd.2017.12.013}.
+
+\bibitem[Chimanlal et~al.(2023)Chimanlal, Nthunya, Mahlangu, Kirkebæk, Ali,
+  Quist-Jensen, and Richards]{chimanlal2023}
+I.~Chimanlal, L.~N. Nthunya, O.~T. Mahlangu, B.~Kirkebæk, A.~Ali, C.~A.
+  Quist-Jensen, and H.~Richards.
+\newblock Nanoparticle-enhanced pvdf flat-sheet membranes for seawater
+  desalination in direct contact membrane distillation.
+\newblock \emph{Membranes}, 13\penalty0 (3):\penalty0 317, 2023.
+\newblock \doi{10.3390/membranes13030317}.
 
 \bibitem[Thomas et~al.(2017)Thomas, Mavukkandy, Loutatidou, and
   Arafat]{thomas2017}
@@ -421,12 +822,15 @@ B.~J. Nelemans and J.~F.~E. Lahaije.
 \newblock Technical Report JCGM 100:2008, Joint Committee for Guides in
   Metrology, 2008.
 
-\bibitem[{[Autores a completar]}(2026)]{jwpe2026}
-{[Autores a completar]}.
-\newblock {[Título a completar]}.
+\bibitem[de~Paoli~Mendes et~al.(2026)de~Paoli~Mendes, Cárdenas,
+  de~Souza~Correa, and Naveira-Cotta]{jwpe2026}
+R.~de~Paoli~Mendes, A.~O. Cárdenas, A.~V. de~Souza~Correa, and C.~P.
+  Naveira-Cotta.
+\newblock A screening framework for membrane selection in produced-water air
+  gap membrane distillation.
 \newblock \emph{Journal of Water Process Engineering}, 94:\penalty0 111317,
   2026.
-\newblock Completar autores, título e DOI antes da submissão.
+\newblock \doi{10.1016/j.jwpe.2026.111317}.
 
 \bibitem[{SGS do Brasil}(2026)]{web_sgs}
 {SGS do Brasil}.

@@ -1,8 +1,8 @@
 - [Usuário: pesquisador AGMD](usuario-pesquisador-agmd.md) — escreve artigo TRL6 em português; Python + Excel; planilhas costumam estar abertas
-- [Pipeline planilhas→artigo](pipeline-planilhas-artigo-trl6.md) — ordem dos scripts (incertezas → pareamento turbina → figuras/tabelas → LaTeX) e backups
+- [Pipeline planilhas→artigo](pipeline-planilhas-artigo-trl6.md) — ordem dos scripts (incertezas → pareamento turbina → figuras/tabelas → PW → A2/A4 → LaTeX) e backups
 - [Convenções das planilhas](convencoes-planilhas-trl6.md) — tempo/volume total = último−primeiro; regime estável PLICA13; log CORREÇÕES laranja
-- [Método de incertezas](metodo-incertezas-trl6.md) — modelo do EES, u_T = √(s²+0,1²), L=H=√área, U95 = t·√(uA²+uB²)
-- [Pendências de dados](pendencias-dados-trl6.md) — banco R1 energizado (calor não só residual), datas erradas do CLP/pareamento turbina, Pt100 0,1 vs 0,27–0,40 K, saturação QIC, FS do FI-01
+- [Método de incertezas](metodo-incertezas-trl6.md) — modelo do EES; sensores pela exatidão de catálogo (normal, sem √3), Pt100 0,30+0,005|T| (0,1 °C só no circuito da turbina); U95 = t·√(uA²+uB²)
+- [Pendências de dados](pendencias-dados-trl6.md) — banco R1 energizado (calor não só residual), datas erradas do CLP/pareamento turbina, Pt100 0,1 vs 0,27–0,40 K, saturação QIC, FS do FI-01, PW (vazão baixa, κ_d por voláteis, laudo SGS), A7 sem dados químicos, H2 reinterpretada por A4; incoerências H2/H3/H5/H6/Tukey a corrigir
 - [Ambiente Windows/Excel/LaTeX](ambiente-windows-excel-latex.md) — Excel COM para recalcular, Pillow, PermissionError, usetex
-- [Estilo do texto do artigo](estilo-texto-artigo.md) — conclusões em prosa, sem listas; enumerar inline
-- [API Elsevier e verificação de referências](api-elsevier-referencias.md) — chave só libera Scopus Search/metadados; o que foi corrigido no refs.bib
+- [Estilo do texto do artigo](estilo-texto-artigo.md) — prosa sem listas; estrutura atual das seções 2.x/3.x; parágrafo final da Introdução; não usar "orçamento"
+- [API Elsevier e verificação de referências](api-elsevier-referencias.md) — chave só libera Scopus Search/metadados; o que foi corrigido no refs.bib; 12 refs MSF/MED/MVC/cristalizadores (14/12)

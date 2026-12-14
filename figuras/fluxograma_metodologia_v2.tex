@@ -1,0 +1,201 @@
+% Fluxograma da metodologia (v2) - compilar com: pdflatex fluxograma_metodologia_v2.tex
+% Cobre as Seções 2.1 a 2.6 da Metodologia e a ligação com o Capítulo 3 (Resultados).
+\documentclass[border=3pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, fit, backgrounds, calc}
+
+% Paleta sóbria, distinguível em daltonismo (tons Okabe-Ito escurecidos) + preenchimentos claros
+\definecolor{cAzul}{HTML}{0B5A8C}    \definecolor{cAzulC}{HTML}{E3EEF6}
+\definecolor{cLar}{HTML}{A6530A}     \definecolor{cLarC}{HTML}{FBEBDD}
+\definecolor{cVerde}{HTML}{1E7457}   \definecolor{cVerdeC}{HTML}{E1F1EA}
+\definecolor{cRoxo}{HTML}{7A3E78}    \definecolor{cRoxoC}{HTML}{F2E6F1}
+\definecolor{cCinza}{HTML}{4A4A4A}   \definecolor{cCinzaC}{HTML}{F1F1F1}
+\definecolor{cFaixa}{HTML}{FAFAFA}
+
+\newcommand{\tit}[1]{\textbf{#1}\\[1.5pt]}
+
+\begin{document}
+\sffamily
+\begin{tikzpicture}[
+  font=\scriptsize,
+  bx/.style   = {draw=cAzul, fill=cAzulC, rounded corners=2pt, line width=0.6pt,
+                 align=flush center, inner sep=3pt, minimum height=#1},
+  bx/.default = 15mm,
+  pw/.style   = {draw=cLar, fill=cLarC},
+  pr/.style   = {draw=cVerde, fill=cVerdeC},
+  an/.style   = {draw=cRoxo, fill=cRoxoC},
+  rs/.style   = {draw=cCinza, fill=cCinzaC},
+  chip/.style = {draw=cRoxo, fill=white, rounded corners=1.5pt, line width=0.5pt,
+                 align=flush center, inner sep=2pt, text width=33.6mm, minimum height=10mm, font=\scriptsize},
+  seta/.style = {-{Stealth[length=2.2mm,width=1.8mm]}, line width=0.7pt, cCinza},
+  setaL/.style= {seta, cLar},
+  setaT/.style= {seta, densely dashed},
+  etapa/.style= {font=\scriptsize\bfseries, text=cCinza, rotate=90, anchor=center, align=center},
+  sec/.style  = {font=\tiny\itshape, text=cCinza, anchor=north east, inner sep=1.5pt},
+]
+
+% =====================================================================
+% 1. INFRAESTRUTURA (Seção 2.1)
+% =====================================================================
+\node[bx, text width=34mm, minimum height=19mm] (turb) at (0,0)
+  {\tit{Fonte de calor residual}
+   Microturbina Bladon MTG12\\(12\,kW, diesel)\\
+   WHRU nos gases de exaustão};
+\node[bx, text width=34mm, minimum height=19mm, right=4mm of turb] (circ)
+  {\tit{Circuito de água quente}
+   Bomba P1, bancos R1/R2,\\torre de resfriamento\\
+   Trocador a placas HX-3.1};
+\node[bx, text width=71.8mm, minimum height=19mm, right=4mm of circ] (skid)
+  {\tit{Skid AGMD em batelada com recirculação}
+   PLICA13: 12,96\,m$^2$, 6 envelopes, 1500\,L/h\\
+   PLICA26: 25,92\,m$^2$, 12 envelopes, 2000\,L/h\\
+   $A_m/\dot V_f$ = 8,64 e 12,96\,m$^2$/(m$^3$/h)\\
+   $T_{1.4}$ = 80\,°C controlada; $T_{1.2}$ = 30--40\,°C livre};
+\draw[seta] (turb) -- (circ);
+\draw[seta] (circ) -- (skid);
+\node[bx, text width=152mm, minimum height=7mm, anchor=north west] (instr) at ($(turb.south west)+(0,-4mm)$)
+  {\textbf{Instrumentação e incerteza tipo B} ($u_B = a/\sqrt{3}$)\\
+   Pt100 (TIC-1.2, TI-1.3, TIC-1.4, TI-1.5), vazão FIC-1.1, condutividades QIC-1.1 e QI-4.1,\\
+   pressões PI-1.2, PI-1.4 e PI-4.1, tanque de medição T-4.1 de 3,60\,L; sensores do circuito da turbina (TI, FI, PI)};
+\draw[seta] (skid.south) -- (skid.south |- instr.north);
+
+% =====================================================================
+% 2. ENSAIOS E DADOS (Seções 2.2 e 2.3)
+% =====================================================================
+\node[bx, text width=72mm, minimum height=19mm, below=8mm of instr.south west, anchor=north west] (c1)
+  {\tit{Campanha 1 -- Salmoura sintética (NaCl)}
+   Fatorial 2 módulos $\times$ 5 salinidades (35, 85, 135, 185, 235\,g/L)\\
+   $\times$ 3 réplicas da curva completa $\Rightarrow$ 30 ensaios\\
+   Solução nova por ensaio; lavagem entre ensaios};
+\node[bx, pw, text width=72mm, minimum height=19mm, below=8mm of instr.south east, anchor=north east] (c2)
+  {\tit{Campanha 2 -- Água de produção real}
+   FPSO da Bacia de Campos (corrente de descarte/reinjeção)\\
+   PLICA26, mesmas condições da Campanha 1 $\Rightarrow$ 3 ensaios\\
+   Comparação com a curva sintética na salinidade equivalente};
+\draw[seta] (instr.south -| c1.north) -- (c1.north);
+\draw[seta] (instr.south -| c2.north) -- (c2.north);
+
+\node[bx, text width=72mm, minimum height=11mm, below=5mm of c1] (daq)
+  {\tit{Aquisição contínua (CLP/IHM, ambas as campanhas)}
+   Registro a cada 10\,s; pareamento com os registros da turbina};
+\node[bx, pw, text width=72mm, minimum height=11mm, below=5mm of c2] (quim)
+  {\tit{Caracterização química (laboratório SGS)}
+   3 amostras da alimentação e 3 do destilado: íons, orgânicos, BTEX, NH$_3$};
+\draw[seta] (c1) -- (daq);
+\draw[seta] (c2) -- (quim);
+\draw[setaL] (c2.west) -- ++(-3mm,0) |- (daq.east);
+
+% =====================================================================
+% 3. PROCESSAMENTO (Seções 2.3 a 2.5)
+% =====================================================================
+\node[bx, pr, text width=45.6mm, minimum height=21mm, below=8mm of daq.south west, anchor=north west] (reg)
+  {\tit{Regime estacionário}
+   Janela válida se:\\
+   $\dot V_f$ dentro de $\pm$5\,\% do nominal\\
+   TIC-1.4 $\geq$ 75\,°C\\
+   produção contínua ($J>0$)};
+\node[bx, pr, text width=45.6mm, minimum height=21mm, right=5.5mm of reg] (ind)
+  {\tit{Indicadores de desempenho}
+   $J$, $\dot Q_{in}$, GOR, STEC, $SR$, $\kappa_d$\\
+   $\Delta T_{\mathrm{ef}}$, balanço de energia, $\Delta P$\\
+   Propriedades: Sharqawy\\(até 120\,g/kg) e Pitzer};
+\node[bx, pr, text width=45.6mm, minimum height=21mm, right=5.5mm of ind] (est)
+  {\tit{Incerteza e estatística}
+   GUM: $u_A$ (réplicas) + $u_B$\\
+   $U_{95} = t_{0,95;2}\sqrt{u_A^2+u_B^2}$\\
+   ANOVA 2 fatores + Tukey\\ ANCOVA (covariável $T_{1.2}$)\\
+   Shapiro-Wilk, Levene, $\eta_p^2$};
+\draw[seta] (daq.south -| reg.north) -- (reg.north);
+\draw[seta] (reg) -- (ind);
+\draw[seta] (ind) -- (est);
+
+% =====================================================================
+% 4. HIPÓTESES E ANÁLISES (Seções 2.5 e 2.6)
+% =====================================================================
+\node[bx, an, align=flush left, text width=40mm, minimum height=44mm, below=8mm of reg.south west, anchor=north west] (hip)
+  {\textbf{Hipóteses H1--H6}\\[3pt]
+   \textit{Núcleo científico}\\
+   H1 troca GOR $\times$ fluxo\\
+   H2 força motriz e salinidade\\
+   H3 interação módulo $\times$ salinidade\\[2pt]
+   \textit{Núcleo de engenharia}\\
+   H4 rejeição $>$ 99\,\%\\
+   H5 STEC e calor residual\\
+   H6 janela hidráulica (600\,mbar)};
+
+\node[chip, right=4mm of hip.north east, anchor=north west, yshift=-6.5mm] (a1) {A1 Salinidade crítica\\de inversão $S^*$};
+\node[chip, right=1.5mm of a1] (a2) {A2 Vazão por envelope\\(modelo 1D calibrado)};
+\node[chip, right=1.5mm of a2] (a3) {A3 Atividade da água};
+\node[chip, below=1.5mm of a1] (a4) {A4 Polarização de\\temperatura e concentração};
+\node[chip, below=1.5mm of a2] (a5) {A5 Rendimento do\\calor residual ($\eta_{rec}$)};
+\node[chip, below=1.5mm of a3] (a6) {A6 $\kappa_d$ como diagnóstico\\de molhamento};
+\node[chip, below=1.5mm of a4, draw=cLar] (a7) {A7 Voláteis no destilado\\da água de produção};
+\node[chip, below=1.5mm of a5, draw=cLar] (a8) {A8 Fator de matriz $f_{PW}$};
+\node[chip, below=1.5mm of a6] (a9) {A9 Tendência temporal\\e limpeza (CIP)};
+\begin{scope}[on background layer]
+  \node[draw=cRoxo, fill=cRoxoC, rounded corners=2pt, line width=0.6pt, inner sep=2mm,
+        fit=(a1)(a3)(a9), yshift=2.5mm, inner ysep=4.5mm] (anbox) {};
+\end{scope}
+\node[font=\scriptsize\bfseries, anchor=north] at (anbox.north) {Análises complementares A1--A9 (sem novos ensaios)};
+
+\node[bx, an, text width=152mm, minimum height=9mm, below=4mm of hip.south west, anchor=north west] (dim)
+  {\textbf{Estabilidade e dimensionamento:} $CV_{int}$, $CV_{rep}$, inclinação $\beta$ de $\kappa_d$, fluxo normalizado $J^*$\\
+   Área $A_{req} = \int \dot V_0 S_0/(S^2 f_{PW} J)\,\mathrm{d}S$ e calor $\dot Q_{req} = \int \dot V_0 S_0\,\mathrm{STEC}/S^2\,\mathrm{d}S$};
+
+\draw[seta] (est.south) -- ++(0,-3.5mm) -| (hip.north);
+\draw[seta] (est.south) -- (est.south |- anbox.north);
+\draw[setaL] (quim.east) -- ++(2.5mm,0) |- (anbox.east);
+
+% =====================================================================
+% 5. RESULTADOS (Capítulo 3)
+% =====================================================================
+\node[bx, rs, text width=27.1mm, minimum height=14mm, below=8mm of dim.south west, anchor=north west] (r1)
+  {\tit{Campanha 1}Teste de H1--H6\\(Seção 3.2)};
+\node[bx, rs, text width=27.1mm, minimum height=14mm, right=2mm of r1] (r2)
+  {\tit{Campanha 2}Água de produção\\(Seção 3.3)};
+\node[bx, rs, text width=27.1mm, minimum height=14mm, right=2mm of r2] (r3)
+  {\tit{Análises A1--A9}Parâmetros de projeto\\(Seção 3.4)};
+\node[bx, rs, text width=27.1mm, minimum height=14mm, right=2mm of r3] (r4)
+  {\tit{Posicionamento}Frente à literatura\\(Seção 3.5)};
+\node[bx, rs, text width=27.1mm, minimum height=14mm, right=2mm of r4, line width=1pt] (r5)
+  {\tit{Síntese}Lacunas L1--L3,\\questões D1 e D2\\(Seção 3.6)};
+\foreach \r in {r1,r2,r3,r4,r5}{\draw[seta] (dim.south -| \r.north) -- (\r.north);}
+
+% =====================================================================
+% Faixas das etapas e referências às seções
+% =====================================================================
+\begin{scope}[on background layer]
+  \foreach \a/\b/\n in {turb/instr/f1, c1/quim/f2, reg/est/f3, hip/dim/f4, r1/r5/f5}{
+    \node[fill=cFaixa, draw=black!12, rounded corners=3pt, inner sep=2.2mm, fit=(\a)(\b)(instr.west |- \a.north)(instr.east |- \b.south)] (\n) {};
+  }
+  \node[fill=cFaixa, draw=black!12, rounded corners=3pt, inner sep=2.2mm, fit=(hip)(anbox)(dim)(instr.west |- hip.north)(instr.east |- dim.south)] (f4) {};
+\end{scope}
+\foreach \f/\t in {f1/Infraestrutura, f2/Ensaios\\e dados, f3/Processa-\\mento, f4/Hipóteses\\e análises, f5/Resultados}{
+  \node[etapa] at ($(\f.west)+(-4mm,0)$) {\t};
+}
+\node[sec] at (f1.north east) {Seção 2.1};
+\node[sec] at (f2.north east) {Seções 2.2 e 2.3};
+\node[sec] at (f3.north east) {Seções 2.3 a 2.5};
+\node[sec] at (f4.north east) {Seções 2.5 e 2.6};
+\node[sec] at (f5.north east) {Capítulo 3};
+
+% =====================================================================
+% Legenda
+% =====================================================================
+\node[draw=cAzul, fill=cAzulC, minimum width=4mm, minimum height=2.6mm, below=4mm of f5.south west, anchor=north west, xshift=2mm] (l1) {};
+\node[right=1mm of l1] (t1) {Planta e salmoura sintética};
+\node[draw=cLar, fill=cLarC, minimum width=4mm, minimum height=2.6mm, right=4mm of t1] (l2) {};
+\node[right=1mm of l2] (t2) {Água de produção real};
+\node[draw=cVerde, fill=cVerdeC, minimum width=4mm, minimum height=2.6mm, right=4mm of t2] (l3) {};
+\node[right=1mm of l3] (t3) {Tratamento dos dados};
+\node[draw=cRoxo, fill=cRoxoC, minimum width=4mm, minimum height=2.6mm, right=4mm of t3] (l4) {};
+\node[right=1mm of l4] (t4) {Hipóteses e análises};
+\node[draw=cCinza, fill=cCinzaC, minimum width=4mm, minimum height=2.6mm, right=4mm of t4] (l5) {};
+\node[right=1mm of l5] {Resultados};
+
+\end{tikzpicture}
+\end{document}
