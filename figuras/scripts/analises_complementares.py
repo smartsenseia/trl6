@@ -70,7 +70,7 @@ def a3(df, R):
     salvar(fig, "fig_excesso_fluxo")
 
     # tabela
-    L = [r"\begin{tabular}{@{}llcccccc@{}}", r"\toprule",
+    L = [r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc@{}}", r"\toprule",
          r"Módulo & $S$ [g\,L$^{-1}$] & $J(S)/J(35)$ & $p_v(S)/p_v(35)$ & $\varepsilon(S)$ & $\varepsilon$/perda [\%] & $\Delta T_{\mathrm{eb}}$ [K] & $\Delta T_{\mathrm{eb}}/\overline{\Delta T}$ [\%] \\",
          r"\midrule"]
     for mod in D.ARQ:
@@ -79,7 +79,7 @@ def a3(df, R):
             L.append((mod if i == 0 else "") + f" & {r.S} & {pm(r.Jrel, r.U)} & ${n(1 - r.perda_aw, 3)}$ & {pm(r.eps, r.U)} & "
                      f"${n(100 * r.frac_eps, 0)}$ & ${n(r.BPE, 2)}$ & ${n(r.fBPE, 0)}$" + r" \\")
         L.append(r"\midrule" if mod == "PLICA13" else r"\bottomrule")
-    L.append(r"\end{tabular}")
+    L.append(r"\end{tabular*}")
     G.escrever("tab_excesso", "\n".join(L) + "\n")
     return A
 
@@ -185,7 +185,7 @@ def d1d2(df, alvos=(100, 150, 200, 235), n_boot=4000, S0=35):
     fig.tight_layout(w_pad=2)
     salvar(fig, "fig_dimensionamento")
 
-    L = [r"\begin{tabular}{@{}cccccc@{}}", r"\toprule",
+    L = [r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccc@{}}", r"\toprule",
          r"\multirow{2}{*}{$S_f$ [g\,L$^{-1}$]} & Destilado & \multicolumn{2}{c}{$A_{req}$ [m$^2$]} & \multicolumn{2}{c}{$\dot Q_{req}$ [kW]} \\",
          r"\cmidrule(lr){3-4}\cmidrule(l){5-6}",
          r" & [m$^3$\,h$^{-1}$] & PLICA26 & PLICA13 & PLICA26 & PLICA13 \\", r"\midrule"]
@@ -196,7 +196,7 @@ def d1d2(df, alvos=(100, 150, 200, 235), n_boot=4000, S0=35):
                 r = R[(R.modulo == mod) & (R.Sf == Sf)].iloc[0]
                 c.append(f"${n(r[v], 0)}$ ({n(r[v + '_lo'], 0)}--{n(r[v + '_hi'], 0)})")
         L.append(f"{Sf} & ${n(1 - 35 / Sf, 3)}$ & " + " & ".join(c) + r" \\")
-    L += [r"\bottomrule", r"\end{tabular}"]
+    L += [r"\bottomrule", r"\end{tabular*}"]
     G.escrever("tab_dimensionamento", "\n".join(L) + "\n")
     return R
 

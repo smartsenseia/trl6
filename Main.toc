@@ -1,64 +1,36 @@
 \babel@toc {english}{}\relax 
 \babel@toc {brazil}{}\relax 
-\contentsline {section}{Nomenclatura}{4}{section*.2}%
-\contentsline {section}{\numberline {1}Introdução}{6}{section.1}%
-\contentsline {section}{\numberline {2}Metodologia}{7}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Aparato Experimental}{8}{subsection.2.1}%
-\contentsline {subsubsection}{\numberline {2.1.1}Princípio de Funcionamento e Construção dos Módulos AGMD}{12}{subsubsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.2}Matriz Experimental e Procedimento Operacional}{13}{subsection.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.1}Campanha 1: Salmoura Sintética}{18}{subsubsection.2.2.1}%
-\contentsline {subsubsection}{\numberline {2.2.2}Campanha 2: Água de Produção Real}{18}{subsubsection.2.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.3}Caracterização Química da Água de Produção e do Destilado}{19}{subsubsection.2.2.3}%
-\contentsline {subsection}{\numberline {2.3}Indicadores de Desempenho e Propriedades Termofísicas}{21}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Análise de Incertezas e Tratamento Estatístico}{21}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Análises Complementares}{22}{subsection.2.5}%
-\contentsline {subsubsection}{\numberline {2.5.1}A1 -- Salinidade crítica de inversão}{22}{subsubsection.2.5.1}%
-\contentsline {subsubsection}{\numberline {2.5.2}A2 -- Efeito da área e da vazão por envelope}{23}{subsubsection.2.5.2}%
-\contentsline {subsubsection}{\numberline {2.5.3}A3 -- Queda de fluxo pela atividade da água}{23}{subsubsection.2.5.3}%
-\contentsline {subsubsection}{\numberline {2.5.4}A4 -- Polarização de temperatura e de concentração}{23}{subsubsection.2.5.4}%
-\contentsline {subsubsection}{\numberline {2.5.5}A5 -- Rendimento do calor residual}{24}{subsubsection.2.5.5}%
-\contentsline {subsubsection}{\numberline {2.5.6}A6 -- Condutividade do destilado como diagnóstico de molhamento}{24}{subsubsection.2.5.6}%
-\contentsline {subsubsection}{\numberline {2.5.7}A7 -- Contribuição de voláteis ao destilado da água de produção}{24}{subsubsection.2.5.7}%
-\contentsline {subsubsection}{\numberline {2.5.8}A8 -- Fator de correção para água de produção}{24}{subsubsection.2.5.8}%
-\contentsline {subsubsection}{\numberline {2.5.9}A9 -- Tendência temporal e limpeza}{25}{subsubsection.2.5.9}%
-\contentsline {subsubsection}{\numberline {2.5.10}Indicadores de estabilidade e dimensionamento}{25}{subsubsection.2.5.10}%
-\contentsline {paragraph}{Indicadores de estabilidade.}{25}{section*.15}%
-\contentsline {paragraph}{Área de membrana para concentração.}{25}{section*.16}%
-\contentsline {paragraph}{Calor residual necessário.}{25}{section*.17}%
-\contentsline {section}{\numberline {3}Resultados e Discussão}{25}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Condições Operacionais e Regime Estacionário}{25}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Incertezas de Medição}{26}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Campanha 1: Salmoura Sintética (H1 a H6)}{26}{subsection.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.1}H1 -- Troca entre GOR e Fluxo}{26}{subsubsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.2}H2 -- Consumo da Força Motriz pela Elevação do Ponto de Ebulição}{26}{subsubsection.3.3.2}%
-\contentsline {subsubsection}{\numberline {3.3.3}H3 -- Interação Módulo $\times $ Salinidade e Inversão do Fluxo}{29}{subsubsection.3.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.4}H4 -- Qualidade do Destilado Fora de Catálogo}{29}{subsubsection.3.3.4}%
-\contentsline {subsubsection}{\numberline {3.3.5}H5 -- Rendimento do Calor Residual e STEC}{30}{subsubsection.3.3.5}%
-\contentsline {subsubsection}{\numberline {3.3.6}H6 -- Janela Hidráulica Segura}{31}{subsubsection.3.3.6}%
-\contentsline {subsubsection}{\numberline {3.3.7}Síntese Estatística da Campanha 1}{31}{subsubsection.3.3.7}%
-\contentsline {subsection}{\numberline {3.4}Campanha 2: Água de Produção Real}{31}{subsection.3.4}%
-\contentsline {subsubsection}{\numberline {3.4.1}Desempenho do Módulo}{31}{subsubsection.3.4.1}%
+\contentsline {section}{Nomenclatura}{3}{section*.2}%
+\contentsline {section}{\numberline {1}Introdução}{5}{section.1}%
+\contentsline {section}{\numberline {2}Metodologia}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Aparato Experimental}{9}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Princípio de Funcionamento e Construção dos Módulos AGMD}{13}{subsubsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.2}Matriz Experimental e Procedimento Operacional}{14}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Campanha 1: Salmoura Sintética}{19}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Campanha 2: Água de Produção Real}{19}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Caracterização Química da Água de Produção e do Destilado}{20}{subsubsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.3}Indicadores de Desempenho e Propriedades Termofísicas}{22}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Análise de Incertezas e Tratamento Estatístico}{22}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Análises Complementares}{23}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Resultados e Discussão}{27}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Condições Operacionais e Regime Estacionário}{27}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Incertezas de Medição}{27}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Campanha 1: Salmoura Sintética (H1 a H6)}{29}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}H1 -- Troca entre GOR e Fluxo}{29}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}H2 -- Consumo da Força Motriz pela Elevação do Ponto de Ebulição}{29}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}H3 -- Interação Módulo $\times $ Salinidade e Inversão do Fluxo}{31}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}H4 -- Qualidade do Destilado Fora de Catálogo}{31}{subsubsection.3.3.4}%
+\contentsline {subsubsection}{\numberline {3.3.5}H5 -- Rendimento do Calor Residual e STEC}{31}{subsubsection.3.3.5}%
+\contentsline {subsubsection}{\numberline {3.3.6}H6 -- Janela Hidráulica Segura}{33}{subsubsection.3.3.6}%
+\contentsline {subsubsection}{\numberline {3.3.7}Síntese Estatística da Campanha 1}{33}{subsubsection.3.3.7}%
+\contentsline {subsection}{\numberline {3.4}Campanha 2: Água de Produção Real}{34}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Desempenho do Módulo}{34}{subsubsection.3.4.1}%
 \contentsline {subsubsection}{\numberline {3.4.2}Caracterização Química da Alimentação e do Destilado}{34}{subsubsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.5}Análises Complementares}{34}{subsection.3.5}%
-\contentsline {subsubsection}{\numberline {3.5.1}A1 -- Salinidade Crítica de Inversão}{34}{subsubsection.3.5.1}%
-\contentsline {subsubsection}{\numberline {3.5.2}A2 -- Efeito da Área e da Vazão por Envelope}{34}{subsubsection.3.5.2}%
-\contentsline {subsubsection}{\numberline {3.5.3}A3 -- Queda de Fluxo pela Atividade da Água}{36}{subsubsection.3.5.3}%
-\contentsline {subsubsection}{\numberline {3.5.4}A4 -- Polarização de Temperatura e de Concentração}{36}{subsubsection.3.5.4}%
-\contentsline {subsubsection}{\numberline {3.5.5}A5 -- Rendimento do Calor Residual}{37}{subsubsection.3.5.5}%
-\contentsline {subsubsection}{\numberline {3.5.6}A6 -- Condutividade do Destilado como Diagnóstico de Molhamento}{38}{subsubsection.3.5.6}%
-\contentsline {subsubsection}{\numberline {3.5.7}A7 -- Contribuição de Voláteis ao Destilado da Água de Produção}{39}{subsubsection.3.5.7}%
-\contentsline {subsubsection}{\numberline {3.5.8}A8 -- Fator de Correção para Água de Produção}{39}{subsubsection.3.5.8}%
-\contentsline {subsubsection}{\numberline {3.5.9}A9 -- Tendência Temporal e Limpeza}{39}{subsubsection.3.5.9}%
-\contentsline {subsection}{\numberline {3.6}Posicionamento Frente à Literatura}{39}{subsection.3.6}%
-\contentsline {subsection}{\numberline {3.7}Síntese: Resposta às Lacunas da Literatura e às Questões de Dimensionamento}{40}{subsection.3.7}%
-\contentsline {subsubsection}{\numberline {3.7.1}L1 -- Desempenho acima de \SI {150}{\gram \per \liter } com Réplicas e Incerteza}{41}{subsubsection.3.7.1}%
-\contentsline {subsubsection}{\numberline {3.7.2}L2 -- Efeito do Aumento de Área além do Fluxo}{42}{subsubsection.3.7.2}%
-\contentsline {subsubsection}{\numberline {3.7.3}L3 -- Salmoura Sintética contra Água de Produção na Mesma Planta}{42}{subsubsection.3.7.3}%
-\contentsline {subsubsection}{\numberline {3.7.4}D1 e D2 -- Área de Membrana e Calor Residual para Tratar Água de Produção}{43}{subsubsection.3.7.4}%
-\contentsline {subsubsection}{\numberline {3.7.5}Contribuição do Estudo}{44}{subsubsection.3.7.5}%
+\contentsline {subsection}{\numberline {3.5}Análises Complementares}{37}{subsection.3.5}%
 \contentsline {section}{\numberline {4}Conclusões}{44}{section.4}%
-\contentsline {section}{Agradecimentos}{45}{section*.48}%
-\contentsline {section}{Declaração de Conflito de Interesses}{45}{section*.49}%
-\contentsline {section}{Contribuição dos Autores}{45}{section*.50}%
-\contentsline {section}{\numberline {A}Material Suplementar e Dados Detalhados dos Ensaios}{53}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}Pareamento dos Registros do Skid e do Circuito da Turbina}{55}{subsection.A.1}%
+\contentsline {section}{Agradecimentos}{46}{section*.64}%
+\contentsline {section}{Financiamento}{46}{section*.65}%
+\contentsline {section}{Declaração de Conflito de Interesses}{46}{section*.66}%
+\contentsline {section}{Contribuição dos Autores (CRediT)}{46}{section*.67}%
+\contentsline {section}{\numberline {A}Material Suplementar e Dados Detalhados dos Ensaios}{55}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Pareamento dos Registros do Skid e do Circuito da Turbina}{57}{subsection.A.1}%

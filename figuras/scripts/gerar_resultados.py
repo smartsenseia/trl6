@@ -552,7 +552,7 @@ def tab_pareamento(df):
     if not D.ARQ_PAREAMENTO.exists():
         return
     P = pd.read_csv(D.ARQ_PAREAMENTO, sep=";", decimal=",", parse_dates=["inicio_skid", "inicio_turbina"])
-    L = [r"\begin{tabular}{@{}llllrrl@{}}", r"\toprule",
+    L = [r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllrrl@{}}", r"\toprule",
          r"Módulo & Ensaio & Data do CLP & Data na turbina & Defasagem [min] & Escore & Confiança \\", r"\midrule"]
     for mod in D.ARQ:
         d = P[P.modulo == mod]
@@ -563,12 +563,12 @@ def tab_pareamento(df):
             L.append((mod if i == 0 else "") + f" & {r.ensaio.replace('_', chr(92) + '_')} & {r.inicio_skid:%d/%m/%Y} & "
                      f"{r.inicio_turbina:%d/%m/%Y} & ${n(int(round(defas)) or 0, 0)}$ & {esc} & {r.confianca}" + r" \\")
         L.append(r"\midrule" if mod == "PLICA13" else r"\bottomrule")
-    L.append(r"\end{tabular}")
+    L.append(r"\end{tabular*}")
     escrever("tab_pareamento", "\n".join(L) + "\n")
 
 
 def tab_l1(R):
-    L = [r"\begin{tabular}{@{}llccccc@{}}", r"\toprule",
+    L = [r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc@{}}", r"\toprule",
          r"Módulo & $S$ [g\,L$^{-1}$] & $J \pm U_{95}$ [L\,m$^{-2}$\,h$^{-1}$] & GOR $\pm U_{95}$ & STEC $\pm U_{95}$ [kWh\,m$^{-3}$] & $SR \pm U_{95}$ [\%] & $CV_{rep}$ de $J$ [\%] \\",
          r"\midrule"]
     for mod in ("PLICA26", "PLICA13"):
@@ -578,7 +578,7 @@ def tab_l1(R):
                      f"{pm(g('STEC').media, g('STEC').U95)} & {pm(g('SR').media, g('SR').U95)} & ${n(g('J').CV_rep, 1)}$" + r" \\")
         if mod == "PLICA26":
             L.append(r"\midrule")
-    L += [r"\bottomrule", r"\end{tabular}"]
+    L += [r"\bottomrule", r"\end{tabular*}"]
     escrever("tab_l1", "\n".join(L) + "\n")
 
 
@@ -660,6 +660,12 @@ def macros(df, R, crit, an, anc):
     m = {
         "Sstar": n(crit["S_star"], 0), "SstarICa": n(crit["ic"][0], 0), "SstarICb": n(crit["ic"][1], 0),
         "SstarFrac": n(100 * crit["frac_cruza"], 0),
+        # médias que entram na Eq. eq:sstar (A1): J a 185 e 235 g/L e ΔJ = J26 − J13
+        "SstarJtrezeA": n(crit["medias"][("PLICA13", 185)], 2), "SstarJvinteA": n(crit["medias"][("PLICA26", 185)], 2),
+        "SstarJtrezeB": n(crit["medias"][("PLICA13", 235)], 2), "SstarJvinteB": n(crit["medias"][("PLICA26", 235)], 2),
+        "SstarDJa": n(crit["medias"][("PLICA26", 185)] - crit["medias"][("PLICA13", 185)], 2),
+        "SstarDJb": n(crit["medias"][("PLICA26", 235)] - crit["medias"][("PLICA13", 235)], 2),
+        "SstarFracSem": n(100 * (1 - crit["frac_cruza"]), 0),
         "AncovaF": n(i.F, 1), "AncovaP": "<0{,}001" if i["PR(>F)"] < 0.001 else n(i["PR(>F)"], 3), "AncovaEta": n(i.eta_p2, 2),
         "AncovaTp": n(anc.loc["T12", "PR(>F)"], 2),
         "BalMin": n(df.balanco.min(), 3), "BalMax": n(df.balanco.max(), 3),

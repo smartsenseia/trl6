@@ -256,7 +256,7 @@ def tab_ensaios(pw, P):
 
 
 def tab_fpw(F):
-    L = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
+    L = [r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}", r"\toprule",
          r"Indicador & Água de produção & Sintética em $S_{eq}$ & Sintética a 35 g\,L$^{-1}$ & "
          r"$f_{PW}$ em $S_{eq}$ & $f_{PW}$ a 35 g\,L$^{-1}$ \\", r"\midrule"]
     for rot, k in ((r"$J$ [L\,m$^{-2}$\,h$^{-1}$]", "J"), (r"GOR [--]", "GOR"), (r"STEC [kWh\,m$^{-3}$]", "STEC"),
@@ -264,7 +264,7 @@ def tab_fpw(F):
         v = F[k]
         L.append(rf"{rot} & {G.pm(*v['pw'])} & {G.pm(*v['seq'])} & {G.pm(*v['35'])} & "
                  rf"{G.pm(*v['f_seq'], 2 if k != 'kd' else 0)} & {G.pm(*v['f_35'], 2 if k != 'kd' else 0)} \\")
-    L += [r"\bottomrule", r"\end{tabular}"]
+    L += [r"\bottomrule", r"\end{tabular*}"]
     G.escrever("tab_fpw", "\n".join(L))
 
 

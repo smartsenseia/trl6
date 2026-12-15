@@ -306,13 +306,14 @@ def salinidade_critica(df, n_boot=20000, semente=1):
             return np.nan
         return 185 + 50 * (-d185) / (d235 - d185)
 
-    s_star = raiz({k: v.mean() for k, v in cel.items()})
+    medias = {k: v.mean() for k, v in cel.items()}
+    s_star = raiz(medias)
     boot = []
     for _ in range(n_boot):
         boot.append(raiz({k: rng.choice(v, len(v), replace=True).mean() for k, v in cel.items()}))
     boot = np.array(boot)
     validos = boot[~np.isnan(boot)]
-    return dict(S_star=s_star, ic=np.percentile(validos, [2.5, 97.5]), frac_cruza=len(validos) / n_boot)
+    return dict(S_star=s_star, ic=np.percentile(validos, [2.5, 97.5]), frac_cruza=len(validos) / n_boot, medias=medias)
 
 
 # ----------------------------------------------------------------------------- atividade da água e BPE (A3/H2)
