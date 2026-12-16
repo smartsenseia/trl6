@@ -259,8 +259,8 @@ def tab_fpw(F):
     L = [r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}", r"\toprule",
          r"Indicador & Água de produção & Sintética em $S_{eq}$ & Sintética a 35 g\,L$^{-1}$ & "
          r"$f_{PW}$ em $S_{eq}$ & $f_{PW}$ a 35 g\,L$^{-1}$ \\", r"\midrule"]
-    for rot, k in ((r"$J$ [L\,m$^{-2}$\,h$^{-1}$]", "J"), (r"GOR [--]", "GOR"), (r"STEC [kWh\,m$^{-3}$]", "STEC"),
-                   (r"$\kappa_d$ [$\mu$S\,cm$^{-1}$]", "kd")):
+    # GOR e STEC saíram da tabela (16/12/2026): U95 maior que o próprio fator, sem poder de detecção
+    for rot, k in ((r"$J$ [L\,m$^{-2}$\,h$^{-1}$]", "J"), (r"$\kappa_d$ [$\mu$S\,cm$^{-1}$]", "kd")):
         v = F[k]
         L.append(rf"{rot} & {G.pm(*v['pw'])} & {G.pm(*v['seq'])} & {G.pm(*v['35'])} & "
                  rf"{G.pm(*v['f_seq'], 2 if k != 'kd' else 0)} & {G.pm(*v['f_35'], 2 if k != 'kd' else 0)} \\")

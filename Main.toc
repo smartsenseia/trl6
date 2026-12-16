@@ -5,7 +5,7 @@
 \contentsline {section}{\numberline {2}Metodologia}{6}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Aparato Experimental}{9}{subsection.2.1}%
 \contentsline {subsubsection}{\numberline {2.1.1}Princípio de Funcionamento e Construção dos Módulos AGMD}{13}{subsubsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.2}Matriz Experimental e Procedimento Operacional}{14}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.2}Matriz Experimental e Procedimento Operacional}{17}{subsection.2.2}%
 \contentsline {subsubsection}{\numberline {2.2.1}Campanha 1: Salmoura Sintética}{19}{subsubsection.2.2.1}%
 \contentsline {subsubsection}{\numberline {2.2.2}Campanha 2: Água de Produção Real}{19}{subsubsection.2.2.2}%
 \contentsline {subsubsection}{\numberline {2.2.3}Caracterização Química da Água de Produção e do Destilado}{20}{subsubsection.2.2.3}%
@@ -27,10 +27,10 @@
 \contentsline {subsubsection}{\numberline {3.4.1}Desempenho do Módulo}{34}{subsubsection.3.4.1}%
 \contentsline {subsubsection}{\numberline {3.4.2}Caracterização Química da Alimentação e do Destilado}{34}{subsubsection.3.4.2}%
 \contentsline {subsection}{\numberline {3.5}Análises Complementares}{37}{subsection.3.5}%
-\contentsline {section}{\numberline {4}Conclusões}{44}{section.4}%
-\contentsline {section}{Agradecimentos}{46}{section*.64}%
-\contentsline {section}{Financiamento}{46}{section*.65}%
-\contentsline {section}{Declaração de Conflito de Interesses}{46}{section*.66}%
-\contentsline {section}{Contribuição dos Autores (CRediT)}{46}{section*.67}%
-\contentsline {section}{\numberline {A}Material Suplementar e Dados Detalhados dos Ensaios}{55}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}Pareamento dos Registros do Skid e do Circuito da Turbina}{57}{subsection.A.1}%
+\contentsline {section}{\numberline {4}Conclusões}{43}{section.4}%
+\contentsline {section}{Agradecimentos}{45}{section*.62}%
+\contentsline {section}{Financiamento}{45}{section*.63}%
+\contentsline {section}{Declaração de Conflito de Interesses}{45}{section*.64}%
+\contentsline {section}{Contribuição dos Autores (CRediT)}{46}{section*.65}%
+\contentsline {section}{\numberline {A}Material Suplementar e Dados Detalhados dos Ensaios}{54}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Pareamento dos Registros do Skid e do Circuito da Turbina}{56}{subsection.A.1}%

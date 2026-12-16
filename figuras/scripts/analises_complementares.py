@@ -1,8 +1,8 @@
 """Análises complementares possíveis com os dados da Campanha 1 (A3, A6, A9, L2, D1/D2).
 
 Uso (na raiz do projeto):   python figuras/scripts/analises_complementares.py
-Gera: figuras/fig_excesso_fluxo.pdf (F13), fig_tendencia_fluxo.pdf (F15), fig_dimensionamento.pdf (F17);
-      tabelas/tab_excesso.tex, tabelas/tab_dimensionamento.tex e tabelas/valores_analises.tex (macros \va...).
+Gera: figuras/fig_tendencia_fluxo.pdf (F15), fig_dimensionamento.pdf (F17);
+      tabelas/tab_dimensionamento.tex e tabelas/valores_analises.tex (macros \va...).
 """
 from __future__ import annotations
 
@@ -47,40 +47,8 @@ def a3(df, R):
     fb = df.groupby(["modulo", "S"])[["BPE", "dT", "fBPE"]].mean().reset_index()
     A = A.merge(fb, on=["modulo", "S"])
 
-    # figura F13
-    fig, ax = plt.subplots(figsize=(G.W2, 2.9))
-    w = 9
-    for k, mod in enumerate(D.ARQ):
-        a = A[(A.modulo == mod) & (A.S > 35)]
-        x = a.S + (-w / 2 - 0.5 if mod == "PLICA13" else w / 2 + 0.5)
-        ax.bar(x, 100 * a.perda_aw, w, color=COR[mod], alpha=0.35, edgecolor="white", lw=0.8)
-        ax.bar(x, 100 * a.eps, w, bottom=100 * a.perda_aw, color=COR[mod], edgecolor="white", lw=0.8,
-               label=ROT[mod])
-        ax.errorbar(x, 100 * a.perda, yerr=100 * a.U, fmt="none", ecolor=TINTA, elinewidth=0.7, capsize=2)
-    from matplotlib.patches import Patch
-    h, l = ax.get_legend_handles_labels()
-    h += [Patch(facecolor=TINTA2, alpha=0.35, edgecolor="none"), Patch(facecolor=TINTA2, edgecolor="none")]
-    l += [r"parte explicada pela atividade da água (claro)", r"excesso $\varepsilon(S)$ (escuro)"]
-    ax.set_xticks(SAL[1:])
-    ax.set_xlim(60, 260)
-    eixo(ax, ylabel=r"Perda de fluxo $1 - J(S)/J(35)$ [\%]", sal=False)
-    ax.set_xlabel(r"Salinidade da alimentação $S$ [g\,L$^{-1}$]")
-    ax.set_ylim(0, 115)
-    ax.legend(h, l, loc="upper left", fontsize=7.5, ncol=2)
-    salvar(fig, "fig_excesso_fluxo")
-
-    # tabela
-    L = [r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc@{}}", r"\toprule",
-         r"Módulo & $S$ [g\,L$^{-1}$] & $J(S)/J(35)$ & $p_v(S)/p_v(35)$ & $\varepsilon(S)$ & $\varepsilon$/perda [\%] & $\Delta T_{\mathrm{eb}}$ [K] & $\Delta T_{\mathrm{eb}}/\overline{\Delta T}$ [\%] \\",
-         r"\midrule"]
-    for mod in D.ARQ:
-        a = A[(A.modulo == mod) & (A.S > 35)]
-        for i, r in enumerate(a.itertuples()):
-            L.append((mod if i == 0 else "") + f" & {r.S} & {pm(r.Jrel, r.U)} & ${n(1 - r.perda_aw, 3)}$ & {pm(r.eps, r.U)} & "
-                     f"${n(100 * r.frac_eps, 0)}$ & ${n(r.BPE, 2)}$ & ${n(r.fBPE, 0)}$" + r" \\")
-        L.append(r"\midrule" if mod == "PLICA13" else r"\bottomrule")
-    L.append(r"\end{tabular*}")
-    G.escrever("tab_excesso", "\n".join(L) + "\n")
+    # a figura F13 e a tabela tab_excesso foram retiradas do artigo (16/12/2026): a decomposição da
+    # análise A4 já contém essa informação; ficam só as macros de BPE usadas em H2
     return A
 
 

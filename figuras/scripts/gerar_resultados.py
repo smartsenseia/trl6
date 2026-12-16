@@ -143,10 +143,20 @@ def fig_serie_temporal(df, series):
         if not v and ini is not None:
             trechos.append((t[ini], t[i - 1]))
             ini = None
+    # início do CIP: corte do aquecimento, primeiro instante a partir do qual T_1.4 fica
+    # mais de 0,5 K abaixo da mediana da janela estacionária e não volta mais
+    k_ref = np.nanmedian(s["K"][m])
+    abaixo = s["K"] < k_ref - 0.5
+    i_cip = next(i for i in range(len(t)) if abaixo[i:].all())
+    t_cip = t[i_cip]
+    print(f"  CIP a partir de t = {t_cip:.3f} h")
     for ax in axs:
         for a, b in trechos:
             ax.axvspan(a, b, color="#f0f0f0", zorder=0, lw=0)
-    cores = {"I": "#00b894", "J": "#6a4ce2", "K": "#ec4647", "L": "#f2a600"}
+        ax.axvspan(t_cip, t[-1], color="#dbe8f8", alpha=0.75, zorder=0.5, lw=0)
+        ax.axvline(t_cip, color="#257de0", ls="--", lw=0.8, zorder=1)
+    xc = 0.5 * (t_cip + t[-1]) + 0.05
+    cores ={"I": "#00b894", "J": "#6a4ce2", "K": "#ec4647", "L": "#f2a600"}
     nomes = {"I": r"$T_{1.2}$", "J": r"$T_{1.3}$", "K": r"$T_{1.4}$", "L": r"$T_{1.5}$"}
     for k in "KJLI":
         axs[0].plot(t, s[k], color=cores[k], lw=1.0)
@@ -160,7 +170,13 @@ def fig_serie_temporal(df, series):
     axs[2].plot(t, s["AM"], color=TINTA, lw=0.8)
     axs[2].set_ylabel(r"$J$ [L\,m$^{-2}$\,h$^{-1}$]")
     axs[2].set_xlabel(r"Tempo de ensaio [h]")
-    axs[0].text(0.01, 0.04, rf"PLICA13, {aba.replace('_', r'\_')}; faixa cinza: janela aprovada pelo critério de regime estacionário",
+    axs[0].text(xc, 79, r"\textbf{CIP}", color="#1a5fb4", ha="center", va="top", fontsize=9)
+    axs[0].text(xc, 73, "aquecimento\ndesligado;\nsalmoura\ndescartada;\nágua de\nlimpeza", color="#1a5fb4",
+                ha="center", va="top", fontsize=6.5, linespacing=1.1)
+    axs[1].text(xc, 1340, "vazão\nmantida", color="#1a5fb4", ha="center", va="bottom", fontsize=6.5, linespacing=1.1)
+    axs[2].text(xc, 3.43, "água sem sal:\nfluxo maior", color="#1a5fb4", ha="center", va="bottom", fontsize=6.5,
+                linespacing=1.1)
+    axs[0].text(0.01, 0.04, rf"PLICA13, {aba.replace('_', r'\_')}; cinza: regime estacionário; azul: limpeza (CIP)",
                 transform=axs[0].transAxes, fontsize=7.5, color=TINTA2)
     for ax, l in zip(axs, "abc"):
         eixo(ax, sal=False)
@@ -284,21 +300,13 @@ def zonas(ax):
 
 
 def fig_stec(df, R):
-    fig, axs = plt.subplots(1, 2, figsize=(W2, 2.9))
-    ax = axs[0]
+    # o painel de produção por calor (1/STEC) foi retirado (16/12/2026): repete o STEC
+    fig, ax = plt.subplots(figsize=(W1, 2.9))
     curva(ax, R["STEC"], "STEC", replicas=df)
     eixo(ax, ylabel=r"STEC [kWh\,m$^{-3}$]")
     ax.set_ylim(0, 4000)
     zonas(ax)
-    ax.legend(loc="center left")
-    painel(ax, "a")
-    ax = axs[1]
-    curva(ax, R["prod_kW"], "prod_kW", replicas=df, rotulos=False)
-    eixo(ax, ylabel=r"$\dot V_d/\dot Q_{in}$ [L\,h$^{-1}$\,kW$^{-1}$]")
-    ax.set_ylim(0, 6.5)
-    zonas(ax)
-    painel(ax, "b")
-    fig.tight_layout(w_pad=2)
+    ax.legend(loc="upper left")
     salvar(fig, "fig_stec_produtividade")
 
 
@@ -376,29 +384,17 @@ def fig_condutividade(df, series):
 
 
 def fig_efeito_area(df, R):
-    fig, axs = plt.subplots(2, 2, figsize=(W2, 5.2))
-    curva(axs[0, 0], R["GOR"], "GOR", replicas=df)
-    eixo(axs[0, 0], ylabel="GOR corrigido [--]")
-    axs[0, 0].legend(loc="upper right")
-    curva(axs[0, 1], R["STEC"], "STEC", replicas=df, rotulos=False)
-    eixo(axs[0, 1], ylabel=r"STEC [kWh\,m$^{-3}$]")
-    ax = axs[1, 0]
+    # só a estabilidade do fluxo (16/12/2026): GOR, STEC e kappa_d já estão nas figuras de H1, H4 e H5
+    fig, ax = plt.subplots(figsize=(W1, 2.9))
     for mod in D.ARQ:
         r = R["J"][R["J"].modulo == mod].sort_values("S")
         ci = R["CV_int"][R["CV_int"].modulo == mod].sort_values("S")
-        ax.plot(r.S, r.CV_rep, color=COR[mod], marker=MARC[mod], ms=5, mec="white", mew=0.8)
+        ax.plot(r.S, r.CV_rep, color=COR[mod], marker=MARC[mod], ms=5, mec="white", mew=0.8, label=ROT[mod])
         ax.plot(ci.S, ci.media, color=COR[mod], marker=MARC[mod], ms=5, mfc="white", mec=COR[mod], mew=0.9, ls="--")
     ax.plot([], [], color=TINTA2, marker="o", label=r"$CV_{rep}$ (entre réplicas)")
     ax.plot([], [], color=TINTA2, marker="o", mfc="white", ls="--", label=r"$CV_{int}$ (dentro do ensaio)")
-    ax.legend(loc="upper left", fontsize=7.5)
+    ax.legend(loc="upper left", fontsize=7)
     eixo(ax, ylabel=r"Coeficiente de variação de $J$ [\%]")
-    curva(axs[1, 1], R["kd"], "kd", replicas=df, rotulos=False)
-    axs[1, 1].set_yscale("log")
-    axs[1, 1].set_ylim(3, 4000)
-    eixo(axs[1, 1], ylabel=r"$\kappa_d$ [$\mu$S\,cm$^{-1}$]")
-    for ax, l in zip(axs.flat, "abcd"):
-        painel(ax, l)
-    fig.tight_layout(h_pad=1.5, w_pad=2)
     salvar(fig, "fig_efeito_area")
 
 
@@ -528,21 +524,21 @@ def tab_sintese(df, R):
 
 def tab_calor(R):
     tem = "Q_WHRU_kW" in R
-    L = [r"\begin{tabular}{@{}llccccccc@{}}", r"\toprule",
+    L = [r"\begin{tabular}{@{}llcccccc@{}}", r"\toprule",
          r"Módulo & $S$ [g\,L$^{-1}$] & $\dot Q_{in}$ [kW] & $\dot Q_{WHRU}$ [kW] & $\dot Q_{R1}$ [kW] & $\eta_{rec}$ & "
-         r"$\dot Q_{in}/(\dot Q_{WHRU}+\dot Q_{R1})$ & STEC [kWh\,m$^{-3}$] & Produção [m$^3$\,d$^{-1}$\,MW$^{-1}$] \\",
+         r"$\dot Q_{in}/(\dot Q_{WHRU}+\dot Q_{R1})$ & STEC [kWh\,m$^{-3}$] \\",
          r"\midrule"]
     g = lambda v, mod, S: R[v][(R[v].modulo == mod) & (R[v].S == S)].iloc[0]  # noqa: E731
     for mod in D.ARQ:
         for i, S in enumerate(D.SALINIDADES):
-            q, st_, pr = g("Qin", mod, S), g("STEC", mod, S), g("m3_dia_MW", mod, S)
+            q, st_ = g("Qin", mod, S), g("STEC", mod, S)
             if tem:
                 w, r1, e, et = g("Q_WHRU_kW", mod, S), g("Q_R1_kW", mod, S), g("eta_rec", mod, S), g("eta_total", mod, S)
                 circ = f"{pm(w.media, w.U95)} & {pm(r1.media, r1.U95)} & {pm(e.media, e.U95)} & ${n(et.media, 2)}$"
             else:
                 circ = r"\todo{} & \todo{} & \todo{} & \todo{}"
             L.append((mod if i == 0 else "") + f" & {S} & {pm(q.media / 1000, q.U95 / 1000)} & {circ} & "
-                     f"{pm(st_.media, st_.U95)} & {pm(pr.media, pr.U95)}" + r" \\")
+                     f"{pm(st_.media, st_.U95)}" + r" \\")
         L.append(r"\midrule" if mod == "PLICA13" else r"\bottomrule")
     L.append(r"\end{tabular}")
     escrever("tab_calor", "\n".join(L) + "\n")
