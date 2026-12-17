@@ -42,8 +42,12 @@ def preparar(df):
     df["Venv"] = df.Vf / df.modulo.map(M.N_ENV)
     df["Th"] = (df.T14 + df.T15) / 2
     df["Tc"] = (df.T12 + df.T13) / 2
-    P = M.polarizacao(df.S.values, df.Th.values, df.Tc.values, df.J.values, df.Venv.values)
-    for k in ("v", "Re", "Pr", "Sc", "Nu", "Sh", "h", "k", "dT", "dc", "dTm", "Tm", "CP", "dp_b", "dp_m", "phi", "phi_T"):
+    # fluxo de calor total cedido pela salmoura no canal quente, por m² de membrana (latente + conduzido)
+    area = df.modulo.map(M.N_ENV) * M.A_ENV
+    q_tot = (df.Vf / 3.6e6 * D.rho_sal(df.S, df.T15) * D.cp_sal(df.S, df.Th) * (df.T14 - df.T15) / area).values
+    P = M.polarizacao(df.S.values, df.Th.values, df.Tc.values, df.J.values, df.Venv.values, q_total=q_tot)
+    for k in ("v", "Re", "Pr", "Sc", "Nu", "Sh", "h", "k", "dT", "dc", "dTm", "Tm", "CP", "dp_b", "dp_m", "phi", "phi_T",
+              "q", "q_lat", "eta_th"):
         df[k] = np.asarray(P[k], float)
     return df
 
@@ -82,7 +86,7 @@ def condicoes(df, R):
     """Médias por módulo × salinidade e decomposição multiplicativa da perda de fluxo em relação a 35 g/L:
     J(S)/J(35) = R_fm · R_pol · R_K;   R_fm = Δp_b(S)/Δp_b(35) (atividade da água e temperaturas medidas),
     R_pol = (1 − φ(S))/(1 − φ(35)) (polarização), R_K = resto (permeabilidade efetiva). Parcelas em ln."""
-    cols = ["Venv", "v", "Re", "Pr", "Sc", "h", "k", "dT", "dc", "dTm", "CP", "phi", "phi_T", "dp_b", "J", "J_mod",
+    cols = ["Venv", "v", "Re", "Pr", "Sc", "h", "k", "dT", "dc", "dTm", "CP", "phi", "phi_T", "dp_b", "J", "J_mod", "eta_th",
             "GOR", "GOR_mod", "GOR_Bef", "Bef", "Th", "Tc"]
     C = df.groupby(["modulo", "S"])[cols].mean().reset_index()
     linhas = []
@@ -363,6 +367,7 @@ def main():
         m[f"hMin{k}"], m[f"hMax{k}"] = n(c.h.min(), 0), n(c.h.max(), 0)
         m[f"dTmMin{k}"], m[f"dTmMax{k}"] = n(c.dTm.min(), 2), n(c.dTm.max(), 2)
         m[f"CPMax{k}"] = n(100 * (c.CP.max() - 1), 1)
+        m[f"EtaTh{k}A"], m[f"EtaTh{k}B"] = n(100 * c.loc[35, "eta_th"], 0), n(100 * c.loc[235, "eta_th"], 0)
         m[f"phiTrinta{k}"] = n(100 * c.loc[35, "phi"], 1)
         m[f"phiDuzentos{k}"] = n(100 * c.loc[235, "phi"], 1)
         m[f"pFm{k}"] = n(c.loc[235, "p_fm"], 0)
@@ -373,6 +378,9 @@ def main():
         m[f"Bef{k}"] = pm(c.loc[235, "Bef"], c.loc[235, "Bef_U"], 2)[1:-1]
         m[f"BefCento{k}"] = pm(c.loc[185, "Bef"], c.loc[185, "Bef_U"], 2)[1:-1]
         m[f"Jmod{k}"] = n(c.loc[235, "J_mod"], 2)
+        m[f"QuedaMod{k}"] = n(100 * (1 - c.loc[235, "J_mod"] / c.loc[35, "J_mod"]), 0)
+        m[f"BefPlain{k}"] = n(c.loc[235, "Bef"], 2)
+        m[f"BefPlainCento{k}"] = n(c.loc[185, "Bef"], 2)
         m[f"Jmed{k}"] = n(c.loc[235, "J"], 2)
         m[f"GORerroMax{k}"] = n(100 * np.max(np.abs(c.GOR_Bef / c.GOR - 1)), 0)
     m["dTmin"], m["dTmax"] = n(1e6 * C.dT.min(), 0), n(1e6 * C.dT.max(), 0)

@@ -61,6 +61,9 @@ INCERTEZAS_FIXAS = {
     "QI41": ("rel", 0.03),
     "VT": ("rel", 0.02),
     "RHO_D": ("abs", 1e-8),
+    # repetibilidade do volume entre os acionamentos das chaves de nível LS-4.1/LS-4.2 (fator multiplicativo
+    # de V, valor 1); sem calibração gravimétrica, estimada em 1 % (revisão de 16/12/2026)
+    "KLS": ("abs", 0.01),
 }
 RHO_DESTILADO = 998.0  # kg/m³ (usado no GOR por balanço do PLICA13)
 
@@ -68,11 +71,12 @@ RHO_DESTILADO = 998.0  # kg/m³ (usado no GOR por balanço do PLICA13)
 ARESTA_REFERENCIA = 0.15326
 
 # calor latente "corrigido" por concentração [kJ/kg] e correlações de Cp e densidade (iguais às planilhas)
-HLV_POR_CONCENTRACAO = {35: 2260.0, 85: 2100.0, 135: 1960.0, 185: 1880.0, 235: 1790.0}
+# h_fg da água pura (~64 °C), não reduzido pela salinidade (revisão 16/12/2026)
+HLV_POR_CONCENTRACAO = {35: 2350.0, 85: 2350.0, 135: 2350.0, 185: 2350.0, 235: 2350.0}
 CP_COEF = (-0.0044, 4.1984)     # Cp [kJ/kg·K] = a·S + b
 RHO_COEF = (0.741, 958.38)      # ρ [kg/m³]   = a·S + b
 
-ENTRADAS = ["A", "B", "C", "L", "H", "T", "HLV", "CP", "RHO", "TIC14", "TI13", "FIC11", "QIC11", "QI41", "VT", "TT",
+ENTRADAS = ["KLS", "A", "B", "C", "L", "H", "T", "HLV", "CP", "RHO", "TIC14", "TI13", "FIC11", "QIC11", "QI41", "VT", "TT",
             "RHO_D"]
 SAIDAS = ["FP", "GOR", "IJR", "Q_ENTRADA", "HEAT_RECOVERY", "GOR_BALANCO", "STEC_FLUXO"]
 UNIDADES = {"FP": "L/m²·h", "GOR": "—", "IJR": "%", "Q_ENTRADA": "W", "HEAT_RECOVERY": "kWh/m³",
@@ -101,7 +105,7 @@ def propriedades(concentracao: float, cp_coef=CP_COEF, rho_coef=RHO_COEF, hlv_ta
 
 # ----------------------------------------------------------------------------- modelo
 def modelo(x: dict) -> dict:
-    V = x["A"] * x["B"] * x["C"] * 1000
+    V = x["A"] * x["B"] * x["C"] * 1000 * x.get("KLS", 1.0)
     FP = V / (x["T"] * x["L"] * x["H"])
     dT = x["TIC14"] - x["TI13"]
     GOR = (FP * x["L"] * x["H"] * x["HLV"]) / (dT * x["CP"] * x["FIC11"])
@@ -175,7 +179,7 @@ def montar_entradas(*, fp_medio, area, fic11, ti13, tic14, qic11_mS, qi41, vt, t
         "HLV": hlv, "CP": cp, "RHO": rho,
         "TIC14": tic14, "TI13": ti13, "FIC11": fic11,
         "QIC11": qic11_mS * 1000, "QI41": qi41,
-        "VT": vt, "TT": tt_h, "RHO_D": RHO_DESTILADO,
+        "VT": vt, "TT": tt_h, "RHO_D": RHO_DESTILADO, "KLS": 1.0,
     }
 
 

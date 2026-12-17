@@ -1,4 +1,4 @@
-\begin{thebibliography}{113}
+\begin{thebibliography}{115}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -265,7 +265,7 @@ A.~A. Tareemi and S.~W. Sharshir.
 \bibitem[Lawal et~al.(2023)Lawal, Antar, Ismaila, Khalifa, and
   Alawad]{lawal2023}
 D.~U. Lawal, M.~A. Antar, K.~G. Ismaila, A.~Khalifa, and S.~M. Alawad.
-\newblock Hybrid multi-stage flash (msf) and membrane distillation (md)
+\newblock Hybrid multi-stage flash ({MSF}) and membrane distillation ({MD})
   desalination system for energy saving and brine minimization.
 \newblock \emph{Desalination}, 548:\penalty0 116231, 2023.
 \newblock \doi{10.1016/j.desal.2022.116231}.
@@ -464,14 +464,14 @@ B.~L. Pangarkar, P.~V. Thorat, S.~B. Parjane, and R.~M. Abhang.
 
 \bibitem[Fan and Peng(2012)]{fan2012}
 H.~Fan and Y.~Peng.
-\newblock Application of pvdf membranes in desalination and comparison of the
-  vmd and dcmd processes.
+\newblock Application of {PVDF} membranes in desalination and comparison of the
+  {VMD} and {DCMD} processes.
 \newblock \emph{Chemical Engineering Science}, 79:\penalty0 94--102, 2012.
 \newblock \doi{10.1016/j.ces.2012.05.052}.
 
 \bibitem[Hou et~al.(2012)Hou, Dai, Wang, Fan, Zhang, and Luan]{hou2012}
 D.~Hou, G.~Dai, J.~Wang, H.~Fan, L.~Zhang, and Z.~Luan.
-\newblock Preparation and characterization of pvdf/nonwoven fabric flat-sheet
+\newblock Preparation and characterization of {PVDF}/nonwoven fabric flat-sheet
   composite membranes for desalination through direct contact membrane
   distillation.
 \newblock \emph{Separation and Purification Technology}, 101:\penalty0 1--10,
@@ -488,7 +488,7 @@ J.~Zhang, Z.~Song, B.~Li, Q.~Wang, and S.~Wang.
 \bibitem[Yang et~al.(2014)Yang, Li, Gilron, Kong, Yin, Oren, Linder, and
   He]{yang2014}
 C.~Yang, X.~Li, J.~Gilron, D.~Kong, Y.~Yin, Y.~Oren, C.~Linder, and T.~He.
-\newblock Cf$_4$ plasma-modified superhydrophobic pvdf membranes for direct
+\newblock {CF$_4$} plasma-modified superhydrophobic {PVDF} membranes for direct
   contact membrane distillation.
 \newblock \emph{Journal of Membrane Science}, 456:\penalty0 155--161, 2014.
 \newblock \doi{10.1016/j.memsci.2014.01.013}.
@@ -503,8 +503,8 @@ L.~D. Tijing, Y.~C. Woo, M.~A.~H. Johir, J.~Choi, and H.~K. Shon.
 \bibitem[Efome et~al.(2015)Efome, Baghbanzadeh, Rana, Matsuura, and
   Lan]{efome2015}
 J.~E. Efome, M.~Baghbanzadeh, D.~Rana, T.~Matsuura, and C.~Q. Lan.
-\newblock Effects of superhydrophobic sio$_2$ nanoparticles on the performance
-  of pvdf flat sheet membranes for vacuum membrane distillation.
+\newblock Effects of superhydrophobic {SiO$_2$} nanoparticles on the
+  performance of {PVDF} flat sheet membranes for vacuum membrane distillation.
 \newblock \emph{Desalination}, 373:\penalty0 47--57, 2015.
 \newblock \doi{10.1016/j.desal.2015.07.002}.
 
@@ -527,7 +527,7 @@ Y.~C. Woo, L.~D. Tijing, W.~Shim, J.~Choi, S.~Kim, T.~He, E.~Drioli, and H.~K.
 
 \bibitem[Zhang et~al.(2016)Zhang, Liu, Sun, Li, and Li]{zhang2016}
 H.~Zhang, M.~Liu, D.~Sun, B.~Li, and P.~Li.
-\newblock Evaluation of commercial ptfe membranes for desalination of brine
+\newblock Evaluation of commercial {PTFE} membranes for desalination of brine
   water through vacuum membrane distillation.
 \newblock \emph{Chemical Engineering and Processing: Process Intensification},
   110:\penalty0 52--63, 2016.
@@ -536,7 +536,7 @@ H.~Zhang, M.~Liu, D.~Sun, B.~Li, and P.~Li.
 \bibitem[Hou et~al.(2017)Hou, Lin, Ding, Wang, and Wang]{hou2017}
 D.~Hou, D.~Lin, C.~Ding, D.~Wang, and J.~Wang.
 \newblock Fabrication and characterization of electrospun superhydrophobic
-  pvdf-hfp/sinps hybrid membrane for membrane distillation.
+  {PVDF-HFP}/{SiNPs} hybrid membrane for membrane distillation.
 \newblock \emph{Separation and Purification Technology}, 189:\penalty0 82--89,
   2017.
 \newblock \doi{10.1016/j.seppur.2017.07.082}.
@@ -546,7 +546,7 @@ D.~Hou, D.~Lin, C.~Ding, D.~Wang, and J.~Wang.
 J.~Zahirifar, J.~Karimi-Sabet, S.~M.~A. Moosavian, A.~Hadi, and
   P.~Khadiv-Parsi.
 \newblock Fabrication of a novel octadecylamine functionalized graphene
-  oxide/pvdf dual-layer flat sheet membrane for desalination via air gap
+  oxide/{PVDF} dual-layer flat sheet membrane for desalination via air gap
   membrane distillation.
 \newblock \emph{Desalination}, 428:\penalty0 227--239, 2018.
 \newblock \doi{10.1016/j.desal.2017.11.028}.
@@ -563,7 +563,7 @@ Q.~F. Alsalhy, S.~S. Ibrahim, and F.~A. Hashim.
   Quist-Jensen, and Richards]{chimanlal2023}
 I.~Chimanlal, L.~N. Nthunya, O.~T. Mahlangu, B.~Kirkebæk, A.~Ali, C.~A.
   Quist-Jensen, and H.~Richards.
-\newblock Nanoparticle-enhanced pvdf flat-sheet membranes for seawater
+\newblock Nanoparticle-enhanced {PVDF} flat-sheet membranes for seawater
   desalination in direct contact membrane distillation.
 \newblock \emph{Membranes}, 13\penalty0 (3):\penalty0 317, 2023.
 \newblock \doi{10.3390/membranes13030317}.
@@ -709,88 +709,16 @@ M.~Bindels, J.~A. Andrés-Mañas, W.~Ding, I.~Hitsov, Ö. Mutlu-Salmanlı,
   2026.
 \newblock Catálogo do fabricante. Acesso em: 13 dez. 2026.
 
-\bibitem[{Grundfos}(2026)]{web_grundfos}
-{Grundfos}.
-\newblock Bombas e soluções de bombeamento.
-\newblock \url{https://www.grundfos.com/br}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
-\bibitem[{Dancor}(2026)]{web_dancor}
-{Dancor}.
-\newblock Bombas centrífugas e autoaspirantes.
-\newblock \url{https://www.dancor.com.br}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
 \bibitem[{WEG}(2026)]{web_weg}
 {WEG}.
 \newblock Inversores de frequência.
 \newblock \url{https://www.weg.net}, 2026.
 \newblock Acesso em: 13 dez. 2026.
 
-\bibitem[{Tranter}(2026)]{web_tranter}
-{Tranter}.
-\newblock Plate heat exchangers.
-\newblock \url{https://www.tranter.com}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
-\bibitem[{Alfa Laval}(2026)]{web_alfalaval}
-{Alfa Laval}.
-\newblock Trocadores de calor a placas.
-\newblock \url{https://www.alfalaval.com/pt/}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
-\bibitem[{Fibrav Fibra de Vidro}(2026)]{web_fibrav}
-{Fibrav Fibra de Vidro}.
-\newblock Reservatórios em fibra de vidro.
-\newblock \url{https://www.fibrav.com.br}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
-\bibitem[{Komeco}(2026)]{web_komeco}
-{Komeco}.
-\newblock Vasos de expansão e pressurizadores.
-\newblock \url{https://www.komeco.com.br}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
 \bibitem[{Siemens}(2026)]{web_siemens}
 {Siemens}.
 \newblock Controladores lógicos programáveis {SIMATIC}.
 \newblock \url{https://www.siemens.com/br}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
-\bibitem[{Omega Engineering}(2026)]{web_omega}
-{Omega Engineering}.
-\newblock Sensores de temperatura {RTD} {Pt100}.
-\newblock \url{https://www.omega.com}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
-\bibitem[{Emerson}(2026)]{web_emerson}
-{Emerson}.
-\newblock Instrumentação de medição de temperatura e pressão.
-\newblock \url{https://www.emerson.com/pt-br}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
-\bibitem[{WIKA}(2026)]{web_wika}
-{WIKA}.
-\newblock Instrumentação de pressão, temperatura e vazão.
-\newblock \url{https://www.wika.com}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
-\bibitem[{KROHNE}(2026)]{web_krohne}
-{KROHNE}.
-\newblock Medidores de vazão.
-\newblock \url{https://www.krohne.com}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
-\bibitem[{Stemac}(2026)]{web_stemac}
-{Stemac}.
-\newblock Grupos geradores e tanques de combustível.
-\newblock \url{https://www.stemac.com.br}, 2026.
-\newblock Acesso em: 13 dez. 2026.
-
-\bibitem[{Obramax}(2026)]{web_obramax}
-{Obramax}.
-\newblock Tubos e conexões de {PVC}.
-\newblock \url{https://www.obramax.com.br}, 2026.
 \newblock Acesso em: 13 dez. 2026.
 
 \bibitem[Martínez-Díez and Vázquez-González(1999)]{martinezdiez1999}
@@ -822,6 +750,19 @@ B.~J. Nelemans and J.~F.~E. Lahaije.
 \newblock Technical Report JCGM 100:2008, Joint Committee for Guides in
   Metrology, 2008.
 
+\bibitem[{Bürkert}(2026)]{ds_burkert8041}
+{Bürkert}.
+\newblock Type 8041 -- magnetic-inductive flowmeter: data sheet.
+\newblock \url{https://www.burkert.com/en/type/8041}, 2026.
+\newblock Acesso em: 17 dez. 2026.
+
+\bibitem[{Günther GmbH Temperaturmesstechnik}(2026)]{ds_guenther74wth}
+{Günther GmbH Temperaturmesstechnik}.
+\newblock Resistance thermometers with machine connectors -- product group
+  74-wth: data sheet.
+\newblock \url{https://www.guenther.eu}, 2026.
+\newblock Acesso em: 17 dez. 2026.
+
 \bibitem[de~Paoli~Mendes et~al.(2026)de~Paoli~Mendes, Cárdenas,
   de~Souza~Correa, and Naveira-Cotta]{jwpe2026}
 R.~de~Paoli~Mendes, A.~O. Cárdenas, A.~V. de~Souza~Correa, and C.~P.
@@ -838,6 +779,65 @@ R.~de~Paoli~Mendes, A.~O. Cárdenas, A.~V. de~Souza~Correa, and C.~P.
 \newblock
   \url{https://www.sgs.com/pt-br/service-groups/servicos-de-laboratorio}, 2026.
 \newblock Acesso em: 13 dez. 2026.
+
+\bibitem[{APHA} et~al.(2017){APHA}, {AWWA}, and {WEF}]{apha2017}
+{APHA}, {AWWA}, and {WEF}.
+\newblock \emph{Standard Methods for the Examination of Water and Wastewater}.
+\newblock American Public Health Association, Washington, DC, 23 edition, 2017.
+
+\bibitem[{U.S. Environmental Protection Agency}(2026)]{epa_sw846}
+{U.S. Environmental Protection Agency}.
+\newblock {SW-846} compendium: Test methods for evaluating solid waste,
+  physical/chemical methods.
+\newblock \url{https://www.epa.gov/hw-sw846}, 2026.
+\newblock Acesso em: 17 dez. 2026.
+
+\bibitem[{U.S. Environmental Protection Agency}(2018{\natexlab{a}})]{epa6010}
+{U.S. Environmental Protection Agency}.
+\newblock Method 6010d: Inductively coupled plasma-optical emission
+  spectrometry.
+\newblock {SW-846, Update VI}, U.S. EPA, Washington, DC, 2018{\natexlab{a}}.
+
+\bibitem[Pfaff(1993)]{epa300}
+John~D. Pfaff.
+\newblock Method 300.0: Determination of inorganic anions by ion
+  chromatography, revision 2.1.
+\newblock Technical report, U.S. Environmental Protection Agency, Cincinnati,
+  OH, 1993.
+
+\bibitem[{U.S. Environmental Protection Agency}(2014)]{epa6020}
+{U.S. Environmental Protection Agency}.
+\newblock Method 6020b: Inductively coupled plasma-mass spectrometry.
+\newblock {SW-846, Update V}, U.S. EPA, Washington, DC, 2014.
+
+\bibitem[{U.S. Environmental Protection Agency}(1994)]{epa7470}
+{U.S. Environmental Protection Agency}.
+\newblock Method 7470a: Mercury in liquid waste (manual cold-vapor technique).
+\newblock {SW-846}, U.S. EPA, Washington, DC, 1994.
+
+\bibitem[{U.S. Environmental Protection Agency}(2018{\natexlab{b}})]{epa8260}
+{U.S. Environmental Protection Agency}.
+\newblock Method 8260d: Volatile organic compounds by gas chromatography/mass
+  spectrometry.
+\newblock {SW-846, Update VI}, U.S. EPA, Washington, DC, 2018{\natexlab{b}}.
+
+\bibitem[{U.S. Environmental Protection Agency}(2018{\natexlab{c}})]{epa8270}
+{U.S. Environmental Protection Agency}.
+\newblock Method 8270e: Semivolatile organic compounds by gas
+  chromatography/mass spectrometry.
+\newblock {SW-846, Update VI}, U.S. EPA, Washington, DC, 2018{\natexlab{c}}.
+
+\bibitem[{U.S. Environmental Protection Agency}(2007)]{epa8015}
+{U.S. Environmental Protection Agency}.
+\newblock Method 8015c: Nonhalogenated organics by gas chromatography.
+\newblock {SW-846, Update IV}, U.S. EPA, Washington, DC, 2007.
+
+\bibitem[{U.S. Environmental Protection Agency}(1980)]{epa_radio1980}
+{U.S. Environmental Protection Agency}.
+\newblock Prescribed procedures for measurement of radioactivity in drinking
+  water.
+\newblock Technical Report EPA-600/4-80-032, Environmental Monitoring and
+  Support Laboratory, U.S. EPA, Cincinnati, OH, 1980.
 
 \bibitem[Sharqawy et~al.(2010)Sharqawy, Lienhard~V, and Zubair]{sharqawy2010}
 M.~H. Sharqawy, J.~H. Lienhard~V, and S.~M. Zubair.
@@ -865,6 +865,20 @@ S.~S. Shapiro and M.~B. Wilk.
 \newblock An analysis of variance test for normality (complete samples).
 \newblock \emph{Biometrika}, 52\penalty0 (3--4):\penalty0 591--611, 1965.
 \newblock \doi{10.1093/biomet/52.3-4.591}.
+
+\bibitem[Brown and Forsythe(1974)]{brown1974}
+Morton~B. Brown and Alan~B. Forsythe.
+\newblock Robust tests for the equality of variances.
+\newblock \emph{Journal of the American Statistical Association}, 69\penalty0
+  (346):\penalty0 364--367, 1974.
+\newblock \doi{10.1080/01621459.1974.10482955}.
+
+\bibitem[Welch(1947)]{welch1947}
+B.~L. Welch.
+\newblock The generalization of `{Student's}' problem when several different
+  population variances are involved.
+\newblock \emph{Biometrika}, 34\penalty0 (1--2):\penalty0 28--35, 1947.
+\newblock \doi{10.1093/biomet/34.1-2.28}.
 
 \bibitem[Efron and Tibshirani(1993)]{efron1993}
 B.~Efron and R.~J. Tibshirani.

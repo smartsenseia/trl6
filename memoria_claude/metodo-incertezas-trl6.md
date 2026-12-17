@@ -24,3 +24,5 @@ Decisões:
 **How to apply:** usar `incertezas_ees.py` como referência; temperaturas dominam ~96–99 % da variância de GOR, Q_in e STEC.
 
 Relacionado: [[pendencias-dados-trl6]], [[pipeline-planilhas-artigo-trl6]].
+
+Mudança decidida pelo usuário em 16/12/2026 (revisão 1): U95 por condição = k·u_c com k = t(0,975; ν_ef), ν_ef de Welch–Satterthwaite = 2·(u_c/u_A)⁴ (u_B de catálogo com ∞ g.l.), em dados_trl6.resumo — substitui o t = 4,303 fixo. A regra de catálogo como normal (sem √3) CONTINUA (usuário recusou a distribuição retangular). Volume do tanque: nova entrada KLS (repetibilidade das chaves LS-4.1/4.2, 1 %, sem calibração gravimétrica) em incertezas_ees/incertezas_planilhas. GOR: h_fg da água pura (2501−2,361·T̄h, coluna AT) e GOR = BA·AT·1000/AW (coluna AO) nas 3 planilhas (script DADOS/EXPERIMENTOS_TRL6/corrigir_gor_hfg.py; backups *_ANTES_GOR_2026-12-16.xlsx).

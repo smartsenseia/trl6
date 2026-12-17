@@ -48,20 +48,29 @@ def ler_pw():
     for i in (1, 2, 3):
         nome = f"PW_EXP{i}"
         cab, dados = D._linhas(wb[nome])
-        mask = D._col(dados, "BE") == 1
+        mask, n_cip = D.cortar_cip(D._col(dados, "K"), D._col(dados, "BE") == 1)
+        if n_cip:
+            print(f"  {nome}: {n_cip} registros cortados no início do CIP")
+        mask, n_estab = D.descartar_inicio(mask)
         g = lambda k: D._col(dados, k, mask)  # noqa: E731
-        vol = np.nansum(D._col(dados, "BF"))
+        vol = np.nansum(D._col(dados, "BF", mask))
         t_h = mask.sum() * D.INTERVALO_S / 3600
         q_in = np.mean(g("AW"))
         prod = vol / t_h
         datas = [r[D.COLS["BG"]] for r in dados]
         u = ub[nome]
+        # inclinação de J dentro do ensaio (%/h da média), revisão 4
+        t_rel = np.arange(len(dados))[mask] * D.INTERVALO_S / 3600
+        rj = stats.linregress(t_rel, g("AM"))
         linhas.append(dict(
+            J_incl=100 * rj.slope / np.mean(g("AM")), J_incl_U=100 * stats.t.ppf(0.975, mask.sum() - 2) * rj.stderr
+            / np.mean(g("AM")), J_incl_p=rj.pvalue, J_queda=100 * rj.slope * (t_rel[-1] - t_rel[0]) / np.mean(g("AM")),
+            n_estab=n_estab, **{"ib_" + k: u[i] for k, i in D.IB_ENTRADAS.items()},
             modulo="PW", S=35, rep=i, aba=nome, inicio=next(d for d, m in zip(datas, mask) if m), n=int(mask.sum()),
             t_h=t_h, Vf=np.mean(g("B")), Vf_min=np.min(g("B")), Vf_max=np.max(g("B")),
             T12=np.mean(g("I")), T13=np.mean(g("J")), T14=np.mean(g("K")), T15=np.mean(g("L")), PI12=np.mean(g("N")), PI14=np.mean(g("O")),
-            kf=np.mean(g("Q")), kd=np.mean(g("S")), J=np.mean(g("AM")), GOR=np.mean(g("AO")), SR=np.mean(g("BC")),
-            Qin=q_in, prod=prod, vol=vol, STEC=q_in / prod,
+            kf=np.mean(g("Q")), kd=np.mean(g("S")), J=np.mean(g("AM")), GOR=np.mean(g("AO")), GOR_CLP=np.mean(g("AN")), SR=np.mean(g("BC")),
+            Qin=q_in, prod=prod, vol=vol, STEC=q_in / prod, modulo_area=25.92,
             uB_J=u[D.IB["u_FP"]], uB_GOR=u[D.IB["u_GOR"]], uB_SR=u[D.IB["u_IJR"]], uB_Qin=u[D.IB["u_Q"]],
             uB_STEC=u[D.IB["u_HR"]]))
         series[nome] = dict(t_h=np.arange(len(dados)) * D.INTERVALO_S / 3600, mask=mask,
@@ -104,6 +113,14 @@ def razao(a, Ua, b, Ub):
     return f, f * math.hypot(Ua / a, Ub / b)
 
 
+def razao_log(a, Ua, b, Ub):
+    """Intervalo da razão a/b em escala log: exp(ln f ± √[(U_a/a)² + (U_b/b)²]); quando U ≥ valor, o termo relativo
+    é limitado a 1 (a propagação linear daria limite inferior negativo)."""
+    f = a / b
+    d = math.hypot(min(Ua / a, 1.0), min(Ub / b, 1.0))
+    return f * math.exp(-d), f * math.exp(d)
+
+
 # ============================================================================= figuras
 def _faixa(ax, R, var, mod="PLICA26", S=35, log=False):
     r = R[var][(R[var].modulo == mod) & (R[var].S == S)].iloc[0]
@@ -127,7 +144,7 @@ def fig_series(pw, series, R):
         t, m = s["t_h"], s["mask"]
         kw = dict(color=TONS_PW[i], lw=1.1, label=rf"PW\_EXP{i + 1} ({pw.inicio[i]:%d/%m})")
         a.plot(t, media_movel(t, s["AM"], m), **kw)
-        b.plot(t, media_movel(t, s["AO"], m), **kw)
+        b.plot(t, media_movel(t, s["AO"] / pw.f_prop.iloc[i], m), **kw)   # GOR corrigido (mesmas propriedades)
         c.plot(t, media_movel(t, s["S"], m), **kw)
         d.plot(t, np.where(m, s["B"], np.nan), **kw)
     _faixa(a, R, "J")
@@ -262,8 +279,12 @@ def tab_fpw(F):
     # GOR e STEC saíram da tabela (16/12/2026): U95 maior que o próprio fator, sem poder de detecção
     for rot, k in ((r"$J$ [L\,m$^{-2}$\,h$^{-1}$]", "J"), (r"$\kappa_d$ [$\mu$S\,cm$^{-1}$]", "kd")):
         v = F[k]
-        L.append(rf"{rot} & {G.pm(*v['pw'])} & {G.pm(*v['seq'])} & {G.pm(*v['35'])} & "
-                 rf"{G.pm(*v['f_seq'], 2 if k != 'kd' else 0)} & {G.pm(*v['f_35'], 2 if k != 'kd' else 0)} \\")
+        if k == "kd":   # razão grande e incerta: intervalo em escala log (revisão 4), não ± linear
+            fs, f35 = (rf"{G.n(v[c][0], 0)} ({G.n(v[c + '_ic'][0], 0)}--{G.n(v[c + '_ic'][1], 0)})"
+                       for c in ("f_seq", "f_35"))
+        else:
+            fs, f35 = G.pm(*v['f_seq'], 2), G.pm(*v['f_35'], 2)
+        L.append(rf"{rot} & {G.pm(*v['pw'])} & {G.pm(*v['seq'])} & {G.pm(*v['35'])} & {fs} & {f35} \\")
     L += [r"\bottomrule", r"\end{tabular*}"]
     G.escrever("tab_fpw", "\n".join(L))
 
@@ -301,6 +322,15 @@ def macros(pw, P, F, a, b, R):
         "vpwPIquatorzeMin": n(pw.PI14.min(), 0), "vpwPIquatorzeMax": n(pw.PI14.max(), 0),
         "vpwPIdozeSint": n(r35("PI12").media, 0), "vpwPIquatorzeSint": n(r35("PI14").media, 0),
         "vpwTdozeMin": n(pw.T12.min(), 1), "vpwTdozeMax": n(pw.T12.max(), 1),
+        # inclinação de J dentro de cada ensaio (revisão 4) e κ_d: razão com intervalo em escala log
+        "vpwInclUm": n(pw.J_incl.iloc[0], 1), "vpwInclDois": n(pw.J_incl.iloc[1], 1), "vpwInclTres": n(pw.J_incl.iloc[2], 1),
+        "vpwInclUUm": n(pw.J_incl_U.iloc[0], 1), "vpwInclUDois": n(pw.J_incl_U.iloc[1], 1),
+        "vpwInclUTres": n(pw.J_incl_U.iloc[2], 1),
+        "vpwQuedaUm": n(-pw.J_queda.iloc[0], 0), "vpwQuedaDois": n(-pw.J_queda.iloc[1], 0),
+        "vpwQuedaTres": n(-pw.J_queda.iloc[2], 0),
+        "vpwFKd": n(F["kd"]["f_35"][0], 0), "vpwFKdA": n(F["kd"]["f_35_ic"][0], 0),
+        "vpwFKdB": n(F["kd"]["f_35_ic"][1], 0),
+        "vpwGORclp": n(pw.GOR_CLP.mean(), 2) if "GOR_CLP" in pw else "--",
     }
     G.escrever("valores_pw", "\n".join(rf"\newcommand{{\{k}}}{{{v}}}" for k, v in m.items()))
     return m
@@ -313,6 +343,7 @@ def main():
     pw, series = ler_pw()
     a, b = ajuste_condutividade(df)
     pw["Seq"] = (pw.kf / a) ** (1 / b)
+    pw = D.corrigir_termicos(pw, 25.92, S="Seq")
     P = resumo_pw(pw)
     F = {}
     for k in ("J", "GOR", "STEC", "kd"):
@@ -321,6 +352,8 @@ def main():
         r35 = R[k][(R[k].modulo == "PLICA26") & (R[k].S == 35)].iloc[0]
         v_35 = (r35.media, r35.U95)
         F[k] = dict(pw=v_pw, seq=v_seq, **{"35": v_35}, f_seq=razao(*v_pw, *v_seq), f_35=razao(*v_pw, *v_35))
+        for c, ref in (("f_seq", v_seq), ("f_35", v_35)):
+            F[k][c + "_ic"] = razao_log(*v_pw, *ref)
     print("Figuras:")
     fig_series(pw, series, R)
     fig_curva(pw, P, R, a)

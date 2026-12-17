@@ -111,11 +111,16 @@ def main():
     ap.add_argument("--renomear", action="store_true", help="renomeia TESTE.csv -> TESTE_<módulo>_<ensaio>.csv")
     ap.add_argument("--buscar", action="store_true", help="busca exploratória em todos os arquivos (não usa PAREAMENTO)")
     ap.add_argument("--cache", default=None, help="pickle com (df, series) de dados_trl6.ler_ensaios()")
+    ap.add_argument("--circuito", action="store_true",
+                    help="só refaz circuito_por_ensaio.csv com o pareamento gravado e a janela atual")
     a = ap.parse_args()
     if a.cache:
         df, series = pickle.load(open(a.cache, "rb"))
     else:
         df, series = D.ler_ensaios()
+    if a.circuito:
+        recalcular_circuito(df, series)
+        return
 
     turb = {}
     for f in arquivos_turbina():
@@ -211,6 +216,42 @@ def arquivo_da_pasta(pasta):
     return fs[0]
 
 
+def linha_circuito(r, ensaio, conf, cob, m, q_whru, q_r1, q_torre, q_exh):
+    # lado quente do HX-3.1 (revisão 4): água do circuito entre TI-03 (suprimento) e TI-04 (saída do HX-3.1), vazão FI-03
+    q_hx = m.F_03 / 3600 * RHO_W * CP_W * (m.TI_03 - m.TI_04)
+    return dict(modulo=r.modulo, ensaio=ensaio, aba=r.aba, S=r.S, confianca=conf, cobertura=cob,
+                TI01=m.TI_01, TI02=m.TI_02, TI03=m.TI_03, TI04=m.TI_04, TI07=m.TI_07, TI08=m.TI_08, TI09=m.TI_09,
+                TI10=m.TI_10, F01=m.F_01, F03=m.F_03, F04=m.F_04, Q_WHRU_kW=q_whru, Q_R1_kW=q_r1, Q_torre_kW=q_torre,
+                Q_exaustao_est_kW=q_exh, Q_HX_kW=q_hx, Qin_skid_kW=r.Qin / 1000)
+
+
+def recalcular_circuito(df, series):
+    """Refaz circuito_por_ensaio.csv com o pareamento já gravado (pareamento_turbina.csv) e a janela estacionária atual
+    das planilhas (sem refazer a busca do alinhamento)."""
+    P = pd.read_csv(AQUI / "pareamento_turbina.csv", sep=";", decimal=",", parse_dates=["inicio_turbina"])
+    P = P.set_index(["modulo", "aba"])
+    circ = []
+    for _, r in df.sort_values(["modulo", "S", "rep"]).iterrows():
+        p = P.loc[(r.modulo, r.aba)]
+        t = ler_turbina(AQUI / "2026" / p.pasta / p.arquivo_novo)
+        s = series[(r.modulo, r.aba)]
+        n = len(s["I"])
+        tp = pd.date_range(p.inicio_turbina, periods=n, freq=PASSO)[np.asarray(s["mask"], bool)]
+        w = t.reindex(tp)
+        cob = float(w["TI_01"].notna().mean())
+        m = w.mean()
+        q_whru = m.F_01 / 3600 * RHO_W * CP_W * (m.TI_02 - m.TI_01)
+        q_r1 = m.F_01 / 3600 * RHO_W * CP_W * (m.TI_03 - m.TI_02)
+        q_torre = m.F_04 / 3600 * RHO_C * CP_C * (m.TI_08 - m.TI_07)
+        q_exh = M_EXH * CP_EXH * (m.TI_09 - m.TI_10)
+        circ.append(linha_circuito(r, p.ensaio, p.confianca, cob, m, q_whru, q_r1, q_torre, q_exh))
+        c = circ[-1]
+        print(f"{r.modulo} {r.aba:11s} cob {cob:.2f} Q_WHRU {q_whru:5.1f} Q_R1 {q_r1:4.1f} Q_HX {c['Q_HX_kW']:5.1f} "
+              f"Qin {r.Qin / 1000:5.1f} kW")
+    pd.DataFrame(circ).to_csv(AQUI / "circuito_por_ensaio.csv", sep=";", decimal=",", index=False)
+    print("gravado circuito_por_ensaio.csv")
+
+
 def aplicar_pareamento(df, series, renomear):
     linhas, circ = [], []
     for _, r in df.sort_values(["modulo", "S", "rep"]).iterrows():
@@ -243,10 +284,7 @@ def aplicar_pareamento(df, series, renomear):
         q_r1 = m.F_01 / 3600 * RHO_W * CP_W * (m.TI_03 - m.TI_02)
         q_torre = m.F_04 / 3600 * RHO_C * CP_C * (m.TI_08 - m.TI_07)
         q_exh = M_EXH * CP_EXH * (m.TI_09 - m.TI_10)
-        circ.append(dict(modulo=r.modulo, ensaio=ensaio, aba=r.aba, S=r.S, confianca=conf, cobertura=cob,
-                         TI01=m.TI_01, TI02=m.TI_02, TI03=m.TI_03, TI07=m.TI_07, TI08=m.TI_08, TI09=m.TI_09, TI10=m.TI_10,
-                         F01=m.F_01, F04=m.F_04, Q_WHRU_kW=q_whru, Q_R1_kW=q_r1, Q_torre_kW=q_torre,
-                         Q_exaustao_est_kW=q_exh, Qin_skid_kW=r.Qin / 1000))
+        circ.append(linha_circuito(r, ensaio, conf, cob, m, q_whru, q_r1, q_torre, q_exh))
         print(f"{r.modulo} {ensaio:11s} {conf:10s} {Path(pasta).name:34s} defas. {linhas[-1]['defasagem_min']:7.1f} min "
               f"escore {b['escore']:.2f} cobertura {cob:.2f} | TI09 {m.TI_09:5.1f} TI10 {m.TI_10:4.1f} "
               f"Q_WHRU {q_whru:4.1f} Q_R1 {q_r1:4.1f} Q_torre {q_torre:4.1f} Qin {r.Qin/1000:4.1f} kW")

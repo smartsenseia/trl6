@@ -9,7 +9,8 @@ Regras (iguais às planilhas):
              volume e tempo totais = último − primeiro registro.
 Incerteza expandida de cada condição (módulo × salinidade), GUM:
   u_A = s/√n (n = 3 réplicas), u_B = média das u_B propagadas das réplicas,
-  U95 = t(0,975; n−1)·√(u_A² + u_B²)  -> t = 4,303 (Seção de incertezas do artigo).
+  U95 = k·√(u_A² + u_B²), k = t(0,975; ν_ef), ν_ef de Welch–Satterthwaite = (n−1)·(u_c/u_A)⁴
+  (u_B de catálogo com ∞ g.l.; revisão de 16/12/2026; antes k = 4,303 fixo).
 """
 from __future__ import annotations
 
@@ -105,6 +106,129 @@ def _data_inicio(dados, idx):
     return None
 
 
+# ----------------------------------------------------------------------------- corte no início do CIP
+T_CORTE_AQUEC = 75.0   # mesmo limiar do critério de regime (TIC-1.4 >= 75 °C)
+
+
+def inicio_cip(K, mask):
+    """Índice do início do CIP (corte do aquecimento) ou None.
+    Há CIP no registro quando ele termina com T_1.4 abaixo de 75 °C (aquecimento desligado); o início é o
+    primeiro instante a partir do qual T_1.4 fica mais de 0,5 K abaixo da mediana da janela e não volta mais."""
+    if not mask.any() or not np.isfinite(K[-1]) or K[-1] >= T_CORTE_AQUEC:
+        return None
+    k_ref = np.nanmedian(K[mask])
+    abaixo = K < k_ref - 0.5
+    return next(i for i in range(len(K)) if abaixo[i:].all())
+
+
+def cortar_cip(K, mask):
+    """Janela estacionária sem os registros a partir do início do enxágue (revisão de 17/12/2026)."""
+    i = inicio_cip(K, mask)
+    if i is None:
+        return mask, 0
+    novo = mask.copy()
+    novo[i:] = False
+    return novo, int(mask.sum() - novo.sum())
+
+
+T_ESTAB_H = 0.5   # critério (iv): descarta os primeiros 30 min de cada janela (revisão 4, 17/12/2026)
+
+
+def descartar_inicio(mask, t_h=None, t_estab=T_ESTAB_H):
+    """Remove os primeiros t_estab horas de cada trecho contínuo da janela estacionária: no início da janela o fluxo
+    ainda cai (transiente térmico e último valor de J calculado pelo CLP antes da janela)."""
+    t_h = np.arange(len(mask)) * INTERVALO_S / 3600 if t_h is None else np.asarray(t_h, float)
+    novo = mask.copy()
+    i = 0
+    while i < len(mask):
+        if mask[i]:
+            j = i
+            while j < len(mask) and mask[j]:
+                j += 1
+            novo[i:j] = mask[i:j] & (t_h[i:j] >= t_h[i] + t_estab)
+            i = j
+        else:
+            i += 1
+    return novo, int(mask.sum() - novo.sum())
+
+
+# ----------------------------------------------------------------------------- propriedades da salmoura
+# Sharqawy, Lienhard e Zubair (2010): densidade (eq. 8) e calor específico (Jamieson et al., 1969, eq. 9).
+# Validade: ρ até 160 g/kg, c_p até 180 g/kg; acima disso (185 e 235 g/L ≈ 165–205 g/kg) são extrapoladas.
+# Substituem as retas das planilhas (ρ = 0,741·S + 958,38; c_p = 4,1984 − 0,0044·S), que subestimavam ρ·c_p em
+# até ~5 % a 235 g/L (revisão 4, ponto 13).
+def rho_sw(s, T):
+    """s em kg/kg, T em °C -> kg/m³."""
+    s, T = np.asarray(s, float), np.asarray(T, float)
+    rw = 9.999e2 + 2.034e-2 * T - 6.162e-3 * T ** 2 + 2.261e-5 * T ** 3 - 4.657e-8 * T ** 4
+    return rw + s * (8.020e2 - 2.001 * T + 1.677e-2 * T ** 2 - 3.060e-5 * T ** 3 - 1.613e-5 * s * T ** 2)
+
+
+def cp_sw(s, T):
+    """s em kg/kg, T em °C -> J/(kg K)."""
+    S, Tk = 1000 * np.asarray(s, float), np.asarray(T, float) + 273.15
+    A = 5.328 - 9.76e-2 * S + 4.04e-4 * S ** 2
+    B = -6.913e-3 + 7.351e-4 * S - 3.15e-6 * S ** 2
+    C = 9.6e-6 - 1.927e-6 * S + 8.23e-9 * S ** 2
+    Dd = 2.5e-9 + 1.666e-9 * S - 7.125e-12 * S ** 2
+    return 1000 * (A + B * Tk + C * Tk ** 2 + Dd * Tk ** 3)
+
+
+def s_kgkg(S_gL, T_prep=25.0):
+    """Converte salinidade em g/L (preparo a ~25 °C) para kg/kg: s = S/ρ(s, 25 °C), por ponto fixo."""
+    S = np.asarray(S_gL, float) / 1000.0
+    s = S / 1.0
+    for _ in range(30):
+        s = S / (rho_sw(s, T_prep) / 1000.0)
+    return s
+
+
+def rho_sal(S_gL, T):
+    return rho_sw(s_kgkg(S_gL), T)
+
+
+def cp_sal(S_gL, T):
+    return cp_sw(s_kgkg(S_gL), T)
+
+
+U_RHOCP_REL = 0.005       # ρ·c_p dentro da validade das correlações
+U_RHOCP_REL_EXTRA = 0.02  # extrapolação acima de 160 g/kg
+
+
+def corrigir_termicos(df, area, S="S"):
+    """Refaz Q_in, GOR e STEC com ρ e c_p de Sharqawy (ρ na temperatura do medidor, ≈ T_1.5, tanque; c_p na média do
+    HX-3.1) e com a vazão de destilado V̇_d = J·A_m (tempo entre esvaziamentos), a mesma medida usada no GOR.
+    O totalizador de volume das planilhas tem saltos espúrios (7,2 a 14,4 L em 10 s) e não é mais usado (revisão 4).
+    Incerteza tipo B: propagação do incertezas_ees.py com os Pt100 só pela tolerância de catálogo (o desvio-padrão dos
+    registros entra dividido por √N_ef e é desprezível para a média da janela; revisão 4, ponto 4)."""
+    import sys
+    if str(DADOS / "INCERTEZAS") not in sys.path:
+        sys.path.insert(0, str(DADOS / "INCERTEZAS"))
+    import incertezas_ees as EES
+    df = df.copy()
+    s = s_kgkg(df[S])
+    rc_novo = rho_sal(df[S], df.T15) * cp_sal(df[S], (df.T13 + df.T14) / 2) / 1000.0   # kg/m³ · kJ/kgK
+    df["f_prop"] = rc_novo / (df.ib_RHO * df.ib_CP)
+    df["Qin"] = df.Qin * df.f_prop
+    df["GOR"] = df.GOR / df.f_prop
+    df["prod_tot"] = df["prod"]                      # vazão pelo totalizador (só diagnóstico)
+    df["prod"] = df.J * (df.modulo.map(AREA) if area is None else area)
+    df["STEC"] = df.Qin / df["prod"]
+    u_rc = np.where(s > 0.16, U_RHOCP_REL_EXTRA, U_RHOCP_REL)
+    rel = []
+    for r in df.itertuples():
+        x = EES.montar_entradas(fp_medio=r.ib_FP_medio, area=r.ib_area, fic11=r.ib_FIC11, ti13=r.ib_TI13,
+                                tic14=r.ib_TIC14, qic11_mS=r.ib_QIC11 / 1000, qi41=r.ib_QI41, vt=r.ib_VT, tt_h=r.ib_TT,
+                                cp=r.ib_CP, rho=r.ib_RHO, hlv=r.ib_HLV)
+        res = EES.propagar(x, EES.incertezas_absolutas(x, u_pt100(r.ib_TI13), u_pt100(r.ib_TIC14)))
+        rel.append({k: res[k]["incerteza"] / abs(res[k]["valor"]) for k in ("Q_ENTRADA", "GOR", "STEC_FLUXO")})
+    rel = pd.DataFrame(rel, index=df.index)
+    df["uB_Qin"] = df.Qin * np.hypot(rel.Q_ENTRADA, u_rc)
+    df["uB_GOR"] = df.GOR * np.hypot(rel.GOR, u_rc)
+    df["uB_STEC"] = df.STEC * np.hypot(rel.STEC_FLUXO, u_rc)
+    return df
+
+
 # ----------------------------------------------------------------------------- leitura dos ensaios
 def ler_ensaios() -> tuple[pd.DataFrame, dict]:
     """Devolve (tabela com 1 linha por ensaio, séries brutas por ensaio)."""
@@ -122,16 +246,19 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
             if cab[0] not in ("TIME", "TIME [s]"):
                 continue
             if mod == "PLICA13":
-                mask = _col(dados, "BE") == 1
-                vol = np.nansum(_col(dados, "BF"))
+                mask, n_cip = cortar_cip(_col(dados, "K"), _col(dados, "BE") == 1)
+                mask, n_estab = descartar_inicio(mask)
+                vol = np.nansum(_col(dados, "BF", mask))
                 t_h = mask.sum() * INTERVALO_S / 3600
                 datas = [r[COLS["BG"]] for r in dados]
                 inicio = next(d for d, m in zip(datas, mask) if m)
             else:
-                mask = np.ones(len(dados), bool)
+                mask, n_cip = cortar_cip(_col(dados, "K"), np.ones(len(dados), bool))
                 ak, a = _col(dados, "AK"), _col(dados, "A")
-                vol = ak[-1] - ak[0]
-                t_h = (a[-1] - a[0]) / 3600
+                mask, n_estab = descartar_inicio(mask, (a - a[0]) / 3600)
+                ini, fim = np.nonzero(mask)[0][[0, -1]]
+                vol = ak[fim] - ak[ini]
+                t_h = (a[fim] - a[ini]) / 3600
                 inicio = _data_inicio(dados, idx_csv)
             g = lambda k: _col(dados, k, mask)  # noqa: E731
             q_in = np.mean(g("AW"))
@@ -143,7 +270,7 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
             tcrit = stats.t.ppf(0.975, len(kd) - 2)
             u = ub[nome]
             linhas.append(dict(
-                modulo=mod, S=_salinidade(nome), rep=_replica(nome), aba=nome, inicio=inicio,
+                modulo=mod, S=_salinidade(nome), rep=_replica(nome), aba=nome, inicio=inicio, n_cip=n_cip, n_estab=n_estab,
                 n=int(mask.sum()), duracao_min=mask.sum() * INTERVALO_S / 60,
                 Vf=np.mean(g("B")), T12=np.mean(g("I")), T13=np.mean(g("J")), T14=np.mean(g("K")), T15=np.mean(g("L")),
                 sT12=np.std(g("I"), ddof=1), sT13=np.std(g("J"), ddof=1), sT14=np.std(g("K"), ddof=1),
@@ -165,6 +292,7 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
                 mask=mask, **{k: _col(dados, k) for k in ("B", "I", "J", "K", "L", "AM", "S")})
         wb.close()
     df = pd.DataFrame(linhas).sort_values(["modulo", "S", "rep"]).reset_index(drop=True)
+    df = corrigir_termicos(df, None)
     df["CV_int"] = 100 * df["sJ"] / df["J"]
     df["prod_kW"] = df["prod"] / (df["Qin"] / 1000)          # L/h por kW
     df["m3_dia_MW"] = 24000 / df["STEC"]  # 1 MW / STEC[kWh/m³] × 24 h
@@ -178,7 +306,8 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
     # u_B = propagação dos sensores de catálogo; U = t(n−1)·√(u_A² + u_B²))
     df["t_run"] = stats.t.ppf(0.975, df["n"] - 1)
     for k in ("12", "13", "14", "15"):
-        df["uT" + k] = np.hypot(df["sT" + k], u_pt100(df["T" + k]))
+        # só a tolerância do Pt100: a oscilação dos registros entra como s_T/√N_ef na média (desprezível; revisão 4)
+        df["uT" + k] = u_pt100(df["T" + k])
     df["U_J_run"] = df.t_run * np.hypot(df.sJ, df.uB_J)
     dTh, dTc = df.T14 - df.T15, df.T13 - df.T12
     urh = np.hypot(np.hypot(df.uT14, df.uT15) / dTh, U_B_VAZAO_REL)
@@ -200,6 +329,7 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
 ARQ_PAREAMENTO = DADOS / "TURBINA" / "pareamento_turbina.csv"
 ARQ_CIRCUITO = DADOS / "TURBINA" / "circuito_por_ensaio.csv"
 U_TEMP_LOOP = 0.1   # Pt100 do circuito da turbina [°C]
+U_B_FI01_REL = 0.03  # FI-01: 3 % da leitura (vazão do circuito de água quente)
 
 
 def juntar_turbina(df):
@@ -225,17 +355,24 @@ def juntar_turbina(df):
                 df.at[i, "data_corrigida"] = True
         if k in C.index:
             c = C.loc[k]
-            for col in ("TI09", "TI10", "TI01", "TI02", "TI03", "F01", "Q_WHRU_kW", "Q_R1_kW", "Q_exaustao_est_kW"):
+            for col in ("TI09", "TI10", "TI01", "TI02", "TI03", "TI04", "F01", "F03", "Q_WHRU_kW", "Q_R1_kW",
+                        "Q_exaustao_est_kW", "Q_HX_kW"):
                 df.at[i, col] = c[col]
     if "Q_WHRU_kW" in df:
         df["eta_rec"] = (df.Qin / 1000) / df.Q_WHRU_kW
         df["eta_total"] = (df.Qin / 1000) / (df.Q_WHRU_kW + df.Q_R1_kW)
         df["efet_WHRU"] = df.Q_WHRU_kW / df.Q_exaustao_est_kW
-        # u_B só das temperaturas (Pt100 ±0,1 °C); a parcela da vazão depende do fundo de escala do FI-01
+        # u_B: Pt100 do circuito (±0,1 °C) + vazão do FI-01 (3 % da leitura; decisão do usuário em 17/12/2026)
         dT = df.TI02 - df.TI01
-        df["uB_QWHRU"] = df.Q_WHRU_kW * np.sqrt(2) * U_TEMP_LOOP / dT
-        df["uB_QR1"] = (df.Q_WHRU_kW / dT) * np.sqrt(2) * U_TEMP_LOOP
+        dT_R1 = df.TI03 - df.TI02
+        df["uB_QWHRU"] = df.Q_WHRU_kW * np.hypot(np.sqrt(2) * U_TEMP_LOOP / dT, U_B_FI01_REL)
+        df["uB_QR1"] = df.Q_R1_kW * np.hypot(np.sqrt(2) * U_TEMP_LOOP / dT_R1, U_B_FI01_REL)
         df["uB_eta"] = df.eta_rec * np.hypot(df.uB_QWHRU / df.Q_WHRU_kW, df.uB_Qin / df.Qin)
+        # η_rec (revisão 4) = Q_in/(Q_WHRU + Q_R1): Q_WHRU + Q_R1 = ṁ c_p (TI-03 − TI-01)
+        dT_tot = df.TI03 - df.TI01
+        u_circ = np.hypot(np.sqrt(2) * U_TEMP_LOOP / dT_tot, U_B_FI01_REL)
+        df["uB_eta_tot"] = df.eta_total * np.hypot(u_circ, df.uB_Qin / df.Qin)
+        df["frac_R1_circ"] = df.Q_R1_kW / (df.Q_WHRU_kW + df.Q_R1_kW)
     return df
 
 
@@ -249,15 +386,18 @@ def resumo(df: pd.DataFrame, var: str, uB: str | None = None) -> pd.DataFrame:
         s = np.std(x, ddof=1)
         uA = s / math.sqrt(n)
         ub = float(np.mean(g[uB])) if uB else 0.0
-        t = stats.t.ppf(0.975, n - 1)
-        out.append(dict(modulo=mod, S=S, n=n, media=x.mean(), s=s, uA=uA, uB=ub, t=t,
-                        U95=t * math.hypot(uA, ub), CV_rep=100 * s / x.mean()))
+        uc = math.hypot(uA, ub)
+        # graus de liberdade efetivos (Welch–Satterthwaite, GUM G.4): u_A tem n−1 g.l.; u_B, de catálogo, ∞
+        nu = (n - 1) * (uc / uA) ** 4 if uA > 0 else math.inf
+        t = stats.t.ppf(0.975, min(nu, 1e6))
+        out.append(dict(modulo=mod, S=S, n=n, media=x.mean(), s=s, uA=uA, uB=ub, nu_ef=nu, t=t,
+                        U95=t * uc, CV_rep=100 * s / x.mean()))
     return pd.DataFrame(out)
 
 
 UB_DE = {"J": "uB_J", "GOR": "uB_GOR", "SR": "uB_SR", "Qin": "uB_Qin", "STEC": "uB_STEC", "kd": "uB_kd",
          "PI12": "uB_PI12", "PI14": "uB_PI14", "PI41": "uB_PI41", "m3_dia_MW": "uB_m3", "prod_kW": "uB_prod_kW",
-         "Q_WHRU_kW": "uB_QWHRU", "Q_R1_kW": "uB_QR1", "eta_rec": "uB_eta"}
+         "Q_WHRU_kW": "uB_QWHRU", "Q_R1_kW": "uB_QR1", "eta_rec": "uB_eta", "eta_total": "uB_eta_tot"}
 
 
 def resumo_todos(df):
@@ -299,29 +439,32 @@ def salinidade_critica(df, n_boot=20000, semente=1):
     rng = np.random.default_rng(semente)
     cel = {(m, S): df[(df.modulo == m) & (df.S == S)]["J"].to_numpy() for m in ARQ for S in (185, 235)}
 
-    def raiz(med):
-        d185 = med[("PLICA26", 185)] - med[("PLICA13", 185)]
-        d235 = med[("PLICA26", 235)] - med[("PLICA13", 235)]
-        if d185 * d235 > 0:
+    def difs(med):
+        return (med[("PLICA26", 185)] - med[("PLICA13", 185)], med[("PLICA26", 235)] - med[("PLICA13", 235)])
+
+    def raiz(d185, d235):
+        """Só o cruzamento no sentido previsto em H3: ΔJ(185) < 0 < ΔJ(235) (revisão 5)."""
+        if not (d185 < 0 < d235):
             return np.nan
         return 185 + 50 * (-d185) / (d235 - d185)
 
     medias = {k: v.mean() for k, v in cel.items()}
-    s_star = raiz(medias)
-    boot = []
-    for _ in range(n_boot):
-        boot.append(raiz({k: rng.choice(v, len(v), replace=True).mean() for k, v in cel.items()}))
-    boot = np.array(boot)
+    s_star = raiz(*difs(medias))
+    D = np.array([difs({k: rng.choice(v, len(v), replace=True).mean() for k, v in cel.items()}) for _ in range(n_boot)])
+    boot = np.array([raiz(a, b) for a, b in D])
     validos = boot[~np.isnan(boot)]
-    return dict(S_star=s_star, ic=np.percentile(validos, [2.5, 97.5]), frac_cruza=len(validos) / n_boot, medias=medias)
+    return dict(S_star=s_star, ic=np.percentile(validos, [2.5, 97.5]), frac_cruza=len(validos) / n_boot, medias=medias,
+                frac_treze=np.mean((D[:, 0] < 0) & (D[:, 1] < 0)),     # PLICA13 à frente nos dois níveis
+                frac_vinte=np.mean((D[:, 0] >= 0) & (D[:, 1] >= 0)),   # PLICA26 já à frente a 185
+                frac_oposto=np.mean((D[:, 0] >= 0) & (D[:, 1] < 0)))   # cruzamento no sentido oposto
 
 
 # ----------------------------------------------------------------------------- atividade da água e BPE (A3/H2)
 def atividade_agua(S_gL, T_C=70.0):
     """NaCl, modelo de Pitzer (β0 = 0,0765; β1 = 0,2664; Cφ = 0,00127; Aφ(T) linearizado).
-    Molalidade a partir da densidade da planilha (ρ = 0,741·S + 958,38)."""
+    Molalidade a partir da densidade da solução a 25 °C (Sharqawy et al., 2010)."""
     S = np.asarray(S_gL, float)
-    rho = 0.741 * S + 958.38
+    rho = rho_sal(S, 25.0)   # densidade da solução no preparo (Sharqawy; antes a reta das planilhas)
     m = (S / 58.443) / ((rho - S) / 1000)
     A_phi = 0.3915 + 0.00072 * (T_C - 25)
     sq = np.sqrt(m)

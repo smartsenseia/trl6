@@ -130,7 +130,7 @@ def fig_serie_temporal(df, series):
     # ensaio do PLICA13 com o maior trecho fora do regime estável (o PLICA26 já foi recortado na planilha)
     df13 = df[df.modulo == "PLICA13"].copy()
     df13["fora"] = [(~series[("PLICA13", a)]["mask"]).sum() for a in df13.aba]
-    aba = df13.sort_values("fora").iloc[-1].aba
+    aba = "35gl_exp3" if "35gl_exp3" in set(df13.aba) else df13.sort_values("fora").iloc[-1].aba  # mesmo ensaio da legenda
     s = series[("PLICA13", aba)]
     t, m = s["t_h"], s["mask"]
     fig, axs = plt.subplots(3, 1, figsize=(W2, 5.0), sharex=True, gridspec_kw=dict(height_ratios=[2, 1, 1]))
@@ -170,13 +170,14 @@ def fig_serie_temporal(df, series):
     axs[2].plot(t, s["AM"], color=TINTA, lw=0.8)
     axs[2].set_ylabel(r"$J$ [L\,m$^{-2}$\,h$^{-1}$]")
     axs[2].set_xlabel(r"Tempo de ensaio [h]")
-    axs[0].text(xc, 79, r"\textbf{CIP}", color="#1a5fb4", ha="center", va="top", fontsize=9)
-    axs[0].text(xc, 73, "aquecimento\ndesligado;\nsalmoura\ndescartada;\nágua de\nlimpeza", color="#1a5fb4",
+    axs[0].text(xc, 79, r"\textbf{enxágue}", color="#1a5fb4", ha="center", va="top", fontsize=9)
+    axs[0].text(xc, 73, "aquecimento\ndesligado;\nsalmoura\ndescartada;\nágua\nfiltrada", color="#1a5fb4",
                 ha="center", va="top", fontsize=6.5, linespacing=1.1)
     axs[1].text(xc, 1340, "vazão\nmantida", color="#1a5fb4", ha="center", va="bottom", fontsize=6.5, linespacing=1.1)
-    axs[2].text(xc, 3.43, "água sem sal:\nfluxo maior", color="#1a5fb4", ha="center", va="bottom", fontsize=6.5,
-                linespacing=1.1)
-    axs[0].text(0.01, 0.04, rf"PLICA13, {aba.replace('_', r'\_')}; cinza: regime estacionário; azul: limpeza (CIP)",
+    axs[2].text(xc, 3.0, "sem novas\ndescargas: último\nvalor do CLP", color="#1a5fb4", ha="center", va="bottom",
+                fontsize=6.5, linespacing=1.1)
+    S_txt, rep_txt = aba.split("gl")[0], aba.split("exp")[-1] if "exp" in aba else "1"
+    axs[0].text(0.01, 0.04, rf"PLICA13, {S_txt} g\,L$^{{-1}}$, réplica {rep_txt}; cinza: regime estacionário; azul: enxágue",
                 transform=axs[0].transAxes, fontsize=7.5, color=TINTA2)
     for ax, l in zip(axs, "abc"):
         eixo(ax, sal=False)
@@ -525,8 +526,8 @@ def tab_sintese(df, R):
 def tab_calor(R):
     tem = "Q_WHRU_kW" in R
     L = [r"\begin{tabular}{@{}llcccccc@{}}", r"\toprule",
-         r"Módulo & $S$ [g\,L$^{-1}$] & $\dot Q_{in}$ [kW] & $\dot Q_{WHRU}$ [kW] & $\dot Q_{R1}$ [kW] & $\eta_{rec}$ & "
-         r"$\dot Q_{in}/(\dot Q_{WHRU}+\dot Q_{R1})$ & STEC [kWh\,m$^{-3}$] \\",
+         r"Módulo & $S$ [g\,L$^{-1}$] & $\dot Q_{in}$ [kW] & $\dot Q_{WHRU}$ [kW] & $\dot Q_{R1}$ [kW] & "
+         r"$\eta_{rec} = \dot Q_{in}/(\dot Q_{WHRU}+\dot Q_{R1})$ & $\dot Q_{in}/\dot Q_{WHRU}$ & STEC [kWh\,m$^{-3}$] \\",
          r"\midrule"]
     g = lambda v, mod, S: R[v][(R[v].modulo == mod) & (R[v].S == S)].iloc[0]  # noqa: E731
     for mod in D.ARQ:
@@ -534,7 +535,7 @@ def tab_calor(R):
             q, st_ = g("Qin", mod, S), g("STEC", mod, S)
             if tem:
                 w, r1, e, et = g("Q_WHRU_kW", mod, S), g("Q_R1_kW", mod, S), g("eta_rec", mod, S), g("eta_total", mod, S)
-                circ = f"{pm(w.media, w.U95)} & {pm(r1.media, r1.U95)} & {pm(e.media, e.U95)} & ${n(et.media, 2)}$"
+                circ = f"{pm(w.media, w.U95)} & {pm(r1.media, r1.U95)} & {pm(et.media, et.U95)} & ${n(e.media, 2)}$"
             else:
                 circ = r"\todo{} & \todo{} & \todo{} & \todo{}"
             L.append((mod if i == 0 else "") + f" & {S} & {pm(q.media / 1000, q.U95 / 1000)} & {circ} & "
@@ -581,17 +582,19 @@ def tab_l1(R):
 def tab_ensaios(df):
     d = df.sort_values(["modulo", "ordem"]).reset_index(drop=True)
     cab = ["ID", "Data", "Módulo", "$S$", "Janela [min]", r"$\dot V_f$", "$T_{1.2}$", "$T_{1.3}$", "$T_{1.4}$", "$T_{1.5}$",
-           "PI-1.2", "PI-1.4", "PI-4.1", "$J$", "GOR", "STEC", "$SR$", "Fech."]
+           "PI-1.2", "PI-1.4", "PI-4.1", r"$\kappa_f$", r"$\kappa_d$", "$J$", "GOR", "STEC", "$SR$", "Fech."]
     un = ["", "", "", r"[g\,L$^{-1}$]", "", r"[L\,h$^{-1}$]", r"[$^\circ$C]", r"[$^\circ$C]", r"[$^\circ$C]", r"[$^\circ$C]",
-          "[mbar]", "[mbar]", "[mbar]", r"[L\,m$^{-2}$\,h$^{-1}$]", "[--]", r"[kWh\,m$^{-3}$]", r"[\%]", "[--]"]
-    L = [r"\begin{tabular}{@{}rllrrrrrrrrrrrrrrr@{}}", r"\toprule", " & ".join(cab) + r" \\", " & ".join(un) + r" \\",
+          "[mbar]", "[mbar]", "[mbar]", r"[mS\,cm$^{-1}$]", r"[$\mu$S\,cm$^{-1}$]", r"[L\,m$^{-2}$\,h$^{-1}$]", "[--]",
+          r"[kWh\,m$^{-3}$]", r"[\%]", "[--]"]
+    L = [r"\begin{tabular}{@{}rllrrrrrrrrrrrrrrrrr@{}}", r"\toprule", " & ".join(cab) + r" \\", " & ".join(un) + r" \\",
          r"\midrule"]
     for i, r in d.iterrows():
         data = r.inicio.strftime("%d/%m/%Y") if pd.notna(r.inicio) else "--"
         if bool(r.get("data_corrigida", False)):
             data += r"\textsuperscript{a}"
         L.append(" & ".join([str(i + 1), data, r.modulo, str(r.S), n(r.duracao_min, 0), n(r.Vf, 0), n(r.T12, 1), n(r.T13, 1),
-                             n(r.T14, 1), n(r.T15, 1), n(r.PI12, 0), n(r.PI14, 0), n(r.PI41, 1), n(r.J, 3), n(r.GOR, 3),
+                             n(r.T14, 1), n(r.T15, 1), n(r.PI12, 0), n(r.PI14, 0), f"${n(r.PI41, 1)}$", n(r.kf, 1),
+                             n(r.kd, 1 if r.kd < 100 else 0), n(r.J, 3), n(r.GOR, 3),
                              n(r.STEC, 0), n(r.SR, 2), n(r.balanco, 3)]) + r" \\")
         if i == 14:
             L.append(r"\midrule")
@@ -602,10 +605,11 @@ def tab_ensaios(df):
 def tab_orcamento(df, R):
     """Contribuições para a incerteza tipo B (propagação GUM) no ensaio de referência PLICA26, 35 g/L, exp3."""
     r = df[(df.modulo == "PLICA26") & (df.S == 35) & (df.rep == 3)].iloc[0]
-    x = EES.montar_entradas(fp_medio=r.ib_FP_medio, area=r.ib_area, fic11=r.ib_FIC11, ti13=r.ib_TI13, tic14=r.ib_TIC14,
-                            qic11_mS=r.ib_QIC11 / 1000, qi41=r.ib_QI41, vt=r.ib_VT, tt_h=r.ib_TT, cp=r.ib_CP, rho=r.ib_RHO,
+    x = EES.montar_entradas(fp_medio=r.J, area=r.ib_area, fic11=r.Vf, ti13=r.T13, tic14=r.T14,
+                            qic11_mS=r.kf, qi41=r.kd, vt=r.ib_VT, tt_h=r.ib_TT,
+                            cp=float(D.cp_sal(35, (r.T13 + r.T14) / 2)) / 1000, rho=float(D.rho_sal(35, r.T15)),
                             hlv=r.ib_HLV)
-    u = EES.incertezas_absolutas(x, r.ib_u_TI13, r.ib_u_TIC14)
+    u = EES.incertezas_absolutas(x, D.u_pt100(r.T13), D.u_pt100(r.T14))
     res = EES.propagar(x, u)
     base = EES.modelo(x)
     deriv = {}
@@ -614,17 +618,25 @@ def tab_orcamento(df, R):
         xp, xm = dict(x), dict(x)
         xp[k] += h; xm[k] -= h
         deriv[k] = {s: (EES.modelo(xp)[s] - EES.modelo(xm)[s]) / (2 * h) for s in EES.SAIDAS}
-    sensor = {"TIC14": "TIC-1.4 (Pt100 cl.\\,B): $\\sqrt{s^2 + u_{Pt}^2}$", "TI13": "TI-1.3 (Pt100 cl.\\,B): $\\sqrt{s^2 + u_{Pt}^2}$",
+    # o GOR do modelo EES não usa ρ; reescala para o GOR corrigido do ensaio (Tabela 16), revisão 5
+    fg = r.GOR / base["GOR"]
+    base = dict(base); base["GOR"] = r.GOR
+    res = dict(res); res["GOR"] = dict(res["GOR"]); res["GOR"]["incerteza"] *= fg
+    for k in deriv:
+        deriv[k]["GOR"] *= fg
+    sensor = {"TIC14": "TIC-1.4 (Pt100 cl.\\,B): $u_{Pt}$", "TI13": "TI-1.3 (Pt100 cl.\\,B): $u_{Pt}$",
               "FIC11": "FIC-1.1, 3{,}5\\,\\%", "T": "Tempo inverso, 5\\,s", "TT": "Relógio do CLP, 5\\,s",
               "VT": "Volume totalizado, 2\\,\\%", "QIC11": "QIC-1.1, 2\\,\\% + 5\\,$\\mu$S/cm", "QI41": "QI-4.1, 3\\,\\%",
               "A": "Arestas $A$, $B$, $C$", "L": "Dimensões $L$, $H$", "CP": "Correlação $c_p(S)$",
-              "HLV": "Tabela $\\Delta h_v(S)$", "RHO": "Correlação $\\rho(S)$"}
+              "HLV": "$h_{fg}$ da água pura", "RHO": "Correlação $\\rho(S)$",
+              "KLS": "Chaves LS-4.1/4.2, 1\\,\\% (estimada)"}
     simb = {"TIC14": "$T_{1.4}$ [$^\\circ$C]", "TI13": "$T_{1.3}$ [$^\\circ$C]", "FIC11": "$\\dot V_f$ [L\\,h$^{-1}$]",
             "T": "$t$ [h]", "TT": "$t_{tot}$ [h]", "VT": "$V_{tot}$ [L]", "QIC11": "$\\kappa_f$ [$\\mu$S\\,cm$^{-1}$]",
             "QI41": "$\\kappa_d$ [$\\mu$S\\,cm$^{-1}$]", "A": "$a$ [m]", "L": "$L$ [m]", "CP": "$c_p$ [kJ\\,kg$^{-1}$\\,K$^{-1}$]",
-            "HLV": "$\\Delta h_v$ [kJ\\,kg$^{-1}$]", "RHO": "$\\rho$ [kg\\,m$^{-3}$]"}
+            "HLV": "$\\Delta h_v$ [kJ\\,kg$^{-1}$]", "RHO": "$\\rho$ [kg\\,m$^{-3}$]",
+            "KLS": "$V_d/V_{geom}$ [--]"}
     nomes = {"FP": ("$J$", r"L\,m$^{-2}$\,h$^{-1}$", "J"), "GOR": ("GOR", "--", "GOR"), "IJR": ("$SR$", r"\%", "SR"),
-             "Q_ENTRADA": (r"$\dot Q_{in}$", "W", "Qin"), "HEAT_RECOVERY": ("STEC", r"kWh\,m$^{-3}$", "STEC")}
+             "Q_ENTRADA": (r"$\dot Q_{in}$", "W", "Qin"), "STEC_FLUXO": ("STEC", r"kWh\,m$^{-3}$", "STEC")}
     L = [r"\begin{tabular}{@{}llllrrr@{}}", r"\toprule",
          r"Indicador & Grandeza $X_i$ & Sensor / método & Valor & $u_B(X_i)$ & $\partial Y/\partial X_i$ & Contribuição [\%] \\",
          r"\midrule"]
@@ -644,11 +656,16 @@ def tab_orcamento(df, R):
         esc = 1 if rv != "Qin" else 1
         L.append(rf"& \multicolumn{{6}}{{l}}{{\textit{{$Y = {n(base[s_], 4 if abs(base[s_]) < 100 else 1)}$; $u_B(Y) = {n(res[s_]['incerteza'], 4 if res[s_]['incerteza'] < 1 else 1)}$ "
                  rf"(este ensaio); condição 35\,g\,L$^{{-1}}$: $u_A = {n(rr.uA * esc, 4 if rr.uA < 1 else 1)}$, "
-                 rf"$\bar u_B = {n(rr.uB * esc, 4 if rr.uB < 1 else 1)}$, $t_{{0,95;2}} = {n(rr.t, 3)}$, $U_{{95}} = {n(rr.U95 * esc, 3 if rr.U95 < 1 else 1)}$}}}} \\")
+                 rf"$\bar u_B = {n(rr.uB * esc, 4 if rr.uB < 1 else 1)}$, $k_{{95}} = {n(rr.t, 2)}$, $U_{{95}} = {n(rr.U95 * esc, 3 if rr.U95 < 1 else 1)}$}}}} \\")
         L.append(r"\addlinespace")
     L[-1] = r"\bottomrule"
     L.append(r"\end{tabular}")
     escrever("tab_orcamento", "\n".join(L) + "\n")
+
+
+def R_eta_U(df):
+    r = D.resumo(df, "eta_total", "uB_eta_tot")
+    return r.U95.min(), r.U95.max()
 
 
 def macros(df, R, crit, an, anc):
@@ -662,6 +679,8 @@ def macros(df, R, crit, an, anc):
         "SstarDJa": n(crit["medias"][("PLICA26", 185)] - crit["medias"][("PLICA13", 185)], 2),
         "SstarDJb": n(crit["medias"][("PLICA26", 235)] - crit["medias"][("PLICA13", 235)], 2),
         "SstarFracSem": n(100 * (1 - crit["frac_cruza"]), 0),
+        "SstarFracTreze": n(100 * crit["frac_treze"], 0), "SstarFracVinte": n(100 * crit["frac_vinte"], 0),
+        "SstarFracOposto": n(100 * crit["frac_oposto"], 0),
         "AncovaF": n(i.F, 1), "AncovaP": "<0{,}001" if i["PR(>F)"] < 0.001 else n(i["PR(>F)"], 3), "AncovaEta": n(i.eta_p2, 2),
         "AncovaTp": n(anc.loc["T12", "PR(>F)"], 2),
         "BalMin": n(df.balanco.min(), 3), "BalMax": n(df.balanco.max(), 3),
@@ -679,14 +698,123 @@ def macros(df, R, crit, an, anc):
             "QexhMin": n(df.Q_exaustao_est_kW.min(), 0), "QexhMax": n(df.Q_exaustao_est_kW.max(), 0),
             "EfetMin": n(df.efet_WHRU.min(), 2), "EfetMax": n(df.efet_WHRU.max(), 2),
             "NcorrigidasVinte": str(int(df[df.modulo == "PLICA26"].data_corrigida.sum())),
+            "FracCircMin": n(100 * df.frac_R1_circ[r1 > 1].min(), 0), "FracCircMax": n(100 * df.frac_R1_circ.max(), 0),
+            "CargaRumMin": n(100 * r1[r1 > 1].min() / 12, 0), "CargaRumMax": n(100 * r1.max() / 12, 0),
+            "EtaTotUmin": n(R_eta_U(df)[0], 2), "EtaTotUmax": n(R_eta_U(df)[1], 2),
         })
+        ge = D.resumo(df, "eta_total", "uB_eta_tot")
+        for mod, k in (("PLICA13", "Treze"), ("PLICA26", "Vinte")):
+            e = ge[ge.modulo == mod].media
+            m[f"EtaCond{k}Min"], m[f"EtaCond{k}Max"] = n(e.min(), 2), n(e.max(), 2)
+    # calor entregue e produção por módulo (Seção 3.3.5, médias das réplicas por condição)
+    gq = df.groupby(["modulo", "S"])[["Qin", "prod", "STEC"]].mean()
+    for mod, k in (("PLICA13", "Treze"), ("PLICA26", "Vinte")):
+        q = gq.loc[mod, "Qin"] / 1000
+        m[f"Qin{k}Min"] = n(q.min(), 1)
+        m[f"Qin{k}Max"] = n(q.max(), 1)
+        m[f"Prod{k}A"] = n(gq.loc[(mod, 35), "prod"], 0)
+        m[f"Prod{k}B"] = n(gq.loc[(mod, 235), "prod"], 0)
+        m[f"STEC{k}C"] = n(gq.loc[(mod, 135), "STEC"], 0)
+        m[f"QinSobe{k}"] = n(100 * (gq.loc[(mod, 235), "Qin"] / gq.loc[(mod, 35), "Qin"] - 1), 0)
+        m[f"ProdRaz{k}"] = n(gq.loc[(mod, 35), "prod"] / gq.loc[(mod, 235), "prod"], 1)
+        # κd por réplica na mesma salinidade (revisão 5): razão réplica 3 / réplica 1
+        kr = df[df.modulo == mod].pivot_table(index="S", columns="rep", values="kd")
+        rz = kr[3] / kr[1]
+        m[f"KdRep{k}Min"], m[f"KdRep{k}Max"] = n(rz.min(), 1), n(rz.max(), 1)
+        m[f"KdRepUm{k}"], m[f"KdRepTres{k}"] = n(kr.loc[235, 1], 0), n(kr.loc[235, 3], 0)
+        kfm = df.groupby(["modulo", "S"]).kf.mean()
+        dk = [100 * (1 - kfm[("PLICA13", S)] / kfm[("PLICA26", S)]) for S in (35, 85, 135)]
+        m["KfDifMin"], m["KfDifMax"] = n(min(dk), 1), n(max(dk), 1)
+        m["KfEnsCinco"] = n(df[(df.modulo == "PLICA13") & (df.S == 235) & (df.rep == 1)].kf.iloc[0], 1)
+    # corte da janela no início do CIP (revisão de 17/12/2026)
+    cip = df[df.n_cip > 0].n_cip * D.INTERVALO_S / 60
+    m["NcipEnsaios"] = str(len(cip))
+    m["NcipMinMin"] = n(cip.min(), 1) if len(cip) else "0"
+    m["NcipMinMax"] = n(cip.max(), 1) if len(cip) else "0"
     for mod, k in (("PLICA13", "Treze"), ("PLICA26", "Vinte")):
         for v in ("J", "GOR", "STEC", "SR"):
             for S in (35, 235):
                 r = R[v][(R[v].modulo == mod) & (R[v].S == S)].iloc[0]
                 d = casas(r.U95)
                 m[f"{v}{k}{'A' if S == 35 else 'B'}"] = f"{n(r.media, d)} \\pm {n(r.U95, d)}"
-    txt = "".join(f"\\newcommand{{\\val{k}}}{{{v}}}\n" for k, v in m.items())
+                # só a média (texto corrido: Resumo, H1, Conclusões), sem digitar números à mão
+                m[f"m{v}{k}{'A' if S == 35 else 'B'}"] = n(r.media, {"J": 2, "GOR": 2, "STEC": 0, "SR": 2}[v])
+        # fração do calor entregue ao módulo que veio do banco R1 (potência elétrica)
+        if "Q_R1_kW" in df:
+            f = 100 * df[df.modulo == mod].Q_R1_kW / (df[df.modulo == mod].Qin / 1000)
+            m[f"FracRum{k}Min"], m[f"FracRum{k}Max"] = n(f[f > 5].min(), 0), n(f.max(), 0)
+    g = lambda v, mod, S: R[v][(R[v].modulo == mod) & (R[v].S == S)].iloc[0].media  # noqa: E731
+    m["GORdifA"] = n(100 * (g("GOR", "PLICA26", 35) / g("GOR", "PLICA13", 35) - 1), 0)      # % GOR 26 vs 13 a 35
+    m["GORrazB"] = n(g("GOR", "PLICA26", 235) / g("GOR", "PLICA13", 235), 1)                # razão a 235
+    m["JdifA"] = n(100 * (g("J", "PLICA13", 35) / g("J", "PLICA26", 35) - 1), 0)            # % J 13 vs 26 a 35
+    for mod, k in (("PLICA13", "Treze"), ("PLICA26", "Vinte")):
+        m[f"Jqueda{k}"] = n(100 * (1 - g("J", mod, 235) / g("J", mod, 35)), 0)
+        m[f"STECrazao{k}"] = n(g("STEC", mod, 235) / g("STEC", mod, 35), 1)
+    # ---- revisão 4 (17/12/2026)
+    # teste de Welch para ΔJ = J26 − J13 a 185 e 235 g/L (a inversão não é significativa)
+    for S, sfx in ((185, "A"), (235, "B")):
+        x26 = df[(df.modulo == "PLICA26") & (df.S == S)].J.to_numpy()
+        x13 = df[(df.modulo == "PLICA13") & (df.S == S)].J.to_numpy()
+        w = stats.ttest_ind(x26, x13, equal_var=False)
+        ci = w.confidence_interval(0.95)
+        m[f"Welch{sfx}d"] = n(x26.mean() - x13.mean(), 2)
+        m[f"Welch{sfx}p"] = n(w.pvalue, 2)
+        m[f"Welch{sfx}a"], m[f"Welch{sfx}b"] = n(ci.low, 2), n(ci.high, 2)
+    for r_ in (1, 2, 3):
+        d26 = df[(df.modulo == "PLICA26") & (df.S == 235) & (df.rep == r_)].J.iloc[0]
+        d13 = df[(df.modulo == "PLICA13") & (df.S == 235) & (df.rep == r_)].J.iloc[0]
+        m[f"DJrep{'UDT'[r_ - 1]}"] = n(d26 - d13, 2)
+    # H3 nas duas escalas: interação módulo × salinidade em J e GOR, linear e em ln
+    for v in ("J", "GOR"):
+        lin = an[v].loc["C(modulo):C(S)"] if v in an else D.anova(df, v).loc["C(modulo):C(S)"]
+        lg = D.anova(df.assign(**{"ln" + v: np.log(df[v])}), "ln" + v).loc["C(modulo):C(S)"]
+        m[f"Int{v}F"], m[f"Int{v}p"] = n(lin.F, 1), (r"<0{,}001" if lin["PR(>F)"] < 0.001 else "= " + n(lin["PR(>F)"], 2))
+        m[f"IntLn{v}p"] = n(lg["PR(>F)"], 2)
+    gG = df.groupby(["modulo", "S"]).GOR.mean().unstack(0)
+    dif = gG.PLICA26 - gG.PLICA13
+    m["GORdifAbsMin"], m["GORdifAbsMax"] = n(dif.min(), 2), n(dif.max(), 2)
+    m["GORrazA"] = n(gG.loc[35, "PLICA26"] / gG.loc[35, "PLICA13"], 2)
+    # Levene centrado na média (o da Tabela usa a mediana: Brown–Forsythe)
+    for v, nome in (("GOR", "GOR"), ("lnSTEC", "STEC"), ("SR", "SR"), ("J", "J")):
+        d_ = df.assign(lnSTEC=np.log(df.STEC))
+        m[f"LevMedia{nome}"] = n(stats.levene(*[g[v].to_numpy() for _, g in d_.groupby(["modulo", "S"])],
+                                             center="mean").pvalue, 2)
+    # janelas estacionárias (depois do corte do enxágue e dos 30 min iniciais) e T_1.4 aceita
+    m["JanMin"], m["JanMax"] = n(df.duracao_min.min(), 0), n(df.duracao_min.max(), 0)
+    m["JanMed"] = n(df.duracao_min.median(), 0)
+    m["NJanCurta"] = str(int((df.duracao_min < 60).sum()))
+    m["TquatorzeMin"], m["TquatorzeMax"] = n(df.T14.min(), 1), n(df.T14.max(), 1)
+    # pressão de entrada do condensador por módulo (35 e 235 g/L) e vazão do PLICA26 em alta salinidade
+    for mod, k in (("PLICA13", "Treze"), ("PLICA26", "Vinte")):
+        pr = R["PI12"][R["PI12"].modulo == mod].set_index("S").media
+        m[f"PIdoze{k}A"], m[f"PIdoze{k}B"] = n(pr.loc[35], 0), n(pr.loc[235], 0)
+        m[f"PIdoze{k}Dif"] = n(pr.loc[235] - pr.loc[35], 0)
+        m[f"PIdoze{k}Max"] = n(df[df.modulo == mod].PI12.max(), 0)
+    a26 = df[(df.modulo == "PLICA26") & (df.S >= 185)]
+    m["VfVinteAltaMin"], m["VfVinteAltaMax"] = n(a26.Vf.min(), 0), n(a26.Vf.max(), 0)
+    m["PIVinteAltaMin"], m["PIVinteAltaMax"] = n(a26.PI12.min(), 0), n(a26.PI12.max(), 0)
+    # propriedades: correção de ρ·c_p (Sharqawy) frente às retas das planilhas
+    fp = df.groupby("S").f_prop.mean()
+    m["FpropA"], m["FpropB"] = n(100 * (fp.loc[35] - 1), 1), n(100 * (fp.loc[235] - 1), 1)
+    gs = df.assign(x=df.GOR * df.STEC).x
+    m["GSmin"], m["GSmax"] = n(gs.min(), 0), n(gs.max(), 0)
+    dv = 100 * (df["prod_tot"] / df["prod"] - 1)
+    m["TotDesvMax"] = n(dv.abs().max(), 0)
+    m["SRmin"] = n(df.SR.min(), 2)
+    if "Q_HX_kW" in df:   # lado quente do HX-3.1 (FI-03, TI-03, TI-04): verificação de Q_in
+        m["FtresMin"], m["FtresMax"] = n(df.F03.min(), 2), n(df.F03.max(), 2)
+        m["DTtqMin"], m["DTtqMax"] = n((df.TI03 - df.TI04).min(), 1), n((df.TI03 - df.TI04).max(), 1)
+        m["QhxMin"], m["QhxMax"] = n(df.Q_HX_kW.min(), 1), n(df.Q_HX_kW.max(), 1)
+    # limiares de estabilidade (Seção 2.6): CV_int ≤ 5 %, CV_rep ≤ 10 %, β > 0 significativo em ≤ 1 réplica
+    dd = df.assign(bsig=(df.beta > 0) & (df.beta_p < 0.05))
+    est = dd.groupby(["modulo", "S"]).agg(cvi=("CV_int", "mean"), J=("J", "mean"), sJ=("J", "std"), nb=("bsig", "sum"))
+    est["ok"] = (est.cvi <= 5) & (100 * est.sJ / est.J <= 10) & (est.nb <= 1)
+    for mod, k in (("PLICA13", "Treze"), ("PLICA26", "Vinte")):
+        e = est.loc[mod]
+        _ok = [str(S) for S in e.index[e.ok]]
+        m[f"Estaveis{k}"] = (", ".join(_ok[:-1]) + " e " + _ok[-1]) if len(_ok) > 1 else (_ok[0] if _ok else "nenhuma")
+        m[f"NEstaveis{k}"] = str(int(e.ok.sum()))
+    txt ="".join(f"\\newcommand{{\\val{k}}}{{{v}}}\n" for k, v in m.items())
     escrever("valores", txt)
 
 

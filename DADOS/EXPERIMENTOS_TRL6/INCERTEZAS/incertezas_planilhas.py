@@ -106,6 +106,7 @@ PARAMETROS = [  # (chave, rótulo, valor, unidade)
     ("RHO_D", "Densidade do destilado (GOR por balanço)", ees.RHO_DESTILADO, "kg/m³"),
     ("u_RHO_D", "Incerteza da densidade do destilado", ees.INCERTEZAS_FIXAS["RHO_D"][1], "kg/m³"),
     ("V", "V = A·B·C·1000", None, "L"),
+    ("u_LS", "Repetibilidade relativa do volume entre as chaves LS-4.1/LS-4.2 (estimada, sem calibração gravimétrica)", ees.INCERTEZAS_FIXAS["KLS"][1], "—"),
 ]
 
 
@@ -215,7 +216,7 @@ def formulas_ensaio(d, plica, r, P):
         "u_TIC14": f"=SQRT({c['sd_TIC14']}^2+({P['pt_a0']}+{P['pt_a1']}*ABS({c['TIC14']}))^2)",
         "dT": f"={c['TIC14']}-{c['TI13']}",
         "u_dT": f"=SQRT({c['u_TIC14']}^2+{c['u_TI13']}^2)",
-        "urV": f"=SQRT(3)*{P['u_aresta']}/{P['aresta']}",
+        "urV": f"=SQRT(3*({P['u_aresta']}/{P['aresta']})^2+{P['u_LS']}^2)",
         "urT": f"={P['u_T']}/{c['T']}",
         # FP = V/(T·L·H)
         "FP": f"={P['V']}/({c['T']}*{c['L']}^2)",

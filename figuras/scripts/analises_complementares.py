@@ -212,6 +212,24 @@ def main():
             m[f"Areq{k}{sfx}"] = n(r.A, 0)
             m[f"Qreq{k}{sfx}"] = n(r.Q, 0)
     m["KdRazaoMin"], m["KdRazaoMax"] = n(b["razao_min"], 1), n(b["razao_max"], 1)
+    # revisão 4: tempo até J* cair 10 % pela inclinação e pelo seu IC; produção por MW e STEC a 150 g/L
+    tt = t["PLICA26"]
+    sl, U = tt["slope"], tt["U"]
+    m["DezH"] = n(10 / abs(sl), 0)
+    m["DezHa"], m["DezHb"] = n(10 / abs(sl - U), 0), (n(10 / abs(sl + U), 0) if sl + U < 0 else r"\infty")
+    g = df.groupby(["modulo", "S"]).STEC.mean()
+    for mod, k in (("PLICA13", "Treze"), ("PLICA26", "Vinte")):
+        m[f"MWdia{k}A"] = n(24000 / g.loc[(mod, 35)], 0)
+        m[f"MWdia{k}B"] = n(24000 / g.loc[(mod, 235)], 0)
+        m[f"STECcent{k}"] = n(np.interp(150, SAL, [g.loc[(mod, S)] for S in SAL]), 0)
+    eco = []
+    for Sf in (150, 235):
+        r13 = dim[(dim.modulo == "PLICA13") & (dim.Sf == Sf)].iloc[0]
+        r26 = dim[(dim.modulo == "PLICA26") & (dim.Sf == Sf)].iloc[0]
+        eco.append((100 * (1 - r13.A / r26.A), 100 * (1 - r26.Q / r13.Q)))
+    eco = np.array(eco)
+    m["EcoAreaMin"], m["EcoAreaMax"] = n(eco[:, 0].min(), 0), n(eco[:, 0].max(), 0)
+    m["EcoCalorMin"], m["EcoCalorMax"] = n(eco[:, 1].min(), 0), n(eco[:, 1].max(), 0)
     G.escrever("valores_analises", "".join(f"\\newcommand{{\\va{k}}}{{{v}}}\n" for k, v in m.items()))
     for k, v in m.items():
         print(f"  {k} = {v}")

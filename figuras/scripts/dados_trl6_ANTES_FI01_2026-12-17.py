@@ -1,0 +1,372 @@
+"""Extração dos 30 ensaios (PLICA13 e PLICA26, salmoura sintética) e estatísticas do artigo.
+
+Fontes: DADOS/EXPERIMENTOS_TRL6/PLICA13|PLICA26/RESULTS/RESULTS_PLICA*.xlsx (valores calculados pelo Excel)
+        e a aba INCERTEZAS_B de cada planilha (incertezas tipo B propagadas pelos sensores).
+
+Regras (iguais às planilhas):
+  PLICA13 -> só registros em regime estável (coluna BE = 1); volume/tempo do regime estável.
+  PLICA26 -> todos os registros (a janela estacionária já foi recortada na planilha);
+             volume e tempo totais = último − primeiro registro.
+Incerteza expandida de cada condição (módulo × salinidade), GUM:
+  u_A = s/√n (n = 3 réplicas), u_B = média das u_B propagadas das réplicas,
+  U95 = k·√(u_A² + u_B²), k = t(0,975; ν_ef), ν_ef de Welch–Satterthwaite = (n−1)·(u_c/u_A)⁴
+  (u_B de catálogo com ∞ g.l.; revisão de 16/12/2026; antes k = 4,303 fixo).
+"""
+from __future__ import annotations
+
+import glob
+import math
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import numpy as np
+import openpyxl
+import pandas as pd
+from scipy import stats
+
+RAIZ = Path(__file__).resolve().parents[2]
+DADOS = RAIZ / "DADOS" / "EXPERIMENTOS_TRL6"
+ARQ = {"PLICA13": DADOS / "PLICA13" / "RESULTS" / "RESULTS_PLICA13.xlsx",
+       "PLICA26": DADOS / "PLICA26" / "RESULTS" / "RESULTS_PLICA26.xlsx"}
+AREA = {"PLICA13": 12.96, "PLICA26": 25.92}
+VAZAO_NOM = {"PLICA13": 1500.0, "PLICA26": 2000.0}
+SALINIDADES = [35, 85, 135, 185, 235]
+INTERVALO_S = 10.0
+
+# índices (0-based) das colunas nas abas de ensaio
+COLS = dict(A=0, B=1, I=8, J=9, K=10, L=11, M=12, N=13, O=14, P=15, Q=16, S=18, AK=36, AL=37, AM=38, AN=39, AO=40,
+         AW=48, AY=50, AZ=51, BB=53, BC=54, BE=56, BF=57, BG=58)
+# colunas da aba INCERTEZAS_B (0-based)
+IB = dict(aba=0, u_FP=27, u_GOR=29, u_IJR=31, u_Q=33, u_HR=35)
+# entradas da propagação gravadas na INCERTEZAS_B (para o orçamento de incertezas)
+IB_ENTRADAS = dict(area=4, L=5, FP_medio=6, T=7, FIC11=8, TI13=9, u_TI13=11, TIC14=12, u_TIC14=14,
+                   CP=17, RHO=18, HLV=19, QIC11=20, QI41=21, VT=22, TT=23)
+
+# Incertezas-padrão dos sensores (distribuição normal, valor declarado tomado como incerteza-padrão,
+# como no EES / GUM; NÃO dividir por √3). Mesmos valores da propagação de incertezas_ees.py.
+U_B_KAPPA_REL = 0.03    # QI-4.1: 3 % da leitura (catálogo Bürkert 8222)
+U_B_VAZAO_REL = 0.035   # FIC-1.1: 3,5 % da leitura (catálogo Bürkert 8041, fator K padrão)
+
+
+def u_pt100(T):
+    """Pt100 classe B do skid (catálogo Günther 74-WTH, EN 60751): 0,30 + 0,005·|T| [K]."""
+    return 0.30 + 0.005 * np.abs(T)
+U_B_PRESSAO = 20.0      # PI-1.2 / PI-1.4 [mbar]: 1 % do fundo de escala de 2 bar
+U_B_PRESSAO_GAP = 25.0  # PI-4.1 [mbar]: classe 2,5 em 1 bar
+
+
+def _salinidade(nome):
+    return int(nome.split("gl")[0])
+
+
+def _replica(nome):
+    return int(nome.split("_exp")[1]) if "_exp" in nome else 1
+
+
+def _linhas(ws):
+    rows = list(ws.iter_rows(values_only=True))
+    if not rows or rows[0][0] not in ("TIME", "TIME [s]"):
+        return (rows[0] if rows else (None,)), []
+    dados = [r for r in rows[1:] if len(r) > COLS["B"] and isinstance(r[COLS["B"]], (int, float))]
+    return rows[0], dados
+
+
+def _col(dados, k, mask=None):
+    v = np.array([r[COLS[k]] if isinstance(r[COLS[k]], (int, float)) else np.nan for r in dados], dtype=float)
+    return v if mask is None else v[mask]
+
+
+# ----------------------------------------------------------------------------- datas do PLICA26 (via CSV)
+def _indice_csv(pasta: Path):
+    idx = {}
+    for f in glob.glob(str(pasta / "**" / "*.csv"), recursive=True):
+        with open(f, encoding="latin-1") as fh:
+            for linha in fh.read().splitlines()[1:]:
+                p = linha.split(";")
+                if len(p) < 16:
+                    continue
+                try:
+                    fmt = "%d/%m/%Y %H:%M:%S" if p[0].count(":") == 2 else "%d/%m/%Y %H:%M"
+                    dt = datetime.strptime(p[0], fmt)
+                    chave = tuple(round(float(p[i].replace(",", ".")), 3) for i in (1, 9, 10, 13, 14))
+                except ValueError:
+                    continue
+                idx.setdefault(chave, dt)
+    return idx
+
+
+def _data_inicio(dados, idx):
+    for k, r in enumerate(dados[:20]):
+        try:
+            chave = tuple(round(float(r[COLS[c]]), 3) for c in ("B", "J", "K", "N", "O"))
+        except (TypeError, ValueError):
+            continue
+        if chave in idx:
+            return idx[chave] - timedelta(seconds=INTERVALO_S * k)
+    return None
+
+
+# ----------------------------------------------------------------------------- corte no início do CIP
+T_CORTE_AQUEC = 75.0   # mesmo limiar do critério de regime (TIC-1.4 >= 75 °C)
+
+
+def inicio_cip(K, mask):
+    """Índice do início do CIP (corte do aquecimento) ou None.
+    Há CIP no registro quando ele termina com T_1.4 abaixo de 75 °C (aquecimento desligado); o início é o
+    primeiro instante a partir do qual T_1.4 fica mais de 0,5 K abaixo da mediana da janela e não volta mais."""
+    if not mask.any() or not np.isfinite(K[-1]) or K[-1] >= T_CORTE_AQUEC:
+        return None
+    k_ref = np.nanmedian(K[mask])
+    abaixo = K < k_ref - 0.5
+    return next(i for i in range(len(K)) if abaixo[i:].all())
+
+
+def cortar_cip(K, mask):
+    """Janela estacionária sem os registros a partir do início do CIP (revisão de 17/12/2026)."""
+    i = inicio_cip(K, mask)
+    if i is None:
+        return mask, 0
+    novo = mask.copy()
+    novo[i:] = False
+    return novo, int(mask.sum() - novo.sum())
+
+
+# ----------------------------------------------------------------------------- leitura dos ensaios
+def ler_ensaios() -> tuple[pd.DataFrame, dict]:
+    """Devolve (tabela com 1 linha por ensaio, séries brutas por ensaio)."""
+    linhas, series = [], {}
+    idx_csv = None
+    for mod, arq in ARQ.items():
+        wb = openpyxl.load_workbook(arq, data_only=True, read_only=True)
+        ub = {r[IB["aba"]]: r for r in wb["INCERTEZAS_B"].iter_rows(min_row=2, values_only=True)
+              if r[IB["aba"]] and isinstance(r[IB["u_FP"]], (int, float))}
+        if mod == "PLICA26":
+            idx_csv = _indice_csv(DADOS / "PLICA26" / "TXT")
+        for nome in wb.sheetnames:
+            ws = wb[nome]
+            cab, dados = _linhas(ws)
+            if cab[0] not in ("TIME", "TIME [s]"):
+                continue
+            if mod == "PLICA13":
+                mask, n_cip = cortar_cip(_col(dados, "K"), _col(dados, "BE") == 1)
+                vol = np.nansum(_col(dados, "BF", mask))
+                t_h = mask.sum() * INTERVALO_S / 3600
+                datas = [r[COLS["BG"]] for r in dados]
+                inicio = next(d for d, m in zip(datas, mask) if m)
+            else:
+                mask, n_cip = cortar_cip(_col(dados, "K"), np.ones(len(dados), bool))
+                ak, a = _col(dados, "AK"), _col(dados, "A")
+                fim = np.nonzero(mask)[0][-1]
+                vol = ak[fim] - ak[0]
+                t_h = (a[fim] - a[0]) / 3600
+                inicio = _data_inicio(dados, idx_csv)
+            g = lambda k: _col(dados, k, mask)  # noqa: E731
+            q_in = np.mean(g("AW"))
+            prod = vol / t_h  # L/h
+            kd = g("S")
+            # inclinação da condutividade do destilado (análise A6)
+            t_rel = np.arange(len(dados))[mask] * INTERVALO_S / 3600
+            reg = stats.linregress(t_rel, kd)
+            tcrit = stats.t.ppf(0.975, len(kd) - 2)
+            u = ub[nome]
+            linhas.append(dict(
+                modulo=mod, S=_salinidade(nome), rep=_replica(nome), aba=nome, inicio=inicio, n_cip=n_cip,
+                n=int(mask.sum()), duracao_min=mask.sum() * INTERVALO_S / 60,
+                Vf=np.mean(g("B")), T12=np.mean(g("I")), T13=np.mean(g("J")), T14=np.mean(g("K")), T15=np.mean(g("L")),
+                sT12=np.std(g("I"), ddof=1), sT13=np.std(g("J"), ddof=1), sT14=np.std(g("K"), ddof=1),
+                sT15=np.std(g("L"), ddof=1),
+                PI12=np.mean(g("N")), PI14=np.mean(g("O")), PI41=np.mean(g("P")),
+                kf=np.mean(g("Q")), kd=np.mean(kd),
+                J=np.mean(g("AM")), sJ=np.std(g("AM"), ddof=1), GOR=np.mean(g("AO")), GOR_CLP=np.mean(g("AN")),
+                SR=np.mean(g("BC") if mod == "PLICA13" else g("AL")),
+                Qin=q_in, prod=prod, vol=vol, t_h=t_h, STEC=q_in / prod,
+                balanco=(np.mean(g("AZ")) + np.mean(g("BB"))) / np.mean(g("AY")),
+                beta=reg.slope, beta_U=tcrit * reg.stderr, beta_p=reg.pvalue,
+                uB_J=u[IB["u_FP"]], uB_GOR=u[IB["u_GOR"]], uB_SR=u[IB["u_IJR"]], uB_Qin=u[IB["u_Q"]],
+                uB_STEC=u[IB["u_HR"]],
+                Qh=np.mean(g("AY")), Qc=np.mean(g("AZ")) + np.mean(g("BB")),
+                **{"ib_" + k: u[i] for k, i in IB_ENTRADAS.items()},
+            ))
+            series[(mod, nome)] = dict(
+                t_h=_col(dados, "A") / 3600 if mod == "PLICA26" else np.arange(len(dados)) * INTERVALO_S / 3600,
+                mask=mask, **{k: _col(dados, k) for k in ("B", "I", "J", "K", "L", "AM", "S")})
+        wb.close()
+    df = pd.DataFrame(linhas).sort_values(["modulo", "S", "rep"]).reset_index(drop=True)
+    df["CV_int"] = 100 * df["sJ"] / df["J"]
+    df["prod_kW"] = df["prod"] / (df["Qin"] / 1000)          # L/h por kW
+    df["m3_dia_MW"] = 24000 / df["STEC"]  # 1 MW / STEC[kWh/m³] × 24 h
+    df["uB_kd"] = U_B_KAPPA_REL * df["kd"]
+    df["uB_PI12"] = U_B_PRESSAO
+    df["uB_PI14"] = U_B_PRESSAO
+    df["uB_PI41"] = U_B_PRESSAO_GAP
+    df["uB_m3"] = df["m3_dia_MW"] * df["uB_STEC"] / df["STEC"]
+    df["uB_prod_kW"] = df["prod_kW"] * df["uB_Qin"] / df["Qin"]
+    # incerteza total expandida POR ENSAIO (mesma convenção das abas de ensaio: u_A = desvio dos registros,
+    # u_B = propagação dos sensores de catálogo; U = t(n−1)·√(u_A² + u_B²))
+    df["t_run"] = stats.t.ppf(0.975, df["n"] - 1)
+    for k in ("12", "13", "14", "15"):
+        df["uT" + k] = np.hypot(df["sT" + k], u_pt100(df["T" + k]))
+    df["U_J_run"] = df.t_run * np.hypot(df.sJ, df.uB_J)
+    dTh, dTc = df.T14 - df.T15, df.T13 - df.T12
+    urh = np.hypot(np.hypot(df.uT14, df.uT15) / dTh, U_B_VAZAO_REL)
+    urc = np.hypot(np.hypot(df.uT13, df.uT12) / dTc, U_B_VAZAO_REL)
+    df["U_Qh_run"] = df.t_run * df.Qh * urh
+    df["U_Qc_run"] = df.t_run * df.Qc * urc
+    # razão do balanço: a vazão cancela, ficam as temperaturas
+    df["U_bal_run"] = df.t_run * df.balanco * np.hypot(np.hypot(df.uT14, df.uT15) / dTh, np.hypot(df.uT13, df.uT12) / dTc)
+    df["U_dTef_run"] = df.t_run * 0.5 * np.sqrt(df.uT12 ** 2 + df.uT13 ** 2 + df.uT14 ** 2 + df.uT15 ** 2)
+    df["dT_cond"] = df["T13"] - df["T12"]
+    df["dT_aq"] = df["T14"] - df["T13"]
+    df = juntar_turbina(df)
+    # ordem cronológica por módulo (datas corrigidas pelo pareamento com a turbina, quando disponível)
+    df["ordem"] = df.groupby("modulo")["inicio"].rank(method="first").astype(int)
+    return df, series
+
+
+# ----------------------------------------------------------------------------- circuito da turbina
+ARQ_PAREAMENTO = DADOS / "TURBINA" / "pareamento_turbina.csv"
+ARQ_CIRCUITO = DADOS / "TURBINA" / "circuito_por_ensaio.csv"
+U_TEMP_LOOP = 0.1   # Pt100 do circuito da turbina [°C]
+
+
+def juntar_turbina(df):
+    """Acrescenta a data real do ensaio (pareamento com os registros da turbina) e as grandezas do circuito
+    (TURBINA/parear_turbina.py). Sem esses arquivos, devolve df inalterado."""
+    df = df.copy()
+    df["inicio_clp"] = df["inicio"]
+    df["data_corrigida"] = False
+    if not (ARQ_PAREAMENTO.exists() and ARQ_CIRCUITO.exists()):
+        return df
+    P = pd.read_csv(ARQ_PAREAMENTO, sep=";", decimal=",", parse_dates=["inicio_skid", "inicio_turbina"])
+    C = pd.read_csv(ARQ_CIRCUITO, sep=";", decimal=",")
+    P = P.set_index(["modulo", "aba"])
+    C = C.set_index(["modulo", "aba"])
+    for i, r in df.iterrows():
+        k = (r.modulo, r.aba)
+        if k in P.index:
+            p = P.loc[k]
+            real = pd.Timestamp.combine(p.inicio_turbina.date(), r.inicio.time())
+            df.at[i, "confianca_turbina"] = p.confianca
+            if real.normalize() != r.inicio.normalize():
+                df.at[i, "inicio"] = real
+                df.at[i, "data_corrigida"] = True
+        if k in C.index:
+            c = C.loc[k]
+            for col in ("TI09", "TI10", "TI01", "TI02", "TI03", "F01", "Q_WHRU_kW", "Q_R1_kW", "Q_exaustao_est_kW"):
+                df.at[i, col] = c[col]
+    if "Q_WHRU_kW" in df:
+        df["eta_rec"] = (df.Qin / 1000) / df.Q_WHRU_kW
+        df["eta_total"] = (df.Qin / 1000) / (df.Q_WHRU_kW + df.Q_R1_kW)
+        df["efet_WHRU"] = df.Q_WHRU_kW / df.Q_exaustao_est_kW
+        # u_B só das temperaturas (Pt100 ±0,1 °C); a parcela da vazão depende do fundo de escala do FI-01
+        dT = df.TI02 - df.TI01
+        df["uB_QWHRU"] = df.Q_WHRU_kW * np.sqrt(2) * U_TEMP_LOOP / dT
+        df["uB_QR1"] = (df.Q_WHRU_kW / dT) * np.sqrt(2) * U_TEMP_LOOP
+        df["uB_eta"] = df.eta_rec * np.hypot(df.uB_QWHRU / df.Q_WHRU_kW, df.uB_Qin / df.Qin)
+    return df
+
+
+# ----------------------------------------------------------------------------- estatística por condição
+def resumo(df: pd.DataFrame, var: str, uB: str | None = None) -> pd.DataFrame:
+    """Média, desvio, u_A, u_B, U95 e CV_rep por módulo × salinidade."""
+    out = []
+    for (mod, S), g in df.groupby(["modulo", "S"]):
+        x = g[var].to_numpy(float)
+        n = len(x)
+        s = np.std(x, ddof=1)
+        uA = s / math.sqrt(n)
+        ub = float(np.mean(g[uB])) if uB else 0.0
+        uc = math.hypot(uA, ub)
+        # graus de liberdade efetivos (Welch–Satterthwaite, GUM G.4): u_A tem n−1 g.l.; u_B, de catálogo, ∞
+        nu = (n - 1) * (uc / uA) ** 4 if uA > 0 else math.inf
+        t = stats.t.ppf(0.975, min(nu, 1e6))
+        out.append(dict(modulo=mod, S=S, n=n, media=x.mean(), s=s, uA=uA, uB=ub, nu_ef=nu, t=t,
+                        U95=t * uc, CV_rep=100 * s / x.mean()))
+    return pd.DataFrame(out)
+
+
+UB_DE = {"J": "uB_J", "GOR": "uB_GOR", "SR": "uB_SR", "Qin": "uB_Qin", "STEC": "uB_STEC", "kd": "uB_kd",
+         "PI12": "uB_PI12", "PI14": "uB_PI14", "PI41": "uB_PI41", "m3_dia_MW": "uB_m3", "prod_kW": "uB_prod_kW",
+         "Q_WHRU_kW": "uB_QWHRU", "Q_R1_kW": "uB_QR1", "eta_rec": "uB_eta"}
+
+
+def resumo_todos(df):
+    vs = ["J", "GOR", "SR", "Qin", "STEC", "kd", "PI12", "PI14", "PI41", "m3_dia_MW", "prod_kW",
+          "Vf", "T12", "T13", "T14", "T15", "kf", "CV_int", "balanco"]
+    if "Q_WHRU_kW" in df:
+        vs += ["Q_WHRU_kW", "Q_R1_kW", "eta_rec", "eta_total", "TI09", "TI10", "efet_WHRU"]
+    return {v: resumo(df, v, UB_DE.get(v)) for v in vs}
+
+
+# ----------------------------------------------------------------------------- ANOVA / ANCOVA
+def anova(df: pd.DataFrame, var: str) -> pd.DataFrame:
+    import statsmodels.formula.api as smf
+    from statsmodels.stats.anova import anova_lm
+    m = smf.ols(f"{var} ~ C(modulo) * C(S)", data=df).fit()
+    a = anova_lm(m, typ=2)
+    ss_res = a.loc["Residual", "sum_sq"]
+    a["eta_p2"] = a["sum_sq"] / (a["sum_sq"] + ss_res)
+    a.attrs["shapiro_p"] = stats.shapiro(m.resid).pvalue
+    a.attrs["levene_p"] = stats.levene(*[g[var].to_numpy() for _, g in df.groupby(["modulo", "S"])]).pvalue
+    a.attrs["modelo"] = m
+    return a
+
+
+def ancova(df: pd.DataFrame, var: str = "J") -> pd.DataFrame:
+    """var ~ módulo × S (contínua) + T12: o termo módulo:S compara as inclinações J(S) entre módulos."""
+    import statsmodels.formula.api as smf
+    from statsmodels.stats.anova import anova_lm
+    m = smf.ols(f"{var} ~ C(modulo) * S + T12", data=df).fit()
+    a = anova_lm(m, typ=2)
+    a["eta_p2"] = a["sum_sq"] / (a["sum_sq"] + a.loc["Residual", "sum_sq"])
+    a.attrs["modelo"] = m
+    return a
+
+
+# ----------------------------------------------------------------------------- salinidade crítica (A1)
+def salinidade_critica(df, n_boot=20000, semente=1):
+    """Raiz de J26(S) − J13(S) entre 185 e 235 g/L por interpolação linear das médias; IC por bootstrap das réplicas."""
+    rng = np.random.default_rng(semente)
+    cel = {(m, S): df[(df.modulo == m) & (df.S == S)]["J"].to_numpy() for m in ARQ for S in (185, 235)}
+
+    def raiz(med):
+        d185 = med[("PLICA26", 185)] - med[("PLICA13", 185)]
+        d235 = med[("PLICA26", 235)] - med[("PLICA13", 235)]
+        if d185 * d235 > 0:
+            return np.nan
+        return 185 + 50 * (-d185) / (d235 - d185)
+
+    medias = {k: v.mean() for k, v in cel.items()}
+    s_star = raiz(medias)
+    boot = []
+    for _ in range(n_boot):
+        boot.append(raiz({k: rng.choice(v, len(v), replace=True).mean() for k, v in cel.items()}))
+    boot = np.array(boot)
+    validos = boot[~np.isnan(boot)]
+    return dict(S_star=s_star, ic=np.percentile(validos, [2.5, 97.5]), frac_cruza=len(validos) / n_boot, medias=medias)
+
+
+# ----------------------------------------------------------------------------- atividade da água e BPE (A3/H2)
+def atividade_agua(S_gL, T_C=70.0):
+    """NaCl, modelo de Pitzer (β0 = 0,0765; β1 = 0,2664; Cφ = 0,00127; Aφ(T) linearizado).
+    Molalidade a partir da densidade da planilha (ρ = 0,741·S + 958,38)."""
+    S = np.asarray(S_gL, float)
+    rho = 0.741 * S + 958.38
+    m = (S / 58.443) / ((rho - S) / 1000)
+    A_phi = 0.3915 + 0.00072 * (T_C - 25)
+    sq = np.sqrt(m)
+    phi = 1 - A_phi * sq / (1 + 1.2 * sq) + m * (0.0765 + 0.2664 * np.exp(-2 * sq)) + m ** 2 * 0.00127
+    return np.exp(-2 * m * phi * 0.018015)
+
+
+def elevacao_ebulicao(S_gL, T_C):
+    """BPE [K] ≈ R·T²/(M·Δh_v)·(−ln a_w) (Clausius–Clapeyron)."""
+    T = np.asarray(T_C, float) + 273.15
+    hv = (2501 - 2.361 * (T - 273.15)) * 1000
+    return 461.5 * T ** 2 / hv * (-np.log(atividade_agua(S_gL, T - 273.15)))
+
+
+def forca_motriz_efetiva(df):
+    dT = ((df["T14"] - df["T13"]) + (df["T15"] - df["T12"])) / 2
+    T_h = (df["T14"] + df["T15"]) / 2
+    return dT - elevacao_ebulicao(df["S"], T_h), dT

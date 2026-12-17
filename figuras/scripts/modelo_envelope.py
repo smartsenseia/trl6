@@ -7,7 +7,8 @@ Geometria (Tabela de módulos do artigo): envelope com 2,7 m de comprimento e 2,
 folha de condensação com coeficiente de 7900 W/m²K.
 
 Propriedades (S em g/L, T em °C):
-  ρ = 0,741·S + 958,38 e c_p = 4,1984 − 0,0044·S (as mesmas retas das planilhas);
+  ρ e c_p: Sharqawy et al. (2010) (dados_trl6.rho_sal/cp_sal), com S em g/L convertida para kg/kg a 25 °C
+  (antes: as retas das planilhas; revisão 4, 17/12/2026);
   μ e λ: Sharqawy et al. (2010), com s = S/ρ em kg/kg (extrapoladas acima de 0,12 kg/kg);
   D (NaCl): 1,61e-9 m²/s a 25 °C corrigido por Stokes–Einstein (T/μ);
   atividade da água: Pitzer (dados_trl6.atividade_agua); p_sat: Antoine (água).
@@ -36,16 +37,17 @@ RHO_D = 998.0
 
 
 # ----------------------------------------------------------------------------- propriedades
-def rho(S):
-    return 0.741 * np.asarray(S, float) + 958.38
+def rho(S, T=46.0):
+    """kg/m³; sem T, na temperatura típica do medidor de vazão (tanque, ≈ T_1.5)."""
+    return D.rho_sal(S, T)
 
 
-def cp(S):
-    return (4.1984 - 0.0044 * np.asarray(S, float)) * 1000.0
+def cp(S, T=60.0):
+    return D.cp_sal(S, T)
 
 
 def s_kgkg(S):
-    return np.asarray(S, float) / rho(S)
+    return D.s_kgkg(S)
 
 
 def mu(S, T):
@@ -85,20 +87,22 @@ def hfg(T):
     return (2501.0 - 2.361 * np.asarray(T, float)) * 1000.0
 
 
+HLV_GOR = 2350.0e3   # J/kg: h_fg da água pura usado no GOR das planilhas (não reduzido pela salinidade)
+
+
 def hfg_planilha(S):
-    """Calor latente "corrigido" por concentração das planilhas (usado na definição do GOR)."""
-    x = np.array([35, 85, 135, 185, 235], float)
-    y = np.array([2260, 2100, 1960, 1880, 1790], float) * 1000
-    return np.interp(S, x, y, left=None, right=None) if np.ndim(S) else float(np.interp(S, x, y))
+    """Calor latente da definição do GOR nas planilhas: h_fg da água pura, ~2350 kJ/kg em todas as salinidades
+    (antes desta revisão o modelo ainda usava a tabela antiga, 2260 a 1790 kJ/kg, e subestimava o GOR em alta S)."""
+    return np.full(np.shape(S), HLV_GOR) if np.ndim(S) else HLV_GOR
 
 
 # ----------------------------------------------------------------------------- canal com espaçador
 def canal(S, T, V_env_Lh):
     """Velocidade, Re, Pr, Sc, Nu, Sh, h, k e camadas limite no canal com espaçador."""
     v = V_env_Lh / 3.6e6 / A_ESC
-    r, m, l, Dm = rho(S), mu(S, T), lam(S, T), difus(S, T)
+    r, m, l, Dm = rho(S, T), mu(S, T), lam(S, T), difus(S, T)
     Re = r * v * D_H / m
-    Pr = m * cp(S) / l
+    Pr = m * cp(S, T) / l
     Sc = m / (r * Dm)
     Nu = 0.065 * Re ** 0.875 * Pr ** 0.25
     Sh = 0.065 * Re ** 0.875 * Sc ** 0.25
@@ -107,12 +111,15 @@ def canal(S, T, V_env_Lh):
     return dict(v=v, Re=Re, Pr=Pr, Sc=Sc, Nu=Nu, Sh=Sh, h=h, k=k, dT=l / h, dc=Dm / k, lam=l, D=Dm)
 
 
-def polarizacao(S, Th, Tc, J_Lm2h, V_env):
-    """Equação de polarização do artigo: T_m = T_b − J ρ Δh_v / h;  S_m/S_b = exp(J_v/k).
+def polarizacao(S, Th, Tc, J_Lm2h, V_env, q_total=None):
+    """Equação de polarização do artigo: T_m = T_b − q/h, com q o fluxo de calor total que a salmoura cede à membrana
+    (latente + conduzido; revisão 4: antes só J ρ Δh_v);  S_m/S_b = exp(J_v/k).
     Fator φ = redução relativa da diferença de pressão de vapor entre o canal quente e o frio."""
     c = canal(S, Th, V_env)
     jm = J_Lm2h * RHO_D / 3.6e6                  # kg/m²s
-    dTm = jm * hfg(Th) / c["h"]
+    q_lat = jm * hfg(Th)
+    q = q_lat if q_total is None else np.asarray(q_total, float)
+    dTm = q / c["h"]
     cpf = np.exp(J_Lm2h / 3.6e6 / c["k"])
     Tm = Th - dTm
     Sm = S * cpf
@@ -121,7 +128,7 @@ def polarizacao(S, Th, Tc, J_Lm2h, V_env):
     dp_m = aw_m * psat(Tm) - psat(Tc)
     dp_T = aw_b * psat(Tm) - psat(Tc)            # só polarização de temperatura
     return dict(c, dTm=dTm, Tm=Tm, CP=cpf, Sm=Sm, dp_b=dp_b, dp_m=dp_m, phi=1 - dp_m / dp_b,
-                phi_T=1 - dp_T / dp_b)
+                phi_T=1 - dp_T / dp_b, q=q, q_lat=q_lat, eta_th=q_lat / q)
 
 
 # ----------------------------------------------------------------------------- modelo 1D do envelope
@@ -151,7 +158,7 @@ def simular(S, T12, T14, Vf_Lh, n_env, B, Ug, comprimento=L_ENV, npt=41):
     entra em x = L (T14) e sai em x = 0 (T15). Devolve J [L/m²h], GOR (definição das planilhas), T13, T15, Q_in [W]."""
     V_env = Vf_Lh / n_env
     m = V_env / 3.6e6 * rho(S)                    # kg/s por envelope
-    c_ = cp(S)
+    c_ = cp(S, 0.5 * (T12 + T14))
     Tm_ = 0.5 * (T12 + T14)
     hh = canal(S, Tm_ + 2, V_env)["h"]
     hc = canal(S, Tm_ - 2, V_env)["h"]
@@ -175,6 +182,6 @@ def simular(S, T12, T14, Vf_Lh, n_env, B, Ug, comprimento=L_ENV, npt=41):
     J = np.trapezoid(j, xs) / comprimento * 3600 / RHO_D * 1000          # L/m²h
     md = J * PERIM * comprimento / 3600 * RHO_D / 1000                    # kg/s por envelope
     T13, T15 = Tc[-1], Th[0]
-    Qin = m * c_ * (T14 - T13)
+    Qin = m * cp(S, 0.5 * (T13 + T14)) * (T14 - T13)
     GOR = md * hfg_planilha(S) / Qin
     return dict(J=J, GOR=GOR, T13=T13, T15=T15, Qin=Qin * n_env, ok=sol.success, dTpol=np.mean(Th - Thm))
