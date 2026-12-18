@@ -1,6 +1,6 @@
 """Campanha 2 (água de produção real, PLICA26): figuras, tabelas e macros do artigo.
 
-Lê RESULTS_PLICA26_PW.xlsx (abas PW_EXP1..3, regime estável na coluna BE, incertezas tipo B na aba INCERTEZAS_B) e,
+Lê RESULTS_PLICA26_PW.xlsx (abas PW_EXP1..3, regime estável na coluna DD (ESTÁVEL), incertezas tipo B na aba INCERTEZAS_B) e,
 para comparação, as planilhas da Campanha 1 (via dados_trl6.ler_ensaios).
 
 Gera
@@ -48,16 +48,16 @@ def ler_pw():
     for i in (1, 2, 3):
         nome = f"PW_EXP{i}"
         cab, dados = D._linhas(wb[nome])
-        mask, n_cip = D.cortar_cip(D._col(dados, "K"), D._col(dados, "BE") == 1)
+        mask, n_cip = D.cortar_cip(D._col(dados, "K"), D._col(dados, "ESTAVEL") == 1)
         if n_cip:
             print(f"  {nome}: {n_cip} registros cortados no início do CIP")
         mask, n_estab = D.descartar_inicio(mask)
         g = lambda k: D._col(dados, k, mask)  # noqa: E731
-        vol = np.nansum(D._col(dados, "BF", mask))
+        vol = np.nansum(D._col(dados, "DV", mask))
         t_h = mask.sum() * D.INTERVALO_S / 3600
         q_in = np.mean(g("AW"))
         prod = vol / t_h
-        datas = [r[D.COLS["BG"]] for r in dados]
+        datas = [r[D.COLS["DATA"]] for r in dados]
         u = ub[nome]
         # inclinação de J dentro do ensaio (%/h da média), revisão 4
         t_rel = np.arange(len(dados))[mask] * D.INTERVALO_S / 3600
@@ -69,7 +69,7 @@ def ler_pw():
             modulo="PW", S=35, rep=i, aba=nome, inicio=next(d for d, m in zip(datas, mask) if m), n=int(mask.sum()),
             t_h=t_h, Vf=np.mean(g("B")), Vf_min=np.min(g("B")), Vf_max=np.max(g("B")),
             T12=np.mean(g("I")), T13=np.mean(g("J")), T14=np.mean(g("K")), T15=np.mean(g("L")), PI12=np.mean(g("N")), PI14=np.mean(g("O")),
-            kf=np.mean(g("Q")), kd=np.mean(g("S")), J=np.mean(g("AM")), GOR=np.mean(g("AO")), GOR_CLP=np.mean(g("AN")), SR=np.mean(g("BC")),
+            kf=np.mean(g("Q")), kd=np.mean(g("S")), J=np.mean(g("AM")), GOR=np.mean(g("AO")), GOR_CLP=np.mean(g("AN")), SR=np.mean(g("IJR_CALC")),
             Qin=q_in, prod=prod, vol=vol, STEC=q_in / prod, modulo_area=25.92,
             uB_J=u[D.IB["u_FP"]], uB_GOR=u[D.IB["u_GOR"]], uB_SR=u[D.IB["u_IJR"]], uB_Qin=u[D.IB["u_Q"]],
             uB_STEC=u[D.IB["u_HR"]]))
@@ -82,7 +82,8 @@ def ler_pw():
 
 
 def resumo_pw(pw):
-    """Média ± U95 dos 3 ensaios (mesmo método da Campanha 1: u_A = s/√3, u_B = média, t com 2 g.l.)."""
+    """Média ± U95 dos 3 ensaios (mesmo método da Campanha 1: aba INCERTEZAS da planilha da PW para J, GOR, SR, STEC e
+    Q_in; demais grandezas: u_A = s/√3, u_B = média, t de Welch–Satterthwaite)."""
     out = {}
     for v in ["J", "GOR", "SR", "STEC", "Qin", "kd", "kf", "Vf", "T12", "T14", "Seq"]:
         r = D.resumo(pw, v, D.UB_DE.get(v) if v in D.UB_DE and D.UB_DE[v] in pw else None).iloc[0]

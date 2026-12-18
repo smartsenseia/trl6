@@ -112,7 +112,7 @@ def modelo(x: dict) -> dict:
     IJR = (x["QIC11"] - x["QI41"]) / x["QIC11"] * 100
     Q = dT * (x["CP"] * 1000) * ((x["FIC11"] / (1000 * 3600)) * x["RHO"])
     HR = Q / (x["VT"] / x["TT"])
-    # extras do PLICA13 (mesmas definições das colunas BD e BJ26 da planilha)
+    # extras do PLICA13 (mesmas definições da coluna DC = GOR_BALANÇO e do indicador CQ2 = STEC pelo fluxo da planilha)
     rho_d = x.get("RHO_D", RHO_DESTILADO)
     vazao_kg_s = (FP * x["L"] * x["H"] / 1000) * (rho_d / 3600)
     GOR_B = vazao_kg_s * x["HLV"] * 1000 / Q

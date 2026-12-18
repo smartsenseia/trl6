@@ -13,7 +13,7 @@ Aba INCERTEZAS_B (tudo em fórmulas do Excel, recalcula sozinha se os dados muda
   * entradas de cada ensaio lidas dos registros da própria aba: médias de FIC-1.1, QIC-1.1, QI-4.1, FP médio,
     VT (volume total), TT (tempo total), Cp/ρ/h_fg corrigidos pela salinidade;
   * temperaturas TI-1.3 (TI13) e TIC-1.4 (TIC14): dispersão = desvio padrão dos registros, sensor = Pt100 classe B
-    de catálogo (0,30 + 0,005·|T| K), u = √(s² + u_Pt100²);
+    de catálogo (0,30 + 0,005·|T| K), u = √((s/√N)² + u_Pt100²) (incerteza da MÉDIA da janela, N registros; 18/12/2026);
   * vazão, condutividades: exatidão de catálogo tomada como incerteza-padrão (distribuição normal);
   * propagação analítica (1ª ordem, igual ao EES) para FP, GOR, IJR, Q_ENTRADA, HEAT_RECOVERY (STEC) e,
     no PLICA13, GOR (CLP), GOR por balanço e STEC pelo fluxo;
@@ -22,9 +22,16 @@ Células tipo B ligadas à INCERTEZAS_B e totais expandidos U = t·√(u_A² + u
   PLICA26  abas de ensaio BN2/BS2/BW2 (FP, GOR, IJR; totais já existentes em BO2/BT2/BX2);
            INCERTEZAS -HEAT linha 2 (u_B do calor = média dos ensaios da concentração);
            RESUMO: INC_B_STEC, INC_A_STEC, INC_TOTAL_STEC, INC_B_CALOR, INC_TOTAL_CALOR (t da coluna I).
-  PLICA13  abas de ensaio BJ30/BJ35/BJ40 (totais já existentes em BJ31/BJ36/BJ41) e novas linhas BI45:BK52
-           (calor de entrada, STEC pelo tanque, STEC pelo fluxo, GOR CLP, GOR por balanço);
-           INCERTEZAS coluna H (u_B) de todos os indicadores; RESUMO colunas novas com calor e STEC.
+  PLICA13  abas de ensaio BN2/BS2/BW2 (FP, GOR, IJR; totais já existentes em BO2/BT2/BX2) e colunas CT:DA da
+  e PW     linha 2 (calor de entrada, STEC pelo tanque, STEC pelo fluxo, GOR CLP, GOR por balanço);
+           INCERTEZAS coluna H (u_B) de todos os indicadores; RESUMO colunas com calor e STEC.
+Aba INCERTEZAS (por condição, 3 ensaios; criada no PLICA26 em 18/12/2026 no formato do PLICA13): u_A = s/√n entre
+  ensaios, u_B = média das u_B dos ensaios, t com ν_ef de Welch–Satterthwaite (coluna L), U = t·√(u_A²+u_B²).
+  PLICA26: INC_A_GOR (BR2) passou a ser o desvio do GOR corrigido (AO), coerente com BQ2; INCERTEZAS_B ganhou
+  GOR (CLP) e STEC pelo fluxo = calor de entrada/(FP·área) com as u_B (mesmas colunas do PLICA13).
+Layout das abas de ensaio do PLICA13 e da PW (igual ao do PLICA26 desde 18/12/2026): indicadores na linha 2 em
+BC:DA (nome e unidade na linha 1), colunas por registro IJR_CALC, GOR_BALANÇO, ESTÁVEL, ΔV e DATA/HORA em DB:DF.
+As fórmulas usam funções do Excel (MÉDIASES, DESVPAD.A(SE(...)) matricial, SOMAQUAD), como nas planilhas.
 Depois de recalcular no Excel, o script confere as fórmulas contra a propagação numérica do incertezas_ees.py.
 """
 from __future__ import annotations
@@ -41,6 +48,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter as L
+from openpyxl.worksheet.formula import ArrayFormula
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import incertezas_ees as ees  # noqa: E402
@@ -51,7 +59,44 @@ PADRAO = {
     "PLICA26": AQUI.parent / "PLICA26" / "RESULTS" / "RESULTS_PLICA26.xlsx",
     "PW": AQUI.parent / "PW REAL" / "RESULTS" / "RESULTS_PLICA26_PW.xlsx",
 }
-FORMATO_13 = ("PLICA13", "PW")  # planilhas com regime estável na coluna BE e indicadores em BI:BK
+FORMATO_13 = ("PLICA13", "PW")  # planilhas com regime estável na coluna DD (ESTÁVEL) e indicadores em BC2:DA2
+# Layout das abas de ensaio do PLICA13/PW: célula de cada indicador (linha 2) e colunas por registro
+IND = {  # chave: (coluna, início do cabeçalho na linha 1)
+    "tempo_total": ("BC", "Tempo total do ensaio (último"), "vol_total": ("BD", "Volume total produzido"),
+    "conc": ("BJ", "Concentração da alimentação"), "t": ("BK", "t de Student"),
+    "FP": ("BL", "Fluxo de permeado médio"), "INC_B_FP": ("BN", "INC_B_FP"),
+    "INC_B_GOR": ("BS", "INC_B_GOR ("), "INC_B_IJR": ("BW", "INC_B_IJR"),
+    "Q": ("BY", "Calor de entrada médio"), "sd_Q": ("BZ", "Desvio padrão do calor de entrada"),
+    "area": ("CA", "Área de membrana"), "CP": ("CB", "Cp corrigido"), "RHO": ("CC", "Densidade corrigida"),
+    "HLV": ("CD", "Calor latente corrigido"), "n": ("CF", "Registros em regime estável"),
+    "TT": ("CH", "Tempo em regime estável [h]"), "VT": ("CI", "Volume produzido no regime estável"),
+    "TIC14": ("CL", "T entrada quente média"), "QIC11": ("CN", "Condutividade média da alimentação"),
+    "QI41": ("CO", "Condutividade média do destilado"), "STEC_tanque": ("CP", "STEC pelo tanque"),
+    "STEC_FLUXO": ("CQ", "STEC pelo fluxo do CLP"), "GOR_CLP": ("BP", "GOR médio (CLP)"),
+    "GOR_BALANCO": ("CR", "GOR médio por balanço"),
+    "INC_B_CALOR": ("CT", "INC_B_CALOR"), "INC_TOTAL_CALOR": ("CU", "INC_TOTAL_CALOR"),
+    "INC_A_STEC": ("CV", "INC_A_STEC"), "INC_B_STEC": ("CW", "INC_B_STEC pelo tanque"),
+    "INC_TOTAL_STEC": ("CX", "INC_TOTAL_STEC"), "INC_B_STEC_FLUXO": ("CY", "INC_B_STEC pelo fluxo"),
+    "INC_B_GOR_CLP": ("CZ", "INC_B_GOR (CLP)"), "INC_B_GOR_BAL": ("DA", "INC_B_GOR por balanço"),
+}
+COL_ESTAVEL = "DD"  # ESTÁVEL (1/0), por registro
+
+
+def I13(chave):
+    """Referência absoluta à célula do indicador na própria aba (linha 2)."""
+    return f"${IND[chave][0]}$2"
+
+
+def conferir_layout(ws):
+    """Garante que a aba está no layout esperado antes de escrever nela."""
+    erros = [f"{c}1 = {ws[c + '1'].value!r} (esperado '{ini}…')" for c, ini in IND.values()
+             if not str(ws[c + "1"].value or "").startswith(ini)]
+    if str(ws[COL_ESTAVEL + "1"].value or "") != "ESTÁVEL (1/0)":
+        erros.append(f"{COL_ESTAVEL}1 = {ws[COL_ESTAVEL + '1'].value!r} (esperado 'ESTÁVEL (1/0)')")
+    if erros:
+        raise SystemExit(f"Aba {ws.title} fora do layout esperado:\n  " + "\n  ".join(erros))
+
+
 ABA = "INCERTEZAS_B"
 HOJE = date.today().strftime("%d/%m/%Y")
 LARANJA = PatternFill("solid", fgColor="FFFCE4D6")
@@ -67,9 +112,9 @@ COLUNAS = [  # (chave, título, formato)
     ("FP_medio", "FP médio da planilha [L/m²·h]", "0.0000"), ("T", "T (cálculo inverso) = V/(FP·área) [h]", "0.0000000"),
     ("FIC11", "FIC11 média [L/h]", "0.00"),
     ("TI13", "TI13 média [°C]", "0.000"), ("sd_TI13", "TI13: desvio dos registros s [°C]", "0.0000"),
-    ("u_TI13", "TI13 u = √(s² + u_Pt100²) [°C]", "0.0000"),
+    ("u_TI13", "TI13 u = √((s/√N)² + u_Pt100²) [°C]", "0.0000"),
     ("TIC14", "TIC14 média [°C]", "0.000"), ("sd_TIC14", "TIC14: desvio dos registros s [°C]", "0.0000"),
-    ("u_TIC14", "TIC14 u = √(s² + u_Pt100²) [°C]", "0.0000"),
+    ("u_TIC14", "TIC14 u = √((s/√N)² + u_Pt100²) [°C]", "0.0000"),
     ("dT", "ΔT = TIC14 − TI13 [°C]", "0.000"), ("u_dT", "u(ΔT) = √(u_TIC14²+u_TI13²) [°C]", "0.0000"),
     ("CP", "CP corrigido [kJ/kg·K]", "0.0000"), ("RHO", "RHO corrigida [kg/m³]", "0.000"),
     ("HLV", "HLV corrigido [kJ/kg]", "0"), ("QIC11", "QIC11 média [µS/cm]", "0.0"), ("QI41", "QI41 média [µS/cm]", "0.000"),
@@ -164,8 +209,8 @@ def ensaios(wb, plica):
                  FP_medio=st.mean(sel(AM)), FIC11=st.mean(sel(B)), TI13=st.mean(sel(J)), sd_TI13=st.stdev(sel(J)),
                  TIC14=st.mean(sel(K)), sd_TIC14=st.stdev(sel(K)), QIC11=st.mean(sel(Q)) * 1000, QI41=st.mean(sel(S)),
                  VT=vt, TT=tt, CP=cp, RHO=rho, HLV=hlv, GOR_CLP_medio=st.mean(sel(AN)))
-        d["u_TI13"] = ees.incerteza_temperatura(d["sd_TI13"], d["TI13"])
-        d["u_TIC14"] = ees.incerteza_temperatura(d["sd_TIC14"], d["TIC14"])
+        d["u_TI13"] = ees.incerteza_temperatura(d["sd_TI13"] / len(idx) ** 0.5, d["TI13"])
+        d["u_TIC14"] = ees.incerteza_temperatura(d["sd_TIC14"] / len(idx) ** 0.5, d["TIC14"])
         x = ees.montar_entradas(fp_medio=d["FP_medio"], area=d["area"], fic11=d["FIC11"], ti13=d["TI13"],
                                 tic14=d["TIC14"], qic11_mS=d["QIC11"] / 1000, qi41=d["QI41"], vt=vt, tt_h=tt,
                                 cp=cp, rho=rho, hlv=hlv)
@@ -193,29 +238,33 @@ def formulas_ensaio(d, plica, r, P):
             "CP": f"={q}!AR2", "RHO": f"={q}!AV2", "HLV": f"={q}!AT2",
             "QIC11": f"=AVERAGE({rg('Q')})*1000", "QI41": f"=AVERAGE({rg('S')})",
             "VT": f"={q}!BD2", "TT": f"={q}!BC2/3600",
+            # GOR do CLP (BP2) e STEC pelo fluxo = calor de entrada (BY2) / (FP·área): base do STEC do artigo
+            "GOR_CLP": f"={q}!BP2", "STEC_FLUXO": f"={q}!BY2/({q}!BL2*{c['area']})",
+            "GOR_BALANCO": None, "u_GOR_BALANCO": None,  # o PLICA26 não tem GOR por balanço
         })
-    else:  # PLICA13: só registros em regime estável (coluna BE)
-        n = c["n"]
+    else:  # PLICA13 e PW: só registros em regime estável (coluna DD = ESTÁVEL)
+        est = rg(COL_ESTAVEL)
         def media(col):
-            return f"=SUMPRODUCT({rg('BE')},{rg(col)})/{n}"
-        def desvio(col, m):
-            return f"=SQRT(MAX(0,(SUMPRODUCT({rg('BE')},{rg(col)},{rg(col)})-{n}*{m}^2)/({n}-1)))"
+            return f"=AVERAGEIFS({rg(col)},{est},1)"
+        def desvio(col):  # matricial (escrita como ArrayFormula em escrever_aba)
+            return f"=_xlfn.STDEV.S(IF({est}=1,{rg(col)}))"
+        ind = lambda k: f"={q}!{I13(k)}"  # noqa: E731
         f.update({
-            "n": f"={q}!$BJ$8", "area": f"={q}!$BJ$3", "FP_medio": f"={q}!$BJ$28", "FIC11": media("B"),
-            "TI13": media("J"), "sd_TI13": desvio("J", c["TI13"]),  # TI-1.3 = coluna J (BJ15 é TIC-1.2)
-            "TIC14": f"={q}!$BJ$14", "sd_TIC14": desvio("K", c["TIC14"]),
-            "CP": f"={q}!$BJ$4", "RHO": f"={q}!$BJ$5", "HLV": f"={q}!$BJ$6",
-            "QIC11": f"={q}!$BJ$16*1000", "QI41": f"={q}!$BJ$17",
-            "VT": f"={q}!$BJ$11", "TT": f"={q}!$BJ$10",
-            "GOR_CLP": f"={q}!$BJ$32", "GOR_BALANCO": f"={q}!$BJ$37", "STEC_FLUXO": f"={q}!$BJ$26",
+            "n": ind("n"), "area": ind("area"), "FP_medio": ind("FP"), "FIC11": media("B"),
+            "TI13": media("J"), "sd_TI13": desvio("J"),  # TI-1.3 = coluna J (a média de TIC-1.2 é outra coluna)
+            "TIC14": ind("TIC14"), "sd_TIC14": desvio("K"),
+            "CP": ind("CP"), "RHO": ind("RHO"), "HLV": ind("HLV"),
+            "QIC11": ind("QIC11") + "*1000", "QI41": ind("QI41"),
+            "VT": ind("VT"), "TT": ind("TT"),
+            "GOR_CLP": ind("GOR_CLP"), "GOR_BALANCO": ind("GOR_BALANCO"), "STEC_FLUXO": ind("STEC_FLUXO"),
         })
     f.update({
         "L": f"=SQRT({c['area']})",
         "T": f"={P['V']}/({c['FP_medio']}*{c['L']}^2)",
-        "u_TI13": f"=SQRT({c['sd_TI13']}^2+({P['pt_a0']}+{P['pt_a1']}*ABS({c['TI13']}))^2)",
-        "u_TIC14": f"=SQRT({c['sd_TIC14']}^2+({P['pt_a0']}+{P['pt_a1']}*ABS({c['TIC14']}))^2)",
+        "u_TI13": f"=SQRT(SUMSQ({c['sd_TI13']}/SQRT({c['n']}),{P['pt_a0']}+{P['pt_a1']}*ABS({c['TI13']})))",
+        "u_TIC14": f"=SQRT(SUMSQ({c['sd_TIC14']}/SQRT({c['n']}),{P['pt_a0']}+{P['pt_a1']}*ABS({c['TIC14']})))",
         "dT": f"={c['TIC14']}-{c['TI13']}",
-        "u_dT": f"=SQRT({c['u_TIC14']}^2+{c['u_TI13']}^2)",
+        "u_dT": f"=SQRT(SUMSQ({c['u_TIC14']},{c['u_TI13']}))",
         "urV": f"=SQRT(3*({P['u_aresta']}/{P['aresta']})^2+{P['u_LS']}^2)",
         "urT": f"={P['u_T']}/{c['T']}",
         # FP = V/(T·L·H)
@@ -223,38 +272,44 @@ def formulas_ensaio(d, plica, r, P):
         "u_FP": f"={c['FP']}*SQRT({c['urV']}^2+{c['urT']}^2+2*({P['u_LH']}/{c['L']})^2)",
         # GOR = FP·L·H·HLV/(ΔT·CP·FIC11) = V·HLV/(T·ΔT·CP·FIC11)  (L e H se cancelam)
         "GOR": f"={c['FP']}*{c['L']}^2*{c['HLV']}/({c['dT']}*{c['CP']}*{c['FIC11']})",
-        "u_GOR": (f"={c['GOR']}*SQRT({c['urV']}^2+{c['urT']}^2+({P['u_HLV']}/{c['HLV']})^2+({c['u_dT']}/{c['dT']})^2"
-                  f"+({P['u_CP']}/{c['CP']})^2+{P['ur_FIC']}^2)"),
+        "u_GOR": (f"={c['GOR']}*SQRT(SUMSQ({c['urV']},{c['urT']},{P['u_HLV']}/{c['HLV']},{c['u_dT']}/{c['dT']},"
+                  f"{P['u_CP']}/{c['CP']},{P['ur_FIC']}))"),
         # IJR = (QIC11 − QI41)/QIC11·100
         "IJR": f"=({c['QIC11']}-{c['QI41']})/{c['QIC11']}*100",
-        "u_IJR": f"=100*{c['QI41']}/{c['QIC11']}*SQRT({P['ur_QI']}^2+({P['ur_QIC']}+{P['u0_QIC']}/{c['QIC11']})^2)",
+        "u_IJR": f"=100*{c['QI41']}/{c['QIC11']}*SQRT(SUMSQ({P['ur_QI']},{P['ur_QIC']}+{P['u0_QIC']}/{c['QIC11']}))",
         # Q = ΔT·CP·1000·(FIC11/3,6e6)·RHO
         "Q_ENTRADA": f"={c['dT']}*({c['CP']}*1000)*(({c['FIC11']}/(1000*3600))*{c['RHO']})",
-        "u_Q_ENTRADA": (f"={c['Q_ENTRADA']}*SQRT(({c['u_dT']}/{c['dT']})^2+({P['u_CP']}/{c['CP']})^2+{P['ur_FIC']}^2"
-                        f"+({P['u_RHO']}/{c['RHO']})^2)"),
+        "u_Q_ENTRADA": (f"={c['Q_ENTRADA']}*SQRT(SUMSQ({c['u_dT']}/{c['dT']},{P['u_CP']}/{c['CP']},{P['ur_FIC']},"
+                        f"{P['u_RHO']}/{c['RHO']}))"),
         # HEAT_RECOVERY = Q/(VT/TT)
         "HEAT_RECOVERY": f"={c['Q_ENTRADA']}/({c['VT']}/{c['TT']})",
-        "u_HEAT_RECOVERY": (f"={c['HEAT_RECOVERY']}*SQRT(({c['u_Q_ENTRADA']}/{c['Q_ENTRADA']})^2"
-                            f"+({P['u_TT']}/{c['TT']})^2+{P['ur_VT']}^2)"),
+        "u_HEAT_RECOVERY": (f"={c['HEAT_RECOVERY']}*SQRT(SUMSQ({c['u_Q_ENTRADA']}/{c['Q_ENTRADA']},"
+                            f"{P['u_TT']}/{c['TT']},{P['ur_VT']}))"),
+    })
+    f.update({
+        # mesma incerteza relativa do GOR do modelo (mesmos sensores)
+        "u_GOR_CLP": f"={c['GOR_CLP']}*{c['u_GOR']}/{c['GOR']}",
+        # STEC pelo fluxo = Q/(FP·área)
+        "u_STEC_FLUXO": f"={c['STEC_FLUXO']}*SQRT(SUMSQ({c['urV']},{c['urT']},{c['u_Q_ENTRADA']}/{c['Q_ENTRADA']}))",
     })
     if plica in FORMATO_13:
         f.update({
-            # mesma incerteza relativa do GOR do modelo (mesmos sensores)
-            "u_GOR_CLP": f"={c['GOR_CLP']}*{c['u_GOR']}/{c['GOR']}",
             # GOR por balanço = (FP·área/1000)(ρd/3600)·HLV·1000/Q ;  STEC fluxo = Q/(FP·área)
-            "u_GOR_BALANCO": (f"={c['GOR_BALANCO']}*SQRT({c['urV']}^2+{c['urT']}^2+({c['u_Q_ENTRADA']}/{c['Q_ENTRADA']})^2"
-                              f"+({P['u_HLV']}/{c['HLV']})^2+({P['u_RHO_D']}/{P['RHO_D']})^2)"),
-            "u_STEC_FLUXO": (f"={c['STEC_FLUXO']}*SQRT({c['urV']}^2+{c['urT']}^2"
-                             f"+({c['u_Q_ENTRADA']}/{c['Q_ENTRADA']})^2)"),
+            "u_GOR_BALANCO": (f"={c['GOR_BALANCO']}*SQRT(SUMSQ({c['urV']},{c['urT']},{c['u_Q_ENTRADA']}/{c['Q_ENTRADA']},"
+                              f"{P['u_HLV']}/{c['HLV']},{P['u_RHO_D']}/{P['RHO_D']}))"),
         })
     return f
 
 
 def escrever_aba(wb, dados, plica):
+    pos = None
     if ABA in wb.sheetnames:
+        pos = wb.sheetnames.index(ABA)  # recria no mesmo lugar (antes da A2_A4, como no PLICA26)
         del wb[ABA]
-    ws = wb.create_sheet(ABA)
-    colunas = [cc for cc in COLUNAS if plica in FORMATO_13 or cc[0] not in EXTRAS_PLICA13]
+    elif "A2_A4" in wb.sheetnames:
+        pos = wb.sheetnames.index("A2_A4")
+    ws = wb.create_sheet(ABA, pos)
+    colunas = COLUNAS  # mesma posição de coluna nas três planilhas (o PLICA26 não tem GOR por balanço: células vazias)
     for i, (_, titulo, _) in enumerate(colunas, start=1):
         cell = ws.cell(1, i, titulo)
         cell.font, cell.fill = Font(name="Arial", size=9, bold=True), AZUL_CAB
@@ -283,7 +338,12 @@ def escrever_aba(wb, dados, plica):
         linhas[d["aba"]] = r
         fs = formulas_ensaio(d, plica, r, P)
         for i, (k, _, fmt) in enumerate(colunas, start=1):
-            cell = ws.cell(r, i, fs[k])
+            v = fs[k]
+            if v is None:
+                continue
+            if isinstance(v, str) and "STDEV.S(IF(" in v:  # desvio só do regime estável: fórmula matricial
+                v = ArrayFormula(f"{L(i)}{r}", v)
+            cell = ws.cell(r, i, v)
             negrito = k.startswith("u_") and k[2:] in ees.SAIDAS + ["GOR_CLP"]
             cell.font = Font(name="Arial", size=10, bold=negrito)
             if negrito:
@@ -295,14 +355,14 @@ def escrever_aba(wb, dados, plica):
     notas = [
         ("Como ler esta aba", True),
         ("Gerada por INCERTEZAS/incertezas_planilhas.py em " + HOJE + ". Todas as células são fórmulas: recalculam se os dados mudarem.", False),
-        ("Temperaturas: s = desvio padrão dos registros" + (" em regime estável (coluna BE)" if plica in FORMATO_13 else "")
-         + "; sensor = Pt100 classe B de catálogo, 0,30 + 0,005·|T| K; u = √(s² + u_Pt100²). É essa u que entra na propagação.", False),
+        ("Temperaturas: s = desvio padrão dos registros" + (" em regime estável (coluna DD)" if plica in FORMATO_13 else "")
+         + "; sensor = Pt100 classe B de catálogo, 0,30 + 0,005·|T| K; u = √((s/√N)² + u_Pt100²), N = registros usados (coluna D): é a incerteza da média da janela, a que entra na propagação (antes de 18/12/2026 entrava s inteiro, o que superestimava u_B dos indicadores térmicos).", False),
         ("Sensores: exatidão de catálogo tomada como incerteza-padrão de distribuição normal (sem dividir por √3): "
          "FIC-1.1 3,5 %; QIC-1.1 2 % + 5 µS/cm; QI-4.1 3 %.", False),
         ("Propagação de 1ª ordem, igual ao EES: u(F) = √Σ(∂F/∂x·u(x))², escrita na forma analítica de cada indicador.", False),
         ("VT e TT: " + ("volume total = último − primeiro de Production V-AG; tempo total = último − primeiro TIME."
                         if plica == "PLICA26" else
-                        "volume e tempo do regime estável (BJ11 e BJ10), as mesmas bases do STEC pelo tanque."), False),
+                        "volume e tempo do regime estável (CI2 e CH2), as mesmas bases do STEC pelo tanque."), False),
         ("Colunas amarelas (u_B) alimentam as incertezas tipo B. Incerteza total expandida = t·√(u_A² + u_B²), "
          "com u_A da dispersão dos registros (abas de ensaio) ou dos ensaios (aba INCERTEZAS).", False),
     ]
@@ -353,6 +413,10 @@ def ligar_plica26(wb, dados, linhas, log):
             col = next(c for n, c in h.items() if n == nome or n.startswith(nome + "_"))
             ligar(ws.cell(2, col), "=" + ref(linhas, d["aba"], chave), True, log, d["aba"],
                   "Incerteza tipo B propagada pelos sensores (aba INCERTEZAS_B).")
+        # INC_A_GOR = desvio dos registros do GOR CORRIGIDO (AO), o mesmo GOR da média BQ (antes usava o GOR do CLP, AN)
+        col = next(c for n, c in h.items() if n == "INC_A_GOR" or n.startswith("INC_A_GOR_"))
+        ligar(ws.cell(2, col), f"=_xlfn.STDEV.S(AO2:AO{d['ultima']})", True, log, d["aba"],
+              "INC_A_GOR passa a ser o desvio do GOR corrigido (AO), coerente com BQ (GOR MEDIO_CORRIGIDO).")
         por_conc.setdefault(int(d["conc"]), []).append(d["aba"])
 
     ws = wb["INCERTEZAS -HEAT"]
@@ -376,47 +440,134 @@ def ligar_plica26(wb, dados, linhas, log):
         for col_letra, formula, fmt in [
             (cB, "=" + ref(linhas, aba, "u_HEAT_RECOVERY"), "0.000"),
             (cA, f"=AC{r}*X{r}/W{r}", "0.000"),
-            (cT, f"=I{r}*SQRT({cA}{r}^2+{cB}{r}^2)", "0.000"),
+            (cT, f"=I{r}*SQRT(SUMSQ({cA}{r},{cB}{r}))", "0.000"),
             (cBQ, "=" + ref(linhas, aba, "u_Q_ENTRADA"), "#,##0.0"),
-            (cTQ, f"=I{r}*SQRT(X{r}^2+{cBQ}{r}^2)", "#,##0.0"),
+            (cTQ, f"=I{r}*SQRT(SUMSQ(X{r},{cBQ}{r}))", "#,##0.0"),
         ]:
             cell = ws[f"{col_letra}{r}"]
             cell._style = copy.copy(ws.cell(r, 31)._style)
             ligar(cell, formula, True, log, "RESUMO", "Incertezas tipo B e total expandida do STEC e do calor de entrada.", fmt)
+    criar_incertezas_condicao(wb, linhas, por_conc, log)
+
+
+# Aba INCERTEZAS do PLICA26 (por condição), no mesmo formato da aba INCERTEZAS do PLICA13 e da PW
+INDICADORES_COND = [  # (indicador, unidade, coluna do RESUMO com o valor de cada ensaio ou chave da INCERTEZAS_B,
+                      #  coluna do RESUMO com o u_B de cada ensaio ou chave da INCERTEZAS_B, formato)
+    ("Fluxo de permeado", "L/m²·h", "J", "L", "0.000"),
+    ("GOR corrigido", "—", "O", "Q", "0.000"),
+    ("GOR (CLP)", "—", "N", ("ib", "u_GOR_CLP"), "0.000"),
+    ("Rejeição de sal", "%", "S", "U", "0.000"),
+    ("STEC pelo tanque", "kWh/m³", "AC", "AF", "0.0"),
+    ("STEC pelo fluxo", "kWh/m³", ("ib", "STEC_FLUXO"), ("ib", "u_STEC_FLUXO"), "0.0"),
+    ("Calor de entrada", "W", "W", "AI", "#,##0"),
+]
+NOTA_COND = ("Método: cada ensaio entra com a média da sua janela (aba RESUMO). u_A = s/√n é a dispersão entre as 3 "
+             "repetições (n−1 = 2 graus de liberdade), não entre registros; u_B é a média das u_B dos ensaios (aba "
+             "INCERTEZAS_B, propagação dos sensores de catálogo, infinitos graus de liberdade). Fator de abrangência t com "
+             "os graus de liberdade efetivos de Welch–Satterthwaite (GUM G.4): ν_ef = (n−1)·(u_c/u_A)⁴, coluna L. "
+             "U expandida = t·√(u_A²+u_B²) (95 %). Gerada por INCERTEZAS/incertezas_planilhas.py.")
+NOTA_COND_26 = (" As abas 'INCERTEZAS - FP/GOR/IJR/HEAT' (dispersão dos registros agrupados) ficam só como histórico.")
+
+
+def t_welch(ws, log):
+    """Coluna I (t) da aba INCERTEZAS com os graus de liberdade efetivos de Welch–Satterthwaite (coluna L)."""
+    ws["I1"].value = "t (95 %, ν_ef)"
+    ws["L1"].value = "ν_ef = (n−1)·(u_c/u_A)⁴ (Welch–Satterthwaite)"
+    ws["L1"]._style = copy.copy(ws["K1"]._style)
+    ws.column_dimensions["L"].width = 16
+    for r in range(2, ws.max_row + 1):
+        if not isinstance(ws.cell(r, 1).value, (int, float)):
+            if str(ws.cell(r, 1).value or "").startswith("Método:"):
+                ws.cell(r, 1).value = NOTA_COND + (NOTA_COND_26 if "INCERTEZAS - FP" in ws.parent.sheetnames else "")
+            continue
+        ws[f"L{r}"]._style = copy.copy(ws[f"I{r}"]._style)
+        ws[f"L{r}"].number_format = "0.0"
+        ligar(ws[f"L{r}"], f"=IF(G{r}=0,1E6,MIN(1E6,(D{r}-1)*(SQRT(SUMSQ(G{r},H{r}))/G{r})^4))", False, log, ws.title,
+              "graus de liberdade efetivos (Welch–Satterthwaite)", "0.0")
+        ligar(ws[f"I{r}"], f"=_xlfn.T.INV.2T(0.05,L{r})", False, log, ws.title, "t com ν_ef", "0.000")
+
+
+def criar_incertezas_condicao(wb, linhas, por_conc, log):
+    nome = "INCERTEZAS"
+    res = wb["RESUMO"]
+    linha_res = {}
+    for r in range(2, res.max_row + 1):
+        f = res.cell(r, 3).value
+        if isinstance(f, str) and "!" in f:
+            linha_res[f[1:].split("!")[0].strip("'")] = r
+    pos = wb.sheetnames.index("CORRELAÇÕES") + 1 if nome not in wb.sheetnames else wb.sheetnames.index(nome)
+    if nome in wb.sheetnames:
+        del wb[nome]
+    ws = wb.create_sheet(nome, pos)
+    cab = ["Concentração [g/L]", "Indicador", "Unidade", "Nº de ensaios", "Média dos ensaios", "Desvio entre ensaios",
+           "u_A = s/√n", "u_B (média dos ensaios)", "t (95 %, n−1 g.l.)", "U expandida = t·√(u_A²+u_B²)", "U relativa"]
+    for i, t in enumerate(cab, start=1):
+        c = ws.cell(1, i, t)
+        c.font, c.fill = Font(name="Arial", size=10, bold=True), AZUL_CAB
+        c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        ws.column_dimensions[L(i)].width = 16
+    ws.column_dimensions["B"].width = 20
+    ws.row_dimensions[1].height = 45
+
+    def refs(abas, origem):
+        if isinstance(origem, tuple):
+            return ",".join(ref(linhas, a, origem[1]) for a in abas)
+        return ",".join(f"RESUMO!{origem}{linha_res[a]}" for a in abas)
+
+    r = 2
+    for conc in sorted(por_conc):
+        abas = por_conc[conc]
+        for ind, un, val, ub, fmt in INDICADORES_COND:
+            v = refs(abas, val)
+            linha = [conc, ind, un, f"=COUNT({v})", f"=AVERAGE({v})", f"=_xlfn.STDEV.S({v})", f"=F{r}/SQRT(D{r})",
+                     f"=AVERAGE({refs(abas, ub)})", f"=_xlfn.T.INV.2T(0.05,D{r}-1)", f"=I{r}*SQRT(SUMSQ(G{r},H{r}))",
+                     f"=J{r}/E{r}"]
+            for i, x in enumerate(linha, start=1):
+                c = ws.cell(r, i, x)
+                c.font = Font(name="Arial", size=10, bold=(i == 10))
+                c.number_format = {1: "0", 4: "0", 9: "0.000", 11: "0.0%"}.get(i, fmt)
+                if i == 10:
+                    c.fill = AMARELO
+            r += 1
+    ws.cell(r + 1, 1, "Método:").font = Font(name="Arial", size=10, italic=True)
+    ws.freeze_panes = "C2"
+    t_welch(ws, log)
+    log.append((nome, f"A1:K{r - 1}", None, "aba criada",
+                "Incerteza expandida por condição (3 ensaios), no formato da aba INCERTEZAS do PLICA13."))
 
 
 def ligar_plica13(wb, dados, linhas, log):
     por_conc = {}
-    novas = [  # (linha, rótulo, unidade, formato, fórmula-modelo — {aba}/{ref:...})
-        (45, "INC_B_CALOR (sensores, aba INCERTEZAS_B)", "W", "#,##0.0", ("ref", "u_Q_ENTRADA")),
-        (46, "INC_TOTAL_CALOR = t·√(A²+B²) (A = desvio do calor, BJ24)", "W", "#,##0.0", "=$BJ$27*SQRT($BJ$24^2+$BJ$45^2)"),
-        (47, "INC_A_STEC pelo tanque (dispersão relativa do calor)", "kWh/m³", "0.000", "=$BJ$25*$BJ$24/$BJ$23"),
-        (48, "INC_B_STEC pelo tanque (sensores, aba INCERTEZAS_B)", "kWh/m³", "0.000", ("ref", "u_HEAT_RECOVERY")),
-        (49, "INC_TOTAL_STEC pelo tanque = t·√(A²+B²)", "kWh/m³", "0.000", "=$BJ$27*SQRT($BJ$47^2+$BJ$48^2)"),
-        (50, "INC_B_STEC pelo fluxo (sensores, aba INCERTEZAS_B)", "kWh/m³", "0.000", ("ref", "u_STEC_FLUXO")),
-        (51, "INC_B_GOR (CLP) (sensores, aba INCERTEZAS_B)", "—", "0.0000", ("ref", "u_GOR_CLP")),
-        (52, "INC_B_GOR por balanço (sensores, aba INCERTEZAS_B)", "—", "0.0000", ("ref", "u_GOR_BALANCO")),
+    # indicadores de incerteza da linha 2 (colunas CT:DA): (chave em IND, cabeçalho, formato, fórmula ou ref. à INCERTEZAS_B)
+    novas = [
+        ("INC_B_CALOR", "INC_B_CALOR (sensores, aba INCERTEZAS_B) [W]", "#,##0.0", ("ref", "u_Q_ENTRADA")),
+        ("INC_TOTAL_CALOR", "INC_TOTAL_CALOR = t·√(A²+B²) (A = desvio do calor, BZ2) [W]", "#,##0.0",
+         f"={I13('t')}*SQRT(SUMSQ({I13('sd_Q')},{I13('INC_B_CALOR')}))"),
+        ("INC_A_STEC", "INC_A_STEC pelo tanque (dispersão relativa do calor) [kWh/m³]", "0.000",
+         f"={I13('STEC_tanque')}*{I13('sd_Q')}/{I13('Q')}"),
+        ("INC_B_STEC", "INC_B_STEC pelo tanque (sensores, aba INCERTEZAS_B) [kWh/m³]", "0.000", ("ref", "u_HEAT_RECOVERY")),
+        ("INC_TOTAL_STEC", "INC_TOTAL_STEC pelo tanque = t·√(A²+B²) [kWh/m³]", "0.000",
+         f"={I13('t')}*SQRT(SUMSQ({I13('INC_A_STEC')},{I13('INC_B_STEC')}))"),
+        ("INC_B_STEC_FLUXO", "INC_B_STEC pelo fluxo (sensores, aba INCERTEZAS_B) [kWh/m³]", "0.000", ("ref", "u_STEC_FLUXO")),
+        ("INC_B_GOR_CLP", "INC_B_GOR (CLP) (sensores, aba INCERTEZAS_B) [—]", "0.0000", ("ref", "u_GOR_CLP")),
+        ("INC_B_GOR_BAL", "INC_B_GOR por balanço (sensores, aba INCERTEZAS_B) [—]", "0.0000", ("ref", "u_GOR_BALANCO")),
     ]
     for d in dados:
         ws = wb[d["aba"]]
-        for r in range(2, 45):
-            rot = str(ws.cell(r, 61).value or "")
-            for prefixo, chave in (("INC_B_FP", "u_FP"), ("INC_B_GOR", "u_GOR"), ("INC_B_IJR", "u_IJR")):
-                if rot.startswith(prefixo):
-                    ligar(ws.cell(r, 62), "=" + ref(linhas, d["aba"], chave), False, log, d["aba"], "u_B dos sensores")
-                    if "preencher" in rot:
-                        ws.cell(r, 61).value = rot.replace("instrumento, preencher", "sensores, aba INCERTEZAS_B")
-        est = [copy.copy(ws.cell(44, c)._style) for c in (61, 62, 63)]
-        for r, rot, un, fmt, modelo in novas:
-            for c, v in ((61, rot), (63, un)):
-                ws.cell(r, c)._style = copy.copy(est[0 if c == 61 else 2])
-                ws.cell(r, c).value = v
-            cell = ws.cell(r, 62)
-            cell._style = copy.copy(est[1])
+        conferir_layout(ws)
+        for chave_ind, chave in (("INC_B_FP", "u_FP"), ("INC_B_GOR", "u_GOR"), ("INC_B_IJR", "u_IJR")):
+            col = IND[chave_ind][0]
+            ligar(ws[f"{col}2"], "=" + ref(linhas, d["aba"], chave), False, log, d["aba"], "u_B dos sensores")
+            cab = str(ws[f"{col}1"].value)
+            if "preencher" in cab:
+                ws[f"{col}1"].value = cab.replace("instrumento, preencher", "sensores, aba INCERTEZAS_B")
+        for chave_ind, cab, fmt, modelo in novas:
+            col = IND[chave_ind][0]
+            ws[f"{col}1"].value = cab
             formula = "=" + ref(linhas, d["aba"], modelo[1]) if isinstance(modelo, tuple) else modelo
-            ligar(cell, formula, False, log, d["aba"], "nova linha de incerteza", fmt)
+            ligar(ws[f"{col}2"], formula, False, log, d["aba"], "indicador de incerteza", fmt)
             if isinstance(modelo, tuple):
-                cell.fill = AMARELO
+                ws[f"{col}2"].fill = AMARELO
         por_conc.setdefault(int(d["conc"]), []).append(d["aba"])
 
     ws = wb["INCERTEZAS"]
@@ -428,19 +579,21 @@ def ligar_plica13(wb, dados, linhas, log):
         chave = chaves.get(ind)
         if chave and isinstance(conc, (int, float)):
             ligar(ws.cell(r, 8), media_refs(linhas, por_conc[int(conc)], chave), False, log, "INCERTEZAS", "u_B dos sensores")
+    t_welch(ws, log)
 
     ws = wb["RESUMO"]
-    for titulo, linha_bj, fmt in [("INC_B_CALOR (sensores) [W]", 45, "#,##0.0"),
-                                  ("INC_TOTAL_CALOR = t·√(A²+B²) [W]", 46, "#,##0.0"),
-                                  ("INC_B_STEC pelo tanque (sensores) [kWh/m³]", 48, "0.000"),
-                                  ("INC_TOTAL_STEC pelo tanque = t·√(A²+B²) [kWh/m³]", 49, "0.000")]:
+    for titulo, chave_ind, fmt in [("INC_B_CALOR (sensores) [W]", "INC_B_CALOR", "#,##0.0"),
+                                   ("INC_TOTAL_CALOR = t·√(A²+B²) [W]", "INC_TOTAL_CALOR", "#,##0.0"),
+                                   ("INC_B_STEC pelo tanque (sensores) [kWh/m³]", "INC_B_STEC", "0.000"),
+                                   ("INC_TOTAL_STEC pelo tanque = t·√(A²+B²) [kWh/m³]", "INC_TOTAL_STEC", "0.000")]:
         c = coluna_resumo(ws, titulo)
         for r in range(2, ws.max_row + 1):
             aba = ws.cell(r, 1).value
             if aba in linhas:
                 cell = ws.cell(r, c)
-                cell._style = copy.copy(ws.cell(r, c - 1)._style)
-                ligar(cell, f"='{aba}'!$BJ${linha_bj}", False, log, "RESUMO", "nova coluna", fmt)
+                if cell.value is None:
+                    cell._style = copy.copy(ws.cell(r, c - 1)._style)
+                ligar(cell, f"='{aba}'!{I13(chave_ind)}", False, log, "RESUMO", "coluna de incerteza", fmt)
 
 
 # ----------------------------------------------------------------------------- registro das alterações
@@ -474,8 +627,8 @@ def registrar_plica13(wb, log):
             ws.cell(r, 2).value = f"RESOLVIDO em {HOJE}: " + str(ws.cell(r, 2).value)
     titulo = "Incertezas tipo B (sensores)"
     texto = ("Aba INCERTEZAS_B (fórmulas): temperaturas com s = desvio dos registros em regime estável e sensor Pt100 "
-             "classe B de catálogo (0,30 + 0,005·|T| K), u = √(s²+u²); vazão 3,5 %, QIC 2 % + 5 µS/cm, QI 3 % (catálogo, "
-             "distribuição normal); propagação igual aos arquivos .EES. Alimenta BJ30, BJ35, BJ40 e as linhas BI45:BK52 "
+             "classe B de catálogo (0,30 + 0,005·|T| K), u = √((s/√N)²+u²) (incerteza da média da janela); vazão 3,5 %, QIC 2 % + 5 µS/cm, QI 3 % (catálogo, "
+             "distribuição normal); propagação igual aos arquivos .EES. Alimenta BN2, BS2, BW2 e as colunas CT:DA "
              "de cada aba (calor, STEC, GOR CLP, GOR por balanço), a coluna H da aba INCERTEZAS e as colunas de "
              "incerteza no fim do RESUMO. Total expandido = t·√(u_A²+u_B²). Gerado por INCERTEZAS/incertezas_planilhas.py.")
     for r in range(1, ws.max_row + 1):

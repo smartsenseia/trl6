@@ -5,7 +5,7 @@ Antes: GOR_CORRIGIDO (AO) = GOR do CLP × h_fg "corrigido" pela salinidade / 226
 STEC calculado com o destilado e o Q_in das planilhas.
 Depois:
   AT (h_fg)  = h_fg da água pura na temperatura média do canal quente,
-               2501 − 2,361·(T_1.4 + T_1.5)/2  [kJ/kg]  (ajuste linear das tabelas de vapor, erro < 0,2 % entre 40 e 90 °C)
+               2501 − 2,361·MÉDIA(T_1.4; T_1.5)  [kJ/kg]  (ajuste linear das tabelas de vapor, erro < 0,2 % entre 40 e 90 °C)
   AO (GOR)   = ṁ_d·h_fg/Q_in = BA·AT·1000/AW, com ṁ_d (BA) pelo fluxo e Q_in (AW) da própria linha
   PARÂMETROS!B17:B21 (PLICA13 e PW) = 2350 kJ/kg (h_fg da água pura a ~64 °C; usado só na aba INCERTEZAS_B,
                onde só entra a incerteza relativa).
@@ -46,7 +46,7 @@ def corrigir(nome, arq):
         n = ultima_linha(ws)
         ws["AT1"] = "h_fg ÁGUA PURA [kJ/kg]"
         for r in range(2, n + 1):
-            ws[f"AT{r}"] = f"=2501-2.361*((K{r}+L{r})/2)"
+            ws[f"AT{r}"] = f"=2501-2.361*AVERAGE(K{r},L{r})"
             ws[f"AO{r}"] = f'=IF(AW{r}>0,BA{r}*AT{r}*1000/AW{r},"")'
             if nome == "PLICA26":
                 ws[f"AT{r}"].fill = LARANJA
@@ -61,13 +61,13 @@ def corrigir(nome, arq):
     if nome == "PLICA26":
         ws = wb["CORREÇÕES"]
         for aba, n in log:
-            for col, antes, depois in (("AT", "h_fg corrigido pela salinidade (2260…1790 kJ/kg)", "fórmula: 2501-2.361*((K+L)/2)"),
+            for col, antes, depois in (("AT", "h_fg corrigido pela salinidade (2260…1790 kJ/kg)", "fórmula: 2501-2.361*AVERAGE(K,L)"),
                                        ("AO", "fórmula: AN*AT/AS (GOR do CLP)", "fórmula: IF(AW>0,BA*AT*1000/AW)")):
                 ws.append([aba, f"{col}2:{col}{n}", antes, depois, MOTIVO])
     else:
         ws = wb["NOTAS"]
         ws.append([f"Correção {HOJE}: GOR e h_fg",
-                   "Colunas AT e AO de todas as abas de ensaio: AT = h_fg da água pura, 2501−2,361·(K+L)/2; "
+                   "Colunas AT e AO de todas as abas de ensaio: AT = h_fg da água pura, 2501−2,361·MÉDIA(K;L); "
                    "AO = IF(AW>0, BA·AT·1000/AW, \"\") (antes: GOR do CLP × h_fg corrigido/2260). "
                    f"PARÂMETROS!B17:B21 = {HFG_REF} kJ/kg. " + MOTIVO])
     wb.save(arq)

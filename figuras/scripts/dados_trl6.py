@@ -4,13 +4,18 @@ Fontes: DADOS/EXPERIMENTOS_TRL6/PLICA13|PLICA26/RESULTS/RESULTS_PLICA*.xlsx (val
         e a aba INCERTEZAS_B de cada planilha (incertezas tipo B propagadas pelos sensores).
 
 Regras (iguais às planilhas):
-  PLICA13 -> só registros em regime estável (coluna BE = 1); volume/tempo do regime estável.
+  PLICA13 -> só registros em regime estável (coluna DD = ESTÁVEL = 1); volume/tempo do regime estável.
   PLICA26 -> todos os registros (a janela estacionária já foi recortada na planilha);
              volume e tempo totais = último − primeiro registro.
 Incerteza expandida de cada condição (módulo × salinidade), GUM:
   u_A = s/√n (n = 3 réplicas), u_B = média das u_B propagadas das réplicas,
   U95 = k·√(u_A² + u_B²), k = t(0,975; ν_ef), ν_ef de Welch–Satterthwaite = (n−1)·(u_c/u_A)⁴
   (u_B de catálogo com ∞ g.l.; revisão de 16/12/2026; antes k = 4,303 fixo).
+Desde 18/12/2026, J, GOR, SR, Q_in e STEC (e as grandezas derivadas do STEC) usam as incertezas da aba INCERTEZAS de
+cada planilha (u_A, u_B, t e U expandida), em termos relativos, aplicadas às médias da janela do artigo; por ensaio,
+as colunas INC_A/INC_B/INC_TOTAL das abas de ensaio (BM:BO, BR:BT, BV:BX). Indicadores sem incerteza nas planilhas:
+GUM com u_B de catálogo quando os resíduos entre réplicas são compatíveis com a normal (Shapiro–Wilk, p ≥ 0,05);
+caso contrário, intervalo de 95 % por bootstrap (ver resumo()).
 """
 from __future__ import annotations
 
@@ -28,6 +33,10 @@ RAIZ = Path(__file__).resolve().parents[2]
 DADOS = RAIZ / "DADOS" / "EXPERIMENTOS_TRL6"
 ARQ = {"PLICA13": DADOS / "PLICA13" / "RESULTS" / "RESULTS_PLICA13.xlsx",
        "PLICA26": DADOS / "PLICA26" / "RESULTS" / "RESULTS_PLICA26.xlsx"}
+ARQ_INC = dict(ARQ, PW=DADOS / "PW REAL" / "RESULTS" / "RESULTS_PLICA26_PW.xlsx")   # planilhas com a aba INCERTEZAS
+# indicador do artigo -> linha da aba INCERTEZAS das planilhas (incerteza relativa aplicada à média do artigo)
+IND_PLANILHA = {"J": "Fluxo de permeado", "GOR": "GOR corrigido", "SR": "Rejeição de sal", "Qin": "Calor de entrada",
+                "STEC": "STEC pelo fluxo", "m3_dia_MW": "STEC pelo fluxo", "prod_kW": "STEC pelo fluxo"}
 AREA = {"PLICA13": 12.96, "PLICA26": 25.92}
 VAZAO_NOM = {"PLICA13": 1500.0, "PLICA26": 2000.0}
 SALINIDADES = [35, 85, 135, 185, 235]
@@ -35,12 +44,20 @@ INTERVALO_S = 10.0
 
 # índices (0-based) das colunas nas abas de ensaio
 COLS = dict(A=0, B=1, I=8, J=9, K=10, L=11, M=12, N=13, O=14, P=15, Q=16, S=18, AK=36, AL=37, AM=38, AN=39, AO=40,
-         AW=48, AY=50, AZ=51, BB=53, BC=54, BE=56, BF=57, BG=58)
+         AW=48, AY=50, AZ=51, BB=53,
+         # PLICA13 e PW: colunas por registro depois do bloco de indicadores BC:DA (layout do PLICA26, 18/12/2026)
+         IJR_CALC=105, ESTAVEL=107, DV=108, DATA=109,   # DB, DD, DE, DF
+         # indicadores por ensaio na linha 2 (mesmas colunas nas três planilhas): média, INC_A, INC_B, INC_TOTAL
+         FP_W=63, uA_J_W=64, uB_J_W=65, U_J_W=66,           # BL:BO
+         GOR_W=68, uA_GOR_W=69, uB_GOR_W=70, U_GOR_W=71,    # BQ:BT (GOR corrigido)
+         SR_W=72, uA_SR_W=73, uB_SR_W=74, U_SR_W=75)        # BU:BX
 # colunas da aba INCERTEZAS_B (0-based)
 IB = dict(aba=0, u_FP=27, u_GOR=29, u_IJR=31, u_Q=33, u_HR=35)
 # entradas da propagação gravadas na INCERTEZAS_B (para o orçamento de incertezas)
 IB_ENTRADAS = dict(area=4, L=5, FP_medio=6, T=7, FIC11=8, TI13=9, u_TI13=11, TIC14=12, u_TIC14=14,
-                   CP=17, RHO=18, HLV=19, QIC11=20, QI41=21, VT=22, TT=23)
+                   CP=17, RHO=18, HLV=19, QIC11=20, QI41=21, VT=22, TT=23,
+                   # saídas da propagação da planilha (valor e u_B), para as u_B relativas dos indicadores térmicos
+                   GOR_pl=28, u_GOR_pl=29, Q_pl=32, u_Q_pl=33, STECF_pl=40, u_STECF_pl=41)
 
 # Incertezas-padrão dos sensores (distribuição normal, valor declarado tomado como incerteza-padrão,
 # como no EES / GUM; NÃO dividir por √3). Mesmos valores da propagação de incertezas_ees.py.
@@ -215,17 +232,12 @@ def corrigir_termicos(df, area, S="S"):
     df["prod"] = df.J * (df.modulo.map(AREA) if area is None else area)
     df["STEC"] = df.Qin / df["prod"]
     u_rc = np.where(s > 0.16, U_RHOCP_REL_EXTRA, U_RHOCP_REL)
-    rel = []
-    for r in df.itertuples():
-        x = EES.montar_entradas(fp_medio=r.ib_FP_medio, area=r.ib_area, fic11=r.ib_FIC11, ti13=r.ib_TI13,
-                                tic14=r.ib_TIC14, qic11_mS=r.ib_QIC11 / 1000, qi41=r.ib_QI41, vt=r.ib_VT, tt_h=r.ib_TT,
-                                cp=r.ib_CP, rho=r.ib_RHO, hlv=r.ib_HLV)
-        res = EES.propagar(x, EES.incertezas_absolutas(x, u_pt100(r.ib_TI13), u_pt100(r.ib_TIC14)))
-        rel.append({k: res[k]["incerteza"] / abs(res[k]["valor"]) for k in ("Q_ENTRADA", "GOR", "STEC_FLUXO")})
-    rel = pd.DataFrame(rel, index=df.index)
-    df["uB_Qin"] = df.Qin * np.hypot(rel.Q_ENTRADA, u_rc)
-    df["uB_GOR"] = df.GOR * np.hypot(rel.GOR, u_rc)
-    df["uB_STEC"] = df.STEC * np.hypot(rel.STEC_FLUXO, u_rc)
+    # u_B relativa da planilha (aba INCERTEZAS_B, 18/12/2026), aplicada aos valores com as propriedades de Sharqawy;
+    # a planilha já inclui a incerteza de c_p, ρ e h_fg (parâmetros do EES), por isso u_rc não é somada de novo
+    df["uB_Qin"] = df.Qin * df.ib_u_Q_pl / df.ib_Q_pl
+    df["uB_GOR"] = df.GOR * df.ib_u_GOR_pl / df.ib_GOR_pl
+    df["uB_STEC"] = df.STEC * df.ib_u_STECF_pl / df.ib_STECF_pl
+    df["u_rc_extra"] = u_rc   # só informativo (extrapolação das correlações acima de 160 g/kg)
     return df
 
 
@@ -246,11 +258,11 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
             if cab[0] not in ("TIME", "TIME [s]"):
                 continue
             if mod == "PLICA13":
-                mask, n_cip = cortar_cip(_col(dados, "K"), _col(dados, "BE") == 1)
+                mask, n_cip = cortar_cip(_col(dados, "K"), _col(dados, "ESTAVEL") == 1)
                 mask, n_estab = descartar_inicio(mask)
-                vol = np.nansum(_col(dados, "BF", mask))
+                vol = np.nansum(_col(dados, "DV", mask))
                 t_h = mask.sum() * INTERVALO_S / 3600
-                datas = [r[COLS["BG"]] for r in dados]
+                datas = [r[COLS["DATA"]] for r in dados]
                 inicio = next(d for d, m in zip(datas, mask) if m)
             else:
                 mask, n_cip = cortar_cip(_col(dados, "K"), np.ones(len(dados), bool))
@@ -269,7 +281,10 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
             reg = stats.linregress(t_rel, kd)
             tcrit = stats.t.ppf(0.975, len(kd) - 2)
             u = ub[nome]
+            w = dados[0]   # linha 2: indicadores e incertezas do ensaio calculados na planilha
             linhas.append(dict(
+                **{"wb_" + k: w[COLS[k]] for k in ("FP_W", "uA_J_W", "uB_J_W", "U_J_W", "GOR_W", "uA_GOR_W",
+                                                   "uB_GOR_W", "U_GOR_W", "SR_W", "uA_SR_W", "uB_SR_W", "U_SR_W")},
                 modulo=mod, S=_salinidade(nome), rep=_replica(nome), aba=nome, inicio=inicio, n_cip=n_cip, n_estab=n_estab,
                 n=int(mask.sum()), duracao_min=mask.sum() * INTERVALO_S / 60,
                 Vf=np.mean(g("B")), T12=np.mean(g("I")), T13=np.mean(g("J")), T14=np.mean(g("K")), T15=np.mean(g("L")),
@@ -278,7 +293,7 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
                 PI12=np.mean(g("N")), PI14=np.mean(g("O")), PI41=np.mean(g("P")),
                 kf=np.mean(g("Q")), kd=np.mean(kd),
                 J=np.mean(g("AM")), sJ=np.std(g("AM"), ddof=1), GOR=np.mean(g("AO")), GOR_CLP=np.mean(g("AN")),
-                SR=np.mean(g("BC") if mod == "PLICA13" else g("AL")),
+                SR=np.mean(g("IJR_CALC") if mod == "PLICA13" else g("AL")),
                 Qin=q_in, prod=prod, vol=vol, t_h=t_h, STEC=q_in / prod,
                 balanco=(np.mean(g("AZ")) + np.mean(g("BB"))) / np.mean(g("AY")),
                 beta=reg.slope, beta_U=tcrit * reg.stderr, beta_p=reg.pvalue,
@@ -308,7 +323,8 @@ def ler_ensaios() -> tuple[pd.DataFrame, dict]:
     for k in ("12", "13", "14", "15"):
         # só a tolerância do Pt100: a oscilação dos registros entra como s_T/√N_ef na média (desprezível; revisão 4)
         df["uT" + k] = u_pt100(df["T" + k])
-    df["U_J_run"] = df.t_run * np.hypot(df.sJ, df.uB_J)
+    # incerteza total expandida do fluxo POR ENSAIO = INC_TOTAL_FP da planilha (BO2), em termos relativos
+    df["U_J_run"] = df.J * df.wb_U_J_W / df.wb_FP_W
     dTh, dTc = df.T14 - df.T15, df.T13 - df.T12
     urh = np.hypot(np.hypot(df.uT14, df.uT15) / dTh, U_B_VAZAO_REL)
     urc = np.hypot(np.hypot(df.uT13, df.uT12) / dTc, U_B_VAZAO_REL)
@@ -377,21 +393,89 @@ def juntar_turbina(df):
 
 
 # ----------------------------------------------------------------------------- estatística por condição
+_INC_PLANILHA = {}
+
+
+def incertezas_planilha(mod: str) -> dict:
+    """Aba INCERTEZAS da planilha do módulo (por condição): {(S, indicador): {n, media, s, uA, uB, t, U, nu}}."""
+    if mod not in _INC_PLANILHA:
+        wb = openpyxl.load_workbook(ARQ_INC[mod], data_only=True, read_only=True)
+        out = {}
+        for r in wb["INCERTEZAS"].iter_rows(min_row=2, values_only=True):
+            if isinstance(r[0], (int, float)) and isinstance(r[9], (int, float)):
+                out[(int(r[0]), r[1])] = dict(n=r[3], media=r[4], s=r[5], uA=r[6], uB=r[7], t=r[8], U=r[9], nu=r[11])
+        wb.close()
+        _INC_PLANILHA[mod] = out
+    return _INC_PLANILHA[mod]
+
+
+N_BOOT, SEMENTE_BOOT = 20000, 7
+
+
+def normalidade(df: pd.DataFrame, var: str) -> float:
+    """p de Shapiro–Wilk dos resíduos entre réplicas (valor do ensaio − média da condição), todas as condições
+    juntas; NaN quando há menos de 8 resíduos (não testável)."""
+    x = df[["modulo", "S", var]].dropna()
+    e = (x[var] - x.groupby(["modulo", "S"])[var].transform("mean")).to_numpy(float)
+    if len(e) < 8 or np.allclose(e, 0):
+        return math.nan
+    return float(stats.shapiro(e).pvalue)
+
+
+def _bootstrap_condicao(df, var, uB, mod):
+    """IC de 95 % da média de cada condição por bootstrap dos resíduos padronizados entre réplicas (todas as
+    condições do módulo juntas, pois 3 réplicas só dão 10 reamostras distintas) somado a uma parcela normal com a
+    u_B média da condição (zero sem u_B). Média reamostrada = x̄ + s·z̄* + u_B·ε."""
+    rng = np.random.default_rng(SEMENTE_BOOT)
+    d = df[df.modulo == mod]
+    g = d.groupby("S")[var]
+    z = ((d[var] - g.transform("mean")) / g.transform(lambda v: np.std(v, ddof=1))).dropna().to_numpy(float)
+    z = z[np.isfinite(z)] * math.sqrt(3 / 2)   # resíduo padronizado de 3 réplicas tem variância 2/3
+    out = {}
+    for S, gg in d.groupby("S"):
+        x = gg[var].to_numpy(float)
+        n, m, sd = len(x), x.mean(), np.std(x, ddof=1)
+        ub = float(np.mean(gg[uB])) if uB else 0.0
+        zb = rng.choice(z, size=(N_BOOT, n)).mean(axis=1)
+        mb = m + sd * zb + ub * rng.standard_normal(N_BOOT)
+        out[S] = np.percentile(mb, [2.5, 97.5])
+    return out
+
+
 def resumo(df: pd.DataFrame, var: str, uB: str | None = None) -> pd.DataFrame:
-    """Média, desvio, u_A, u_B, U95 e CV_rep por módulo × salinidade."""
+    """Média, desvio, u_A, u_B, U95 e CV_rep por módulo × salinidade.
+    fonte = 'planilha': u_A, u_B, t e U da aba INCERTEZAS da planilha (relativas, aplicadas à média do artigo);
+    fonte = 'GUM': u_A = s/√n, u_B = média das u_B dos ensaios, t de Welch–Satterthwaite (resíduos normais);
+    fonte = 'bootstrap': IC 95 % por bootstrap (resíduos não normais); U95 = maior semiamplitude do IC."""
     out = []
+    p_norm = None
     for (mod, S), g in df.groupby(["modulo", "S"]):
         x = g[var].to_numpy(float)
         n = len(x)
+        m = x.mean()
         s = np.std(x, ddof=1)
+        base = dict(modulo=mod, S=S, n=n, media=m, s=s, CV_rep=100 * s / m, IC_inf=math.nan, IC_sup=math.nan,
+                    p_normal=math.nan)
+        w = incertezas_planilha(mod).get((int(S), IND_PLANILHA[var])) if (var in IND_PLANILHA and mod in ARQ_INC) else None
+        if w is not None:
+            # m3_dia_MW e prod_kW ∝ 1/STEC: mesma incerteza relativa do STEC
+            f = abs(m / w["media"]) if var not in ("m3_dia_MW", "prod_kW") else abs(m * w["media"]) / w["media"] ** 2
+            out.append(dict(base, uA=w["uA"] * f, uB=w["uB"] * f, nu_ef=w["nu"], t=w["t"], U95=w["U"] * f,
+                            fonte="planilha"))
+            continue
+        if p_norm is None:
+            p_norm = normalidade(df, var)
         uA = s / math.sqrt(n)
         ub = float(np.mean(g[uB])) if uB else 0.0
         uc = math.hypot(uA, ub)
         # graus de liberdade efetivos (Welch–Satterthwaite, GUM G.4): u_A tem n−1 g.l.; u_B, de catálogo, ∞
         nu = (n - 1) * (uc / uA) ** 4 if uA > 0 else math.inf
         t = stats.t.ppf(0.975, min(nu, 1e6))
-        out.append(dict(modulo=mod, S=S, n=n, media=x.mean(), s=s, uA=uA, uB=ub, nu_ef=nu, t=t,
-                        U95=t * uc, CV_rep=100 * s / x.mean()))
+        linha = dict(base, uA=uA, uB=ub, nu_ef=nu, t=t, U95=t * uc, fonte="GUM", p_normal=p_norm)
+        if not math.isnan(p_norm) and p_norm < 0.05:
+            lo, hi = _bootstrap_condicao(df, var, uB, mod)[S]
+            linha.update(IC_inf=lo, IC_sup=hi, U95=max(m - lo, hi - m), fonte="bootstrap")
+        out.append(linha)
     return pd.DataFrame(out)
 
 

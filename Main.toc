@@ -11,26 +11,26 @@
 \contentsline {subsubsection}{\numberline {2.2.3}Caracterização Química da Água de Produção e do Destilado}{21}{subsubsection.2.2.3}%
 \contentsline {subsection}{\numberline {2.3}Indicadores de Desempenho e Propriedades Termofísicas}{23}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Análise de Incertezas e Tratamento Estatístico}{24}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Análises Complementares}{24}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.5}Análises Complementares}{25}{subsection.2.5}%
 \contentsline {section}{\numberline {3}Resultados e Discussão}{29}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Condições Operacionais e Regime Estacionário}{29}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Incertezas de Medição}{31}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Campanha 1: Salmoura Sintética (H1 a H5)}{31}{subsection.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.1}H1 -- Troca entre GOR e Fluxo}{31}{subsubsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.2}H2 -- Queda de Fluxo com a Salinidade}{33}{subsubsection.3.3.2}%
-\contentsline {subsubsection}{\numberline {3.3.3}H3 -- Interação Módulo $\times $ Salinidade e Inversão do Fluxo}{33}{subsubsection.3.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.4}H4 -- Qualidade do Destilado Fora de Catálogo}{34}{subsubsection.3.3.4}%
-\contentsline {subsubsection}{\numberline {3.3.5}H5 -- Consumo de Calor (STEC)}{34}{subsubsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.2}Incertezas de Medição}{30}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Campanha 1: Salmoura Sintética (H1 a H5)}{32}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}H1 -- Troca entre GOR e Fluxo}{32}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}H2 -- Queda de Fluxo com a Salinidade}{32}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}H3 -- Interação Módulo $\times $ Salinidade e Inversão do Fluxo}{34}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}H4 -- Qualidade do Destilado Fora de Catálogo}{35}{subsubsection.3.3.4}%
+\contentsline {subsubsection}{\numberline {3.3.5}H5 -- Consumo de Calor (STEC)}{35}{subsubsection.3.3.5}%
 \contentsline {subsubsection}{\numberline {3.3.6}Síntese Estatística da Campanha 1}{36}{subsubsection.3.3.6}%
-\contentsline {subsection}{\numberline {3.4}Campanha 2: Água de Produção Real}{36}{subsection.3.4}%
-\contentsline {subsubsection}{\numberline {3.4.1}Desempenho do Módulo}{36}{subsubsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4}Campanha 2: Água de Produção Real}{37}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Desempenho do Módulo}{37}{subsubsection.3.4.1}%
 \contentsline {subsubsection}{\numberline {3.4.2}Caracterização Química da Alimentação e do Destilado}{39}{subsubsection.3.4.2}%
 \contentsline {subsection}{\numberline {3.5}Análises Complementares}{39}{subsection.3.5}%
-\contentsline {section}{\numberline {4}Conclusões}{47}{section.4}%
-\contentsline {section}{Agradecimentos}{49}{section*.63}%
-\contentsline {section}{Financiamento}{49}{section*.64}%
-\contentsline {section}{Declaração de Conflito de Interesses}{49}{section*.65}%
-\contentsline {section}{Disponibilidade de Dados}{49}{section*.66}%
-\contentsline {section}{Contribuição dos Autores (CRediT)}{49}{section*.67}%
-\contentsline {section}{\numberline {A}Material Suplementar e Dados Detalhados dos Ensaios}{57}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}Pareamento dos Registros do Skid e do Circuito da Turbina}{59}{subsection.A.1}%
+\contentsline {section}{\numberline {4}Conclusões}{48}{section.4}%
+\contentsline {section}{Agradecimentos}{50}{section*.63}%
+\contentsline {section}{Financiamento}{50}{section*.64}%
+\contentsline {section}{Declaração de Conflito de Interesses}{50}{section*.65}%
+\contentsline {section}{Disponibilidade de Dados}{50}{section*.66}%
+\contentsline {section}{Contribuição dos Autores (CRediT)}{50}{section*.67}%
+\contentsline {section}{\numberline {A}Material Suplementar e Dados Detalhados dos Ensaios}{59}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Pareamento dos Registros do Skid e do Circuito da Turbina}{61}{subsection.A.1}%

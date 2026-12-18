@@ -855,6 +855,12 @@ K.~S. Pitzer and G.~Mayorga.
   2300--2308, 1973.
 \newblock \doi{10.1021/j100638a009}.
 
+\bibitem[Efron and Tibshirani(1993)]{efron1993}
+B.~Efron and R.~J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall, New York, 1993.
+\newblock \doi{10.1201/9780429246593}.
+
 \bibitem[Montgomery(2017)]{montgomery2017}
 D.~C. Montgomery.
 \newblock \emph{Design and Analysis of Experiments}.
@@ -879,12 +885,6 @@ B.~L. Welch.
   population variances are involved.
 \newblock \emph{Biometrika}, 34\penalty0 (1--2):\penalty0 28--35, 1947.
 \newblock \doi{10.1093/biomet/34.1-2.28}.
-
-\bibitem[Efron and Tibshirani(1993)]{efron1993}
-B.~Efron and R.~J. Tibshirani.
-\newblock \emph{An Introduction to the Bootstrap}.
-\newblock Chapman \& Hall, New York, 1993.
-\newblock \doi{10.1201/9780429246593}.
 
 \bibitem[Schock and Miquel(1987)]{schock1987}
 G.~Schock and A.~Miquel.
